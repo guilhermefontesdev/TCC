@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Get-ChildItem -Path \"C:\\\\Users\\\\guivi\\\\Downloads\\\\tcc para viana \\(2\\)\\\\tcc para viana\" -Recurse -Force)",
+      "Bash(Select-Object FullName, PSIsContainer)",
+      "Bash(Sort-Object FullName)",
+      "Bash(Format-Table -AutoSize)",
+      "Bash(Copy-Item \"C:\\\\Users\\\\guivi\\\\Downloads\\\\tcc para viana \\(2\\)\\\\tcc para viana\\\\recomendacoes.html\" \"C:\\\\Users\\\\guivi\\\\Downloads\\\\tcc para viana \\(2\\)\\\\tcc para viana\\\\web\\\\public\\\\pages\\\\recomendacoes.html\")",
+      "PowerShell(Copy-Item \"C:\\\\Users\\\\guivi\\\\Downloads\\\\tcc para viana \\(2\\)\\\\tcc para viana\\\\recomendacoes.html\" \"C:\\\\Users\\\\guivi\\\\Downloads\\\\tcc para viana \\(2\\)\\\\tcc para viana\\\\web\\\\public\\\\pages\\\\recomendacoes.html\")"
+    ]
+  }
+}

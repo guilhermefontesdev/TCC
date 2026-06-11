@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#1a130f" media="(prefers-color-scheme: dark)" />
+  <title>Entrar — EcoFlux</title>
+  <meta name="description" content="Entre na sua conta EcoFlux ou crie uma conta gratuita para monitorar o consumo de energia da sua casa." />
+
+  <script>(function(){const t=localStorage.getItem('eco_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(t==='dark')document.documentElement.classList.add('dark');})();</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/app.css">
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-bg text-text">
+<a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+
+<main id="main-content" tabindex="-1" class="min-h-screen grid md:grid-cols-2">
+
+  <!-- LADO ESQUERDO -->
+  <section class="bg-surface flex items-center justify-center px-6 sm:px-8 py-12">
+    <div class="w-full max-w-[420px]">
+
+      <a href="home.html" class="inline-flex items-center gap-3 mb-10">
+        <div class="w-11 h-11 rounded-xl bg-primary flex items-center justify-center text-primary-contrast">
+          <i data-lucide="zap" class="w-5 h-5" aria-hidden="true"></i>
+        </div>
+        <span class="text-xl font-semibold text-text">EcoFlux</span>
+      </a>
+
+      <!-- ABAS LOGIN / CADASTRO -->
+      <div role="tablist" aria-label="Acesso à conta" class="bg-surface-alt rounded-2xl p-1 flex gap-1 mb-8">
+        <button type="button" role="tab" id="tabLogin" aria-selected="true" aria-controls="paneLogin" class="tab-btn flex-1" onclick="showTab('login')">Entrar</button>
+        <button type="button" role="tab" id="tabCadastro" aria-selected="false" aria-controls="paneCadastro" class="tab-btn flex-1" onclick="showTab('cadastro')">Criar conta</button>
+      </div>
+
+      <!-- ── FORMULÁRIO LOGIN ── -->
+      <div id="paneLogin" role="tabpanel" aria-labelledby="tabLogin" tabindex="0" class="animate-slide-up">
+        <h1 class="text-3xl sm:text-[38px] leading-tight font-extrabold tracking-tight text-text mb-2">Bem-vindo de volta</h1>
+        <p class="text-base text-text-muted mb-8">Entre na sua conta para continuar</p>
+
+        <form id="formLogin" novalidate class="space-y-5">
+          <div>
+            <label for="loginEmail" class="label">Email</label>
+            <div class="relative">
+              <span class="absolute left-4 top-1/2 -translate-y-1/2 text-text-muted" aria-hidden="true">
+                <i data-lucide="mail" class="w-[18px] h-[18px]"></i>
+              </span>
+              <input id="loginEmail" type="email" class="input !pl-11" placeholder="seu@email.com" autocomplete="email" />
+            </div>
+          </div>
+          <div>
+            <label for="loginSenha" class="label">Senha</label>
+            <div class="relative">
+              <span class="absolute left-4 top-1/2 -translate-y-1/2 text-text-muted" aria-hidden="true">
+                <i data-lucide="lock" class="w-[18px] h-[18px]"></i>
+              </span>
+              <input id="loginSenha" type="password" class="input !pl-11 !pr-11" placeholder="••••••••" autocomplete="current-password" />
+              <button type="button" id="toggleLoginSenha" class="absolute right-2 top-1/2 -translate-y-1/2 icon-btn !w-8 !h-8" aria-label="Mostrar senha" aria-pressed="false">
+                <i data-lucide="eye" class="w-[18px] h-[18px] icon-show" aria-hidden="true"></i>
+                <i data-lucide="eye-off" class="w-[18px] h-[18px] icon-hide hidden" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-sm flex-wrap gap-2">
+            <label class="flex items-center gap-2 text-text-muted cursor-pointer">
+              <input type="checkbox" id="rememberMe" class="accent-primary w-4 h-4"> Lembrar-me
+            </label>
+            <button type="button" onclick="showRecovery()" class="text-primary-hover dark:text-primary font-medium hover:underline">Esqueceu a senha?</button>
+          </div>
+
+          <div id="loginError" role="alert" class="hidden bg-danger-bg border border-danger/20 rounded-2xl px-4 py-3 text-danger text-sm"></div>
+
+          <button type="submit" id="btnLogin" class="btn-primary w-full !h-[50px]">
+            Entrar
+          </button>
+        </form>
+
+        <p class="text-center text-sm text-text-muted mt-6">
+          Ainda não tem conta?
+          <button type="button" onclick="showTab('cadastro')" class="text-primary-hover dark:text-primary font-semibold hover:underline">Criar conta grátis</button>
+        </p>
+      </div>
+
+      <!-- ── FORMULÁRIO CADASTRO ── -->
+      <div id="paneCadastro" role="tabpanel" aria-labelledby="tabCadastro" tabindex="0" class="hidden animate-slide-up">
+        <h1 class="text-3xl sm:text-[38px] leading-tight font-extrabold tracking-tight text-text mb-2">Criar sua conta</h1>
+        <p class="text-base text-text-muted mb-8">Junte-se a 10.000+ usuários do EcoFlux</p>
+
+        <form id="formCadastro" novalidate class="space-y-4">
+          <div>
+            <label for="cadNome" class="label">Nome completo</label>
+            <div class="relative">
+              <span class="absolute left-4 top-1/2 -translate-y-1/2 text-text-muted" aria-hidden="true">
+                <i data-lucide="user" class="w-[18px] h-[18px]"></i>
+              </span>
+              <input id="cadNome" type="text" class="input !pl-11" placeholder="João Silva" autocomplete="name" />
+            </div>
+          </div>
+          <div>
+            <label for="cadEmail" class="label">Email</label>
+            <div class="relative">
+              <span class="absolute left-4 top-1/2 -translate-y-1/2 text-text-muted" aria-hidden="true">
+                <i data-lucide="mail" class="w-[18px] h-[18px]"></i>
+              </span>
+              <input id="cadEmail" type="email" class="input !pl-11" placeholder="seu@email.com" autocomplete="email" />
+            </div>
+          </div>
+          <div>
+            <label for="cadSenha" class="label">Senha</label>
+            <div class="relative">
+              <span class="absolute left-4 top-1/2 -translate-y-1/2 text-text-muted" aria-hidden="true">
+                <i data-lucide="lock" class="w-[18px] h-[18px]"></i>
+              </span>
+              <input id="cadSenha" type="password" class="input !pl-11 !pr-11" placeholder="Mínimo 6 caracteres" autocomplete="new-password" aria-describedby="pwStrengthLabel" />
+              <button type="button" id="toggleCadSenha" class="absolute right-2 top-1/2 -translate-y-1/2 icon-btn !w-8 !h-8" aria-label="Mostrar senha" aria-pressed="false">
+                <i data-lucide="eye" class="w-[18px] h-[18px] icon-show" aria-hidden="true"></i>
+                <i data-lucide="eye-off" class="w-[18px] h-[18px] icon-hide hidden" aria-hidden="true"></i>
+              </button>
+            </div>
+            <div id="pwStrength" class="mt-2 h-1.5 rounded-full bg-border overflow-hidden" aria-hidden="true"><div id="pwBar" class="h-full rounded-full transition-all duration-300" style="width:0%"></div></div>
+            <p id="pwStrengthLabel" class="mt-1.5 text-xs text-text-muted" aria-live="polite"></p>
+          </div>
+          <div>
+            <label for="cadConfirm" class="label">Confirmar senha</label>
+            <div class="relative">
+              <span class="absolute left-4 top-1/2 -translate-y-1/2 text-text-muted" aria-hidden="true">
+                <i data-lucide="lock" class="w-[18px] h-[18px]"></i>
+              </span>
+              <input id="cadConfirm" type="password" class="input !pl-11" placeholder="Repita a senha" autocomplete="new-password" />
+            </div>
+          </div>
+
+          <div class="flex items-start gap-2 text-[13px] text-text-muted">
+            <input type="checkbox" id="aceitarTermos" class="accent-primary w-4 h-4 mt-0.5 flex-shrink-0">
+            <label for="aceitarTermos">Aceito os <a href="#" class="text-primary-hover dark:text-primary underline">termos de uso</a> e a <a href="#" class="text-primary-hover dark:text-primary underline">política de privacidade</a></label>
+          </div>
+
+          <div id="cadError" role="alert" class="hidden bg-danger-bg border border-danger/20 rounded-2xl px-4 py-3 text-danger text-sm"></div>
+
+          <button type="submit" id="btnCadastro" class="btn-primary w-full !h-[50px]">
+            Criar conta
+          </button>
+        </form>
+
+        <p class="text-center text-sm text-text-muted mt-5">
+          Já tem conta? <button type="button" onclick="showTab('login')" class="text-primary-hover dark:text-primary font-semibold hover:underline">Entrar</button>
+        </p>
+      </div>
+
+      <!-- ── RECUPERAÇÃO DE SENHA ── -->
+      <div id="paneRecovery" class="hidden animate-slide-up">
+        <button type="button" onclick="showTab('login')" class="text-sm text-text-muted hover:text-text mb-6 inline-flex items-center gap-2">
+          <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i> Voltar ao login
+        </button>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-text mb-2">Recuperar senha</h1>
+        <p class="text-[15px] text-text-muted mb-8">Informe seu email para receber o link de recuperação.</p>
+
+        <form id="formRecovery" novalidate class="space-y-5">
+          <div>
+            <label for="recEmail" class="label">Email</label>
+            <div class="relative">
+              <span class="absolute left-4 top-1/2 -translate-y-1/2 text-text-muted" aria-hidden="true">
+                <i data-lucide="mail" class="w-[18px] h-[18px]"></i>
+              </span>
+              <input id="recEmail" type="email" class="input !pl-11" placeholder="seu@email.com" />
+            </div>
+          </div>
+          <div id="recError" role="alert" class="hidden bg-danger-bg border border-danger/20 rounded-2xl px-4 py-3 text-danger text-sm"></div>
+          <button type="submit" id="btnRecovery" class="btn-primary w-full !h-[50px]">
+            Enviar link de recuperação
+          </button>
+        </form>
+      </div>
+
+      <a href="home.html" class="mt-8 inline-flex items-center justify-center gap-2 w-full text-[13px] text-text-muted hover:text-text transition">
+        <i data-lucide="arrow-left" class="w-3.5 h-3.5" aria-hidden="true"></i> Voltar à página inicial
+      </a>
+    </div>
+  </section>
+
+  <!-- LADO DIREITO -->
+  <section class="hidden md:flex bg-[linear-gradient(160deg,rgb(var(--color-bg))_0%,rgb(var(--color-surface-alt))_100%)] items-center justify-center px-12">
+    <div class="max-w-[500px] text-center">
+      <div class="relative mb-8">
+        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop"
+             alt="Painel de controle do EcoFlux exibindo gráficos de consumo de energia" class="w-[400px] h-[260px] mx-auto object-cover rounded-3xl shadow-soft dark:shadow-soft-dark">
+        <!-- Cards flutuantes -->
+        <div class="absolute -bottom-4 -left-4 card !rounded-2xl px-4 py-3 flex items-center gap-3">
+          <span class="w-9 h-9 rounded-xl bg-success-bg text-success flex items-center justify-center" aria-hidden="true">
+            <i data-lucide="zap" class="w-[18px] h-[18px]"></i>
+          </span>
+          <div class="text-left"><p class="text-[11px] text-text-muted">Economia mensal</p><p class="text-base font-bold text-success">R$ 127,40</p></div>
+        </div>
+        <div class="absolute -top-4 -right-4 card !rounded-2xl px-4 py-3 flex items-center gap-3">
+          <span class="w-9 h-9 rounded-xl bg-primary/15 text-primary-hover dark:text-primary flex items-center justify-center" aria-hidden="true">
+            <i data-lucide="trending-down" class="w-[18px] h-[18px]"></i>
+          </span>
+          <div class="text-left"><p class="text-[11px] text-text-muted">Consumo</p><p class="text-base font-bold text-primary-hover dark:text-primary">-23%</p></div>
+        </div>
+      </div>
+      <h2 class="text-3xl sm:text-[44px] leading-tight font-extrabold tracking-tight text-text">Monitore sua energia em tempo real</h2>
+      <p class="mt-4 text-base leading-8 text-text-muted">Controle total sobre o consumo da sua casa com análises detalhadas, alertas inteligentes e recomendações personalizadas.</p>
+      <div class="mt-8 flex items-center justify-center gap-6">
+        <div class="text-center"><p class="text-2xl sm:text-[28px] font-bold text-text">30%</p><p class="text-[13px] text-text-muted">Economia média</p></div>
+        <div class="w-px h-10 bg-border"></div>
+        <div class="text-center"><p class="text-2xl sm:text-[28px] font-bold text-text">10k+</p><p class="text-[13px] text-text-muted">Usuários ativos</p></div>
+        <div class="w-px h-10 bg-border"></div>
+        <div class="text-center"><p class="text-2xl sm:text-[28px] font-bold text-text">24/7</p><p class="text-[13px] text-text-muted">Monitoramento</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="/js/ecoflux-core.js"></script>
+<script>
+EcoFlux.initTheme();
+const API = EcoFlux.API_BASE;
+
+// Se já logado, redireciona
+if (EcoFlux.getToken()) window.location.href = 'dashboard.html';
+
+// ── TABS ──────────────────────────────────────────────────────────────────
+function showTab(tab) {
+  ['Login','Cadastro','Recovery'].forEach(t => document.getElementById('pane' + t)?.classList.add('hidden'));
+  document.getElementById('tabLogin').setAttribute('aria-selected', String(tab === 'login'));
+  document.getElementById('tabCadastro').setAttribute('aria-selected', String(tab === 'cadastro'));
+
+  if (tab === 'login')     document.getElementById('paneLogin').classList.remove('hidden');
+  if (tab === 'cadastro')  document.getElementById('paneCadastro').classList.remove('hidden');
+  if (tab === 'recovery')  document.getElementById('paneRecovery').classList.remove('hidden');
+  EcoFlux.icons();
+}
+function showRecovery() { showTab('recovery'); }
+
+// ── HELPERS ───────────────────────────────────────────────────────────────
+function showFormError(id, msg) {
+  const el = document.getElementById(id);
+  el.textContent = msg; el.classList.remove('hidden');
+}
+function hideFormError(id) { document.getElementById(id).classList.add('hidden'); }
+
+// ── TOGGLE SENHA ──────────────────────────────────────────────────────────
+function setupPasswordToggle(btnId, inputId) {
+  const btn = document.getElementById(btnId);
+  const inp = document.getElementById(inputId);
+  btn.addEventListener('click', () => {
+    const show = inp.type === 'password';
+    inp.type = show ? 'text' : 'password';
+    btn.setAttribute('aria-pressed', String(show));
+    btn.setAttribute('aria-label', show ? 'Ocultar senha' : 'Mostrar senha');
+    btn.querySelector('.icon-show').classList.toggle('hidden', show);
+    btn.querySelector('.icon-hide').classList.toggle('hidden', !show);
+  });
+}
+setupPasswordToggle('toggleLoginSenha', 'loginSenha');
+setupPasswordToggle('toggleCadSenha', 'cadSenha');
+
+// ── FORÇA DA SENHA ────────────────────────────────────────────────────────
+document.getElementById('cadSenha').addEventListener('input', function() {
+  const v = this.value;
+  let s = 0;
+  if (v.length >= 6) s++;
+  if (v.length >= 10) s++;
+  if (/[A-Z]/.test(v) && /[0-9]/.test(v)) s++;
+  if (/[^A-Za-z0-9]/.test(v)) s++;
+  const classes = ['bg-danger','bg-warning','bg-primary','bg-success'];
+  const widths = ['25%','50%','75%','100%'];
+  const labels = ['Fraca','Média','Boa','Forte'];
+  const bar = document.getElementById('pwBar');
+  classes.forEach(c => bar.classList.remove(c));
+  if (s > 0) { bar.style.width = widths[s-1]; bar.classList.add(classes[s-1]); }
+  else { bar.style.width = '0%'; }
+  document.getElementById('pwStrengthLabel').textContent = v ? `Força da senha: ${labels[Math.max(0,s-1)] || 'Fraca'}` : '';
+});
+
+// ── LOGIN ─────────────────────────────────────────────────────────────────
+document.getElementById('formLogin').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  hideFormError('loginError');
+  const emailInput = document.getElementById('loginEmail');
+  const senhaInput = document.getElementById('loginSenha');
+  const email = emailInput.value.trim();
+  const senha = senhaInput.value;
+  let ok = true;
+
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    EcoFlux.fieldError(emailInput, 'Email inválido'); ok = false;
+  } else EcoFlux.fieldOk(emailInput);
+
+  if (!senha || senha.length < 6) {
+    EcoFlux.fieldError(senhaInput, 'Senha deve ter pelo menos 6 caracteres'); ok = false;
+  } else EcoFlux.fieldOk(senhaInput);
+
+  if (!ok) return;
+  const btn = document.getElementById('btnLogin');
+  EcoFlux.setLoading(btn, true, 'Aguarde...');
+
+  try {
+    const res = await fetch(`${API}/api/auth/login`, {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ email, senha }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw data;
+
+    EcoFlux.setToken(data.token);
+    EcoFlux.setUser(data.user);
+    if (document.getElementById('rememberMe').checked) localStorage.setItem('eco_remember', email);
+    window.location.href = 'dashboard.html';
+  } catch(err) {
+    showFormError('loginError', err.message || 'Email ou senha incorretos.');
+    EcoFlux.setLoading(btn, false);
+  }
+});
+
+// ── CADASTRO ──────────────────────────────────────────────────────────────
+document.getElementById('formCadastro').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  hideFormError('cadError');
+  const nomeInput  = document.getElementById('cadNome');
+  const emailInput = document.getElementById('cadEmail');
+  const senhaInput = document.getElementById('cadSenha');
+  const confInput  = document.getElementById('cadConfirm');
+  const nome  = nomeInput.value.trim();
+  const email = emailInput.value.trim();
+  const senha = senhaInput.value;
+  const conf  = confInput.value;
+  const termos = document.getElementById('aceitarTermos').checked;
+  let ok = true;
+
+  if (!nome || nome.length < 3) { EcoFlux.fieldError(nomeInput, 'Nome deve ter pelo menos 3 caracteres'); ok = false; } else EcoFlux.fieldOk(nomeInput);
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { EcoFlux.fieldError(emailInput, 'Email inválido'); ok = false; } else EcoFlux.fieldOk(emailInput);
+  if (!senha || senha.length < 6) { EcoFlux.fieldError(senhaInput, 'Senha deve ter pelo menos 6 caracteres'); ok = false; } else EcoFlux.fieldOk(senhaInput);
+  if (senha !== conf) { EcoFlux.fieldError(confInput, 'As senhas não coincidem'); ok = false; } else EcoFlux.fieldOk(confInput);
+  if (!termos) { showFormError('cadError', 'Você precisa aceitar os termos de uso.'); ok = false; }
+
+  if (!ok) return;
+  const btn = document.getElementById('btnCadastro');
+  EcoFlux.setLoading(btn, true, 'Aguarde...');
+
+  try {
+    const res = await fetch(`${API}/api/auth/register`, {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ nome, email, senha }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw data;
+
+    EcoFlux.setToken(data.token);
+    EcoFlux.setUser(data.user);
+    window.location.href = 'dashboard.html';
+  } catch(err) {
+    const msg = err.message || (err.errors?.[0]?.msg) || 'Erro ao criar conta. Tente novamente.';
+    showFormError('cadError', msg);
+    EcoFlux.setLoading(btn, false);
+  }
+});
+
+// ── RECUPERAÇÃO ───────────────────────────────────────────────────────────
+document.getElementById('formRecovery').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  hideFormError('recError');
+  const recInput = document.getElementById('recEmail');
+  const email = recInput.value.trim();
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    EcoFlux.fieldError(recInput, 'Email inválido'); return;
+  }
+  EcoFlux.fieldOk(recInput);
+  const btn = document.getElementById('btnRecovery');
+  EcoFlux.setLoading(btn, true, 'Aguarde...');
+
+  // Simula envio (endpoint não implementado no backend — comportamento esperado para TCC)
+  await new Promise(r => setTimeout(r, 1200));
+  document.getElementById('formRecovery').innerHTML = `
+    <div class="bg-success-bg border border-success/20 rounded-2xl px-5 py-6 text-center">
+      <div class="w-12 h-12 rounded-full bg-success/15 text-success flex items-center justify-center mx-auto mb-3">
+        <i data-lucide="check-circle-2" class="w-6 h-6" aria-hidden="true"></i>
+      </div>
+      <p class="font-semibold text-success">Email enviado!</p>
+      <p class="text-sm text-text-muted mt-2">Verifique sua caixa de entrada e siga as instruções para redefinir sua senha.</p>
+      <button type="button" onclick="showTab('login')" class="mt-4 inline-flex items-center gap-1.5 text-primary-hover dark:text-primary font-semibold text-sm hover:underline">
+        <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i> Voltar ao login
+      </button>
+    </div>`;
+  EcoFlux.icons();
+});
+
+// Preenche email salvo
+const saved = localStorage.getItem('eco_remember');
+if (saved) { document.getElementById('loginEmail').value = saved; document.getElementById('rememberMe').checked = true; }
+
+EcoFlux.icons();
+</script>
+</body>
+</html>

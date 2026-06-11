@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#1a130f" media="(prefers-color-scheme: dark)" />
+  <meta name="description" content="Recomendações personalizadas para reduzir seu consumo de energia, economizar dinheiro e diminuir seu impacto ambiental." />
+  <title>Recomendações - EcoFlux</title>
+  <script>(function(){const t=localStorage.getItem('eco_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(t==='dark')document.documentElement.classList.add('dark');})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/app.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-bg text-text">
+<a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+<div id="navbar"></div>
+
+<main id="main-content" tabindex="-1" class="page-shell">
+
+  <!-- TOPO -->
+  <section>
+    <h1 class="text-[clamp(1.875rem,1.5rem+1.5vw,2.875rem)] leading-tight font-extrabold tracking-tight text-text">Recomendações de Economia</h1>
+    <p class="mt-2 text-base sm:text-[17px] text-text-muted">Sugestões personalizadas para reduzir seu consumo e economizar energia</p>
+  </section>
+
+  <!-- RESUMO -->
+  <section class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-5">
+    <div class="card p-6 border-l-4 border-primary">
+      <div class="flex items-start justify-between">
+        <p class="kpi-label">Economia Potencial</p>
+        <div class="w-10 h-10 rounded-xl bg-primary/15 text-primary-hover dark:text-primary flex items-center justify-center shrink-0">
+          <i data-lucide="zap" class="w-5 h-5" aria-hidden="true"></i>
+        </div>
+      </div>
+      <h2 class="mt-5 text-[26px] font-bold text-text">R$ 775</h2>
+      <p class="text-xs text-text-muted mt-1">Por ano</p>
+    </div>
+    <div class="card p-6 border-l-4 border-success">
+      <div class="flex items-start justify-between">
+        <p class="kpi-label">Recomendações Ativas</p>
+        <div class="w-10 h-10 rounded-xl bg-success-bg text-success flex items-center justify-center shrink-0">
+          <i data-lucide="lightbulb" class="w-5 h-5" aria-hidden="true"></i>
+        </div>
+      </div>
+      <h2 id="countActive" class="mt-5 text-[26px] font-bold text-text">3</h2>
+      <p class="text-xs text-text-muted mt-1">Aguardando ação</p>
+    </div>
+    <div class="card p-6 border-l-4 border-info">
+      <div class="flex items-start justify-between">
+        <p class="kpi-label">Impacto Ambiental</p>
+        <div class="w-10 h-10 rounded-xl bg-info-bg text-info flex items-center justify-center shrink-0">
+          <i data-lucide="leaf" class="w-5 h-5" aria-hidden="true"></i>
+        </div>
+      </div>
+      <h2 class="mt-5 text-[26px] font-bold text-text">-320 kg</h2>
+      <p class="text-xs text-text-muted mt-1">CO₂ por ano</p>
+    </div>
+  </section>
+
+  <!-- LISTA DE RECOMENDAÇÕES -->
+  <section id="recsList" class="mt-8 space-y-5"></section>
+
+  <!-- DICAS -->
+  <section class="mt-8 card p-6">
+    <div class="flex items-center gap-2">
+      <i data-lucide="zap" class="w-[18px] h-[18px] text-primary-hover dark:text-primary" aria-hidden="true"></i>
+      <h3 class="text-base font-semibold text-text">Dicas rápidas de economia</h3>
+    </div>
+    <ul class="mt-5 space-y-3">
+      <li class="flex items-center gap-3 text-sm sm:text-[15px] text-text-muted">
+        <i data-lucide="check" class="w-[18px] h-[18px] text-success shrink-0" aria-hidden="true"></i>
+        Desligue aparelhos em standby à noite — economize até R$ 15/mês
+      </li>
+      <li class="flex items-center gap-3 text-sm sm:text-[15px] text-text-muted">
+        <i data-lucide="check" class="w-[18px] h-[18px] text-success shrink-0" aria-hidden="true"></i>
+        Use a máquina de lavar com carga completa — reduza 30% do consumo
+      </li>
+      <li class="flex items-center gap-3 text-sm sm:text-[15px] text-text-muted">
+        <i data-lucide="check" class="w-[18px] h-[18px] text-success shrink-0" aria-hidden="true"></i>
+        Substitua lâmpadas incandescentes por LED — economize R$ 25/mês
+      </li>
+      <li class="flex items-center gap-3 text-sm sm:text-[15px] text-text-muted">
+        <i data-lucide="check" class="w-[18px] h-[18px] text-success shrink-0" aria-hidden="true"></i>
+        Limpe filtros do ar-condicionado mensalmente — melhore eficiência em 15%
+      </li>
+      <li class="flex items-center gap-3 text-sm sm:text-[15px] text-text-muted">
+        <i data-lucide="check" class="w-[18px] h-[18px] text-success shrink-0" aria-hidden="true"></i>
+        Use timer no chuveiro elétrico — reduza até 20% do consumo
+      </li>
+    </ul>
+  </section>
+
+  <!-- PROGRESSO -->
+  <section class="mt-6 card p-6">
+    <div class="flex items-center gap-2">
+      <i data-lucide="trophy" class="w-[18px] h-[18px] text-primary-hover dark:text-primary" aria-hidden="true"></i>
+      <h3 class="text-base font-semibold text-text">Seu progresso</h3>
+    </div>
+    <div class="mt-6">
+      <div class="flex items-center justify-between text-sm mb-3">
+        <span class="text-text-muted">Meta de economia mensal</span>
+        <strong class="text-text">65% alcançado</strong>
+      </div>
+      <div class="w-full h-2 rounded-full bg-border overflow-hidden" role="progressbar" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100" aria-label="65% da meta de economia mensal alcançada">
+        <div class="h-full rounded-full bg-primary" style="width:65%"></div>
+      </div>
+      <p class="mt-5 text-sm sm:text-[15px] text-text-muted leading-relaxed">
+        Você está indo muito bem! Continue implementando as recomendações para atingir sua meta de economia.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<script src="/js/ecoflux-core.js"></script>
+<script>
+EcoFlux.checkAuth();
+EcoFlux.renderNav('recomendacoes');
+
+const PRIORITY = {
+  high:   { badge:'badge-danger',  icon:'alert-circle',   label:'Alta prioridade' },
+  medium: { badge:'badge-warning', icon:'alert-triangle', label:'Média prioridade' },
+};
+
+const RECOMMENDATIONS = [
+  {
+    id: 'ac',
+    icon: 'snowflake',
+    category: 'Substituição de equipamento',
+    priority: 'high',
+    title: 'Substitua seu ar-condicionado por um modelo inverter',
+    description: 'Seu ar-condicionado convencional consome 35% mais energia que modelos inverter modernos. A economia anual pode chegar a R$ 450.',
+    annualSaving: 'R$ 450/ano',
+    current: { name:'Ar-condicionado Convencional', consumption:'245 kWh/mês', efficiency:'C', effClass:'badge-danger' },
+    recommended: { name:'Ar-condicionado Inverter', consumption:'160 kWh/mês', efficiency:'A++', effClass:'badge-success' },
+    impact: { money:'R$ 450/ano', kwh:'85 kWh', co2:'34 kg' },
+    steps: [
+      { title:'Solicite uma visita técnica', description:'Nossos especialistas avaliarão sua situação' },
+      { title:'Receba um orçamento detalhado', description:'Com análise de retorno do investimento' },
+      { title:'Implemente a recomendação', description:'E acompanhe a economia no dashboard' },
+    ],
+  },
+  {
+    id: 'geladeira',
+    icon: 'refrigerator',
+    category: 'Otimização',
+    priority: 'medium',
+    title: 'Ajuste a temperatura da geladeira',
+    description: 'A temperatura atual está muito baixa. Ajustar para -18°C no freezer e 4°C no refrigerador pode economizar até 15% de energia.',
+    annualSaving: 'R$ 85/ano',
+    current: { name:'Geladeira Atual', consumption:'85 kWh/mês', efficiency:'B', effClass:'badge-warning' },
+    recommended: { name:'Configuração otimizada', consumption:'72 kWh/mês', efficiency:'A', effClass:'badge-success' },
+    impact: { money:'R$ 85/ano', kwh:'13 kWh', co2:'5 kg' },
+    steps: [
+      { title:'Solicite uma visita técnica', description:'Nossos especialistas avaliarão sua situação' },
+      { title:'Receba um orçamento detalhado', description:'Com análise de retorno do investimento' },
+      { title:'Implemente a recomendação', description:'E acompanhe a economia no dashboard' },
+    ],
+  },
+  {
+    id: 'maquina',
+    icon: 'shirt',
+    category: 'Substituição de equipamento',
+    priority: 'medium',
+    title: 'Troque para uma máquina de lavar mais eficiente',
+    description: 'Máquinas com selo A de eficiência energética consomem até 40% menos energia e água. Economia estimada ao longo de 5 anos: R$ 1.200.',
+    annualSaving: 'R$ 240/ano',
+    current: { name:'Máquina de Lavar Atual', consumption:'65 kWh/mês', efficiency:'C', effClass:'badge-danger' },
+    recommended: { name:'Máquina Eficiente', consumption:'39 kWh/mês', efficiency:'A', effClass:'badge-success' },
+    impact: { money:'R$ 240/ano', kwh:'26 kWh', co2:'9 kg' },
+    steps: [
+      { title:'Solicite orientação técnica', description:'Vamos indicar modelos compatíveis com sua necessidade' },
+      { title:'Compare custo e retorno', description:'Avalie em quanto tempo o investimento se paga' },
+      { title:'Planeje a substituição', description:'Implemente no melhor momento para o seu orçamento' },
+    ],
+  },
+];
+
+let activeCount = RECOMMENDATIONS.length;
+
+function renderRecommendations() {
+  document.getElementById('recsList').innerHTML = RECOMMENDATIONS.map(r => {
+    const p = PRIORITY[r.priority];
+    return `
+    <article class="card p-6" id="rec-${r.id}">
+      <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-6">
+        <div class="flex items-start gap-4 flex-1 min-w-0">
+          <div class="w-14 h-14 rounded-2xl bg-primary/15 text-primary-hover dark:text-primary flex items-center justify-center shrink-0">
+            <i data-lucide="${r.icon}" class="w-6 h-6" aria-hidden="true"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="badge-neutral">${r.category}</span>
+              <span class="${p.badge}"><i data-lucide="${p.icon}" class="w-3 h-3" aria-hidden="true"></i> ${p.label}</span>
+            </div>
+            <h2 class="mt-3 text-lg sm:text-xl font-semibold text-text">${r.title}</h2>
+            <p class="mt-2 text-sm sm:text-[15px] leading-relaxed text-text-muted max-w-[860px]">${r.description}</p>
+          </div>
+        </div>
+        <div class="text-left md:text-right shrink-0">
+          <p class="text-xl sm:text-2xl font-bold text-success">${r.annualSaving}</p>
+          <p class="text-xs text-text-muted">Economia anual</p>
+        </div>
+      </div>
+
+      <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <p class="text-sm font-medium mb-3 text-text">Atual</p>
+          <div class="rounded-2xl bg-surface-alt p-5">
+            <h3 class="text-base font-medium text-text">${r.current.name}</h3>
+            <p class="mt-2 text-sm text-text-muted">Consumo: ${r.current.consumption}</p>
+            <div class="mt-3 flex items-center gap-2">
+              <span class="text-xs text-text-muted">Eficiência:</span>
+              <span class="${r.current.effClass}">${r.current.efficiency}</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <p class="text-sm font-medium mb-3 text-primary-hover dark:text-primary flex items-center gap-1.5">
+            <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i> Recomendado
+          </p>
+          <div class="rounded-2xl bg-primary/10 border border-primary/30 p-5">
+            <h3 class="text-base font-medium text-text">${r.recommended.name}</h3>
+            <p class="mt-2 text-sm text-text-muted">Consumo: ${r.recommended.consumption}</p>
+            <div class="mt-3 flex items-center gap-2">
+              <span class="text-xs text-text-muted">Eficiência:</span>
+              <span class="${r.recommended.effClass}">${r.recommended.efficiency}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="details-${r.id}" class="hidden mt-6 pt-6 border-t border-border">
+        <h3 class="text-base font-semibold text-text">Impacto esperado</h3>
+        <div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="rounded-2xl bg-success-bg p-5 text-center">
+            <i data-lucide="dollar-sign" class="w-5 h-5 text-success mx-auto" aria-hidden="true"></i>
+            <p class="mt-2 text-xl font-bold text-success">${r.impact.money}</p>
+            <p class="mt-1 text-xs text-text-muted">Economia anual</p>
+          </div>
+          <div class="rounded-2xl bg-primary/10 p-5 text-center">
+            <i data-lucide="zap" class="w-5 h-5 text-primary-hover dark:text-primary mx-auto" aria-hidden="true"></i>
+            <p class="mt-2 text-xl font-bold text-text">${r.impact.kwh}</p>
+            <p class="mt-1 text-xs text-text-muted">Redução mensal</p>
+          </div>
+          <div class="rounded-2xl bg-info-bg p-5 text-center">
+            <i data-lucide="leaf" class="w-5 h-5 text-info mx-auto" aria-hidden="true"></i>
+            <p class="mt-2 text-xl font-bold text-text">${r.impact.co2}</p>
+            <p class="mt-1 text-xs text-text-muted">Menos CO₂/mês</p>
+          </div>
+        </div>
+
+        <h3 class="mt-6 text-base font-semibold text-text">Próximos passos</h3>
+        <div class="mt-4 space-y-3">
+          ${r.steps.map((s, i) => `
+          <div class="flex items-start gap-4 rounded-2xl bg-surface-alt p-4">
+            <div class="w-8 h-8 rounded-full bg-primary text-primary-contrast text-sm font-bold flex items-center justify-center shrink-0">${i + 1}</div>
+            <div>
+              <p class="text-[15px] font-medium text-text">${s.title}</p>
+              <p class="mt-1 text-sm text-text-muted">${s.description}</p>
+            </div>
+          </div>`).join('')}
+        </div>
+      </div>
+
+      <div class="mt-6 flex items-center gap-3 flex-wrap">
+        <a href="suporte.html" class="btn-primary">
+          <i data-lucide="headphones" class="w-[18px] h-[18px]" aria-hidden="true"></i>
+          <span>Solicitar suporte técnico</span>
+        </a>
+        <button type="button" id="btn-${r.id}" aria-expanded="false" aria-controls="details-${r.id}" onclick="toggleDetails('${r.id}')" class="btn-secondary">
+          <span class="details-label">Ver mais detalhes</span>
+          <i data-lucide="chevron-down" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+        <button type="button" onclick="dismissRecommendation('${r.id}')" class="btn-ghost">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+          <span>Dispensar</span>
+        </button>
+      </div>
+    </article>`;
+  }).join('');
+  EcoFlux.icons();
+}
+
+function toggleDetails(id) {
+  const panel = document.getElementById(`details-${id}`);
+  const btn = document.getElementById(`btn-${id}`);
+  const expanded = btn.getAttribute('aria-expanded') === 'true';
+
+  btn.setAttribute('aria-expanded', String(!expanded));
+  panel.classList.toggle('hidden');
+  btn.querySelector('.details-label').textContent = expanded ? 'Ver mais detalhes' : 'Ocultar detalhes';
+  btn.querySelector('[data-lucide]').setAttribute('data-lucide', expanded ? 'chevron-down' : 'chevron-up');
+  EcoFlux.icons();
+}
+
+function dismissRecommendation(id) {
+  const card = document.getElementById(`rec-${id}`);
+  if (!card) return;
+  card.remove();
+  activeCount = Math.max(0, activeCount - 1);
+  document.getElementById('countActive').textContent = activeCount;
+  EcoFlux.toast('Recomendação dispensada.', 'info', 2000);
+}
+
+renderRecommendations();
+</script>
+</body>
+</html>

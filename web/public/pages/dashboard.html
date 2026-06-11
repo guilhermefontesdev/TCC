@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#1a130f" media="(prefers-color-scheme: dark)" />
+  <meta name="description" content="Painel de controle EcoFlux: acompanhe consumo de energia, custos estimados, alertas e recomendações inteligentes em tempo real." />
+  <title>Dashboard - EcoFlux</title>
+  <script>(function(){const t=localStorage.getItem('eco_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(t==='dark')document.documentElement.classList.add('dark');})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/app.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-bg text-text">
+<a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+<div id="navbar"></div>
+
+<main id="main-content" tabindex="-1" class="page-shell">
+
+  <!-- TOPO -->
+  <section class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+    <div>
+      <h1 id="greeting" class="text-[clamp(1.875rem,1.5rem+1.5vw,2.875rem)] leading-tight font-extrabold tracking-tight text-text">Carregando...</h1>
+      <p class="mt-2 text-base sm:text-[17px] text-text-muted">Aqui está o resumo do seu consumo de energia</p>
+    </div>
+    <div class="flex items-center gap-3 flex-wrap">
+      <div class="flex items-center gap-2 bg-surface border border-border rounded-xl px-4 py-2">
+        <span class="w-2 h-2 rounded-full bg-success animate-pulse-soft" aria-hidden="true"></span>
+        <span id="liveTime" class="text-[13px] font-medium text-text-muted tabular-nums">--:--:--</span>
+      </div>
+      <button type="button" onclick="refreshDashboard()" class="btn-primary btn-sm">
+        <i data-lucide="refresh-cw" class="w-4 h-4" aria-hidden="true"></i>
+        <span>Atualizar</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- CARDS MÉTRICAS -->
+  <section class="mt-8 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+    <div class="card border-l-4 border-primary p-6">
+      <div class="flex items-start justify-between">
+        <p class="kpi-label">Consumo Atual</p>
+        <div class="w-10 h-10 rounded-xl bg-primary/15 text-primary-hover dark:text-primary flex items-center justify-center shrink-0">
+          <i data-lucide="activity" class="w-5 h-5" aria-hidden="true"></i>
+        </div>
+      </div>
+      <h2 id="cardConsumo" class="kpi-value mt-6 animate-slide-up" aria-live="polite">-- kWh</h2>
+      <p class="mt-1 text-xs text-text-muted">Este mês</p>
+      <div class="mt-3 flex items-center gap-1.5 text-xs">
+        <span id="cardConsumoTrend" class="font-medium"></span>
+        <span class="text-text-muted">vs. mês passado</span>
+      </div>
+    </div>
+
+    <div class="card border-l-4 border-success p-6">
+      <div class="flex items-start justify-between">
+        <p class="kpi-label">Economia</p>
+        <div class="w-10 h-10 rounded-xl bg-success-bg text-success flex items-center justify-center shrink-0">
+          <i data-lucide="trending-down" class="w-5 h-5" aria-hidden="true"></i>
+        </div>
+      </div>
+      <h2 id="cardEconomia" class="kpi-value mt-6 text-success animate-slide-up" aria-live="polite">--%</h2>
+      <p class="mt-1 text-xs text-text-muted">vs. mês passado</p>
+      <div class="mt-3 flex items-center gap-1.5 text-xs">
+        <i data-lucide="check" class="w-3.5 h-3.5 text-success" aria-hidden="true"></i>
+        <span class="text-text-muted">Meta mensal</span>
+      </div>
+    </div>
+
+    <div class="card border-l-4 border-primary p-6">
+      <div class="flex items-start justify-between">
+        <p class="kpi-label">Valor Estimado</p>
+        <div class="w-10 h-10 rounded-xl bg-primary/15 text-primary-hover dark:text-primary flex items-center justify-center shrink-0">
+          <i data-lucide="dollar-sign" class="w-5 h-5" aria-hidden="true"></i>
+        </div>
+      </div>
+      <h2 id="cardCusto" class="kpi-value mt-6 animate-slide-up" aria-live="polite">R$ --</h2>
+      <p class="mt-1 text-xs text-text-muted">Previsão mensal</p>
+      <div class="mt-3 flex items-center gap-1.5 text-xs">
+        <span class="text-text-muted">Tarifa: R$ 0,75/kWh</span>
+      </div>
+    </div>
+
+    <div class="card border-l-4 border-danger p-6">
+      <div class="flex items-start justify-between">
+        <p class="kpi-label">Alertas Ativos</p>
+        <div class="w-10 h-10 rounded-xl bg-danger-bg text-danger flex items-center justify-center shrink-0">
+          <i data-lucide="alert-triangle" class="w-5 h-5" aria-hidden="true"></i>
+        </div>
+      </div>
+      <h2 id="cardAlertas" class="kpi-value mt-6 animate-slide-up" aria-live="polite">--</h2>
+      <p class="mt-1 text-xs text-text-muted">Requerem atenção</p>
+      <div class="mt-3">
+        <a href="alertas.html" class="text-xs font-medium text-primary-hover dark:text-primary hover:underline">Ver todos →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GRÁFICOS -->
+  <section class="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-5">
+    <div class="card p-6">
+      <div class="flex items-center justify-between mb-5 gap-2">
+        <div class="flex items-center gap-2">
+          <i data-lucide="zap" class="w-5 h-5 text-primary-hover dark:text-primary" aria-hidden="true"></i>
+          <h3 class="text-base font-semibold text-text">Consumo Mensal (kWh)</h3>
+        </div>
+        <div class="flex items-center gap-1.5 text-xs text-text-muted">
+          <span class="w-2 h-2 rounded-full bg-success animate-pulse-soft inline-block" aria-hidden="true"></span>
+          Ao vivo
+        </div>
+      </div>
+      <div class="h-[280px]">
+        <canvas id="monthlyChart" role="img" aria-label="Gráfico de linha do consumo de energia mensal em kWh nos últimos 12 meses, comparado à meta de 290 kWh."></canvas>
+      </div>
+    </div>
+
+    <div class="card p-6">
+      <div class="flex items-center justify-between mb-5 gap-2">
+        <div class="flex items-center gap-2">
+          <i data-lucide="bar-chart-3" class="w-5 h-5 text-primary-hover dark:text-primary" aria-hidden="true"></i>
+          <h3 class="text-base font-semibold text-text">Consumo de Hoje (kWh/h)</h3>
+        </div>
+        <div>
+          <label for="todayPeriod" class="sr-only">Período exibido no gráfico de consumo</label>
+          <select id="todayPeriod" onchange="updateTodayChart()" class="text-xs bg-surface-alt border border-border rounded-lg px-2 py-1.5 text-text focus:border-primary focus:outline-none">
+            <option value="today">Hoje</option>
+            <option value="week">Semana</option>
+          </select>
+        </div>
+      </div>
+      <div class="h-[280px]">
+        <canvas id="todayChart" role="img" aria-label="Gráfico de barras do consumo de energia por hora hoje, em kWh."></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSIGHTS + TOP CONSUMIDORES -->
+  <section class="mt-6 grid grid-cols-1 lg:grid-cols-[1.2fr_0.8fr] gap-5">
+
+    <!-- INSIGHTS INTELIGENTES -->
+    <div class="card p-6">
+      <div class="flex items-center justify-between mb-5 gap-2">
+        <div class="flex items-center gap-2">
+          <i data-lucide="brain" class="w-5 h-5 text-primary-hover dark:text-primary" aria-hidden="true"></i>
+          <h3 class="text-base font-semibold text-text">Insights Inteligentes</h3>
+        </div>
+        <span class="badge-primary">IA Ativo</span>
+      </div>
+      <div id="insightsList" class="space-y-3"></div>
+    </div>
+
+    <!-- TOP CONSUMIDORES -->
+    <div class="card p-6">
+      <div class="flex items-center gap-2 mb-5">
+        <i data-lucide="plug-zap" class="w-5 h-5 text-primary-hover dark:text-primary" aria-hidden="true"></i>
+        <h3 class="text-base font-semibold text-text">Top Consumidores</h3>
+      </div>
+      <div id="topList" class="space-y-3"></div>
+    </div>
+  </section>
+
+  <!-- ALERTAS + RECOMENDAÇÕES (bottom) -->
+  <section class="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-5">
+    <div class="card p-6">
+      <div class="flex items-center gap-2 mb-5">
+        <i data-lucide="alert-triangle" class="w-5 h-5 text-danger" aria-hidden="true"></i>
+        <h3 class="text-base font-semibold text-text">Alertas de Consumo</h3>
+      </div>
+      <div class="space-y-3" id="alertasSection">
+        <div class="rounded-2xl border-l-4 border-danger bg-danger-bg px-4 py-4">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="badge-danger">Crítico</span>
+            <h4 class="text-[15px] font-semibold text-text">Ar Condicionado - Sala</h4>
+          </div>
+          <p class="mt-1.5 text-sm text-text-muted">Consumo 35% acima da média nas últimas 3 horas</p>
+          <a href="alertas.html" class="inline-block mt-2 text-sm font-medium text-primary-hover dark:text-primary hover:underline">Ver detalhes →</a>
+        </div>
+        <div class="rounded-2xl border-l-4 border-warning bg-warning-bg px-4 py-4">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="badge-warning">Atenção</span>
+            <h4 class="text-[15px] font-semibold text-text">Geladeira - Cozinha</h4>
+          </div>
+          <p class="mt-1.5 text-sm text-text-muted">Consumo irregular detectado — possível problema</p>
+          <a href="alertas.html" class="inline-block mt-2 text-sm font-medium text-primary-hover dark:text-primary hover:underline">Ver detalhes →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card p-6">
+      <div class="flex items-center gap-2 mb-5">
+        <i data-lucide="lightbulb" class="w-5 h-5 text-primary-hover dark:text-primary" aria-hidden="true"></i>
+        <h3 class="text-base font-semibold text-text">Recomendações</h3>
+      </div>
+      <div class="space-y-3">
+        <div class="rounded-2xl border border-primary/20 bg-primary/5 px-4 py-4 flex items-start justify-between gap-3">
+          <div>
+            <h4 class="text-sm font-semibold text-text">Substituir lâmpadas incandescentes</h4>
+            <p class="mt-1 text-xs text-text-muted">Economia estimada: R$ 25/mês</p>
+          </div>
+          <span class="badge-primary shrink-0">Alto</span>
+        </div>
+        <div class="rounded-2xl border border-primary/20 bg-primary/5 px-4 py-4 flex items-start justify-between gap-3">
+          <div>
+            <h4 class="text-sm font-semibold text-text">Ajustar ar para 23°C</h4>
+            <p class="mt-1 text-xs text-text-muted">Configure para 23°C em vez de 20°C</p>
+          </div>
+          <span class="badge-primary shrink-0">Médio</span>
+        </div>
+        <div class="rounded-2xl border border-primary/20 bg-primary/5 px-4 py-4 flex items-start justify-between gap-3">
+          <div>
+            <h4 class="text-sm font-semibold text-text">Desligar aparelhos em standby</h4>
+            <p class="mt-1 text-xs text-text-muted">5 dispositivos identificados em espera</p>
+          </div>
+          <span class="badge-primary shrink-0">Baixo</span>
+        </div>
+      </div>
+      <a href="recomendacoes.html" class="block mt-4 text-center text-sm font-medium text-primary-hover dark:text-primary hover:underline">Ver todas as recomendações →</a>
+    </div>
+  </section>
+
+</main>
+
+<script src="/js/ecoflux-core.js"></script>
+<script>
+EcoFlux.checkAuth();
+EcoFlux.renderNav('dashboard');
+
+const user = EcoFlux.getUser();
+const hour = new Date().getHours();
+const saudacao = hour < 12 ? 'Bom dia' : hour < 18 ? 'Boa tarde' : 'Boa noite';
+document.getElementById('greeting').textContent = `${saudacao}, ${(user?.nome || user?.name || 'Usuário').split(' ')[0]}!`;
+
+// ── GRÁFICOS (cores adaptadas ao tema) ────────────────────────────────────
+const mData = EcoFlux.monthlyData();
+const todayData = EcoFlux.hourlyData(24);
+const todayLabels = Array.from({length:24}, (_,i) => `${String(i).padStart(2,'0')}h`);
+
+function buildMonthlyChart() {
+  const c = EcoFlux.chartColors();
+  return new Chart(document.getElementById('monthlyChart'), {
+    type: 'line',
+    data: {
+      labels: mData.labels,
+      datasets: [
+        { label: 'Consumo', data: mData.data, borderColor: c.primary, backgroundColor: c.primary + '14', borderWidth: 2.5, pointRadius: 3, tension: 0.3, fill: true },
+        { label: 'Meta',    data: Array(12).fill(290), borderColor: c.success, borderWidth: 1.5, pointRadius: 0, borderDash: [5,5], tension: 0 },
+      ],
+    },
+    options: {
+      responsive:true, maintainAspectRatio:false,
+      plugins:{ legend:{ position:'bottom', labels:{ color:c.text, font:{family:'Poppins',size:12}, usePointStyle:true } }, tooltip:{enabled:true} },
+      scales:{
+        x:{ grid:{color:c.grid}, ticks:{color:c.text,font:{family:'Poppins',size:11}} },
+        y:{ min:0, max:450, ticks:{color:c.text,font:{family:'Poppins',size:11}}, grid:{color:c.grid} },
+      },
+    },
+  });
+}
+
+function buildTodayChart() {
+  const c = EcoFlux.chartColors();
+  return new Chart(document.getElementById('todayChart'), {
+    type: 'bar',
+    data: {
+      labels: todayLabels,
+      datasets: [{ data: todayData, backgroundColor: ctx => {
+        const cc = EcoFlux.chartColors();
+        const h = ctx.dataIndex;
+        const now = new Date().getHours();
+        return h === now ? cc.primary : cc.primary + '73';
+      }, borderRadius:6, borderSkipped:false, barThickness:12 }],
+    },
+    options: {
+      responsive:true, maintainAspectRatio:false,
+      plugins:{ legend:{display:false}, tooltip:{enabled:true} },
+      scales:{
+        x:{ grid:{display:false}, ticks:{color:c.text,font:{family:'Poppins',size:10}} },
+        y:{ ticks:{color:c.text,font:{family:'Poppins',size:11}}, grid:{color:c.grid} },
+      },
+    },
+  });
+}
+
+let monthlyChart = buildMonthlyChart();
+let todayChart = buildTodayChart();
+
+// Recolore os gráficos ao alternar entre tema claro/escuro
+window.addEventListener('eco-theme-change', () => {
+  const c = EcoFlux.chartColors();
+
+  monthlyChart.data.datasets[0].borderColor = c.primary;
+  monthlyChart.data.datasets[0].backgroundColor = c.primary + '14';
+  monthlyChart.data.datasets[1].borderColor = c.success;
+  monthlyChart.options.plugins.legend.labels.color = c.text;
+  monthlyChart.options.scales.x.grid.color = c.grid;
+  monthlyChart.options.scales.x.ticks.color = c.text;
+  monthlyChart.options.scales.y.grid.color = c.grid;
+  monthlyChart.options.scales.y.ticks.color = c.text;
+  monthlyChart.update();
+
+  todayChart.options.scales.x.ticks.color = c.text;
+  todayChart.options.scales.y.ticks.color = c.text;
+  todayChart.options.scales.y.grid.color = c.grid;
+  todayChart.update();
+});
+
+function updateTodayChart() {
+  const period = document.getElementById('todayPeriod').value;
+  const canvas = document.getElementById('todayChart');
+  if (period === 'week') {
+    const wk = EcoFlux.weeklyData();
+    todayChart.data.labels = wk.labels;
+    todayChart.data.datasets[0].data = wk.data;
+    todayChart.data.datasets[0].barThickness = 36;
+    canvas.setAttribute('aria-label', 'Gráfico de barras do consumo de energia por dia da semana, em kWh.');
+  } else {
+    todayChart.data.labels = todayLabels;
+    todayChart.data.datasets[0].data = EcoFlux.hourlyData(24);
+    todayChart.data.datasets[0].barThickness = 12;
+    canvas.setAttribute('aria-label', 'Gráfico de barras do consumo de energia por hora hoje, em kWh.');
+  }
+  todayChart.update('active');
+}
+
+// ── CARDS ─────────────────────────────────────────────────────────────────
+function updateCards() {
+  const consumo = EcoFlux.jitter(240, 0.04);
+  const economia = EcoFlux.jitter(20, 0.1);
+  const custo = (consumo * 0.75).toFixed(2);
+  const alertas = Math.floor(Math.random() * 3) + 1;
+
+  document.getElementById('cardConsumo').textContent = `${consumo.toFixed(0)} kWh`;
+  document.getElementById('cardEconomia').textContent = `-${economia.toFixed(1)}%`;
+  document.getElementById('cardCusto').textContent = `R$ ${(+custo).toLocaleString('pt-BR', {minimumFractionDigits:2})}`;
+  document.getElementById('cardAlertas').textContent = alertas;
+
+  const trend = EcoFlux.jitter(0, 1) > 0;
+  document.getElementById('cardConsumoTrend').innerHTML = `<span class="${trend ? 'text-danger' : 'text-success'}">${trend ? '↑' : '↓'} ${Math.abs(EcoFlux.jitter(8,0.3)).toFixed(1)}%</span>`;
+}
+
+// ── RELÓGIO ───────────────────────────────────────────────────────────────
+function updateClock() {
+  document.getElementById('liveTime').textContent = new Date().toLocaleTimeString('pt-BR', {hour:'2-digit',minute:'2-digit',second:'2-digit'});
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+// ── INSIGHTS ─────────────────────────────────────────────────────────────
+const INSIGHT_STYLES = {
+  warning: { cardBg: 'bg-warning-bg', cardBorder: 'border-warning/30', iconColor: 'text-warning' },
+  info:    { cardBg: 'bg-info-bg',    cardBorder: 'border-info/30',    iconColor: 'text-info' },
+  success: { cardBg: 'bg-success-bg', cardBorder: 'border-success/30', iconColor: 'text-success' },
+};
+
+function renderInsights() {
+  const insights = EcoFlux.getInsights(3);
+  document.getElementById('insightsList').innerHTML = insights.map(ins => {
+    const s = INSIGHT_STYLES[ins.type] || INSIGHT_STYLES.info;
+    return `<div class="rounded-2xl border ${s.cardBorder} ${s.cardBg} px-4 py-3.5 flex items-start gap-3 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card">
+      <i data-lucide="${ins.icon}" class="w-5 h-5 flex-shrink-0 mt-0.5 ${s.iconColor}" aria-hidden="true"></i>
+      <div class="flex-1 min-w-0">
+        <p class="text-sm font-semibold text-text">${ins.title}</p>
+        <p class="text-[13px] text-text-muted mt-0.5 leading-relaxed">${ins.desc}</p>
+        ${ins.action ? `<a href="alertas.html" class="text-xs font-medium mt-1 inline-block text-primary-hover dark:text-primary hover:underline">${ins.action} →</a>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+  EcoFlux.icons();
+}
+
+// ── TOP CONSUMIDORES ──────────────────────────────────────────────────────
+const TOP_DEVICES = [
+  { name:'Ar-condicionado', icon:'snowflake', pct:38, kwh:91.2, trend:'+5%', trendUp:true },
+  { name:'Chuveiro Elétrico', icon:'droplets', pct:22, kwh:52.8, trend:'-3%', trendUp:false },
+  { name:'Geladeira', icon:'refrigerator', pct:18, kwh:43.2, trend:'+1%', trendUp:true },
+  { name:'Televisão', icon:'tv', pct:10, kwh:24.0, trend:'-1%', trendUp:false },
+  { name:'Outros', icon:'plug', pct:12, kwh:28.8, trend:'0%', trendUp:null },
+];
+
+function renderTopDevices() {
+  document.getElementById('topList').innerHTML = TOP_DEVICES.map(d => `
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-xl bg-primary/15 text-primary-hover dark:text-primary flex items-center justify-center flex-shrink-0">
+        <i data-lucide="${d.icon}" class="w-[18px] h-[18px]" aria-hidden="true"></i>
+      </div>
+      <div class="flex-1 min-w-0">
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-medium text-text truncate">${d.name}</span>
+          <span class="text-xs font-semibold text-text ml-2">${EcoFlux.jitter(d.pct, 0.05).toFixed(0)}%</span>
+        </div>
+        <div class="mt-1 h-2 rounded-full bg-border overflow-hidden">
+          <div class="h-full rounded-full bg-primary" style="width:${d.pct}%;transition:width 1s ease;"></div>
+        </div>
+        <div class="flex justify-between mt-0.5">
+          <span class="text-[11px] text-text-muted">${EcoFlux.jitter(d.kwh, 0.04).toFixed(1)} kWh/mês</span>
+          ${d.trendUp !== null ? `<span class="text-[11px] font-medium ${d.trendUp ? 'text-danger' : 'text-success'}">${d.trend}</span>` : ''}
+        </div>
+      </div>
+    </div>`).join('');
+  EcoFlux.icons();
+}
+
+// ── ATUALIZAÇÃO EM TEMPO REAL ─────────────────────────────────────────────
+function refreshDashboard() {
+  updateCards();
+  renderInsights();
+  renderTopDevices();
+  // Atualiza último ponto do gráfico mensal
+  const now = new Date().getMonth();
+  monthlyChart.data.datasets[0].data[now] = EcoFlux.jitter(240, 0.06);
+  monthlyChart.update('none');
+  // Atualiza barra atual do hoje
+  const h = new Date().getHours();
+  todayChart.data.datasets[0].data[h] = EcoFlux.liveConsumption();
+  todayChart.update('none');
+  EcoFlux.toast('Dashboard atualizado!', 'success', 2000);
+}
+
+// Init
+updateCards();
+renderInsights();
+renderTopDevices();
+
+// Auto-refresh a cada 30 segundos
+setInterval(() => {
+  const h = new Date().getHours();
+  todayChart.data.datasets[0].data[h] = EcoFlux.liveConsumption();
+  todayChart.update('none');
+  updateCards();
+}, 30000);
+</script>
+</body>
+</html>

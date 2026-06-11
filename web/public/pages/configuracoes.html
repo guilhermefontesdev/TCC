@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#1a130f" media="(prefers-color-scheme: dark)" />
+  <meta name="description" content="Personalize tarifas, notificações, sincronização de dados e aparência do EcoFlux conforme suas preferências." />
+  <title>Configurações - EcoFlux</title>
+  <script>(function(){const t=localStorage.getItem('eco_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(t==='dark')document.documentElement.classList.add('dark');})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/app.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-bg text-text">
+<a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+<div id="navbar"></div>
+
+<main id="main-content" tabindex="-1" class="page-shell">
+
+  <!-- TOPO -->
+  <section>
+    <h1 class="text-[clamp(1.875rem,1.5rem+1.5vw,2.875rem)] leading-tight font-extrabold tracking-tight text-text">Configurações</h1>
+    <p class="mt-2 text-base sm:text-[17px] text-text-muted">Personalize o sistema conforme suas preferências</p>
+  </section>
+
+  <section class="mt-8 grid grid-cols-1 lg:grid-cols-[240px_1fr] gap-6 items-start">
+
+    <!-- NAVEGAÇÃO LATERAL -->
+    <nav id="settingsNav" aria-label="Categorias de configuração" class="card p-3 lg:sticky lg:top-24 flex lg:flex-col gap-1 overflow-x-auto lg:overflow-visible">
+      <a href="#tarifas" class="dd-item shrink-0" aria-current="page">
+        <i data-lucide="zap" class="w-[18px] h-[18px]" aria-hidden="true"></i><span>Tarifas</span>
+      </a>
+      <a href="#notificacoes" class="dd-item shrink-0">
+        <i data-lucide="bell" class="w-[18px] h-[18px]" aria-hidden="true"></i><span>Notificações</span>
+      </a>
+      <a href="#sincronizacao" class="dd-item shrink-0">
+        <i data-lucide="refresh-cw" class="w-[18px] h-[18px]" aria-hidden="true"></i><span>Sincronização</span>
+      </a>
+      <a href="#aparencia" class="dd-item shrink-0">
+        <i data-lucide="palette" class="w-[18px] h-[18px]" aria-hidden="true"></i><span>Aparência</span>
+      </a>
+      <a href="#sobre" class="dd-item shrink-0">
+        <i data-lucide="info" class="w-[18px] h-[18px]" aria-hidden="true"></i><span>Sobre</span>
+      </a>
+    </nav>
+
+    <div class="space-y-5 min-w-0">
+
+      <!-- TARIFA -->
+      <section id="tarifas" class="card p-6">
+        <div class="flex items-center gap-2 mb-5">
+          <i data-lucide="zap" class="w-[18px] h-[18px] text-primary-hover dark:text-primary" aria-hidden="true"></i>
+          <h2 class="text-base font-semibold text-text">Tarifas de Energia</h2>
+        </div>
+        <form onsubmit="event.preventDefault(); saveTarifa();">
+          <fieldset>
+            <legend class="sr-only">Configurações de tarifa de energia</legend>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="cTarifa" class="label">Tarifa (R$/kWh)</label>
+                <input id="cTarifa" type="number" step="0.01" value="0.75" class="input" oninput="updateTarifaPreview()" />
+                <p class="mt-1.5 text-xs text-text-muted">Tarifa padrão ANEEL para SP: R$ 0,75/kWh</p>
+              </div>
+              <div>
+                <label for="cMeta" class="label">Meta mensal (kWh)</label>
+                <input id="cMeta" type="number" value="290" class="input" />
+              </div>
+              <div>
+                <label for="cDistrib" class="label">Distribuidora</label>
+                <select id="cDistrib" class="input">
+                  <option value="enel">Enel São Paulo</option>
+                  <option value="cemig">Cemig (MG)</option>
+                  <option value="copel">Copel (PR)</option>
+                  <option value="celesc">Celesc (SC)</option>
+                  <option value="outro">Outra</option>
+                </select>
+              </div>
+              <div>
+                <label for="cTipoLig" class="label">Tipo de ligação</label>
+                <select id="cTipoLig" class="input">
+                  <option value="monofasico">Monofásico (127V)</option>
+                  <option value="bifasico">Bifásico (220V)</option>
+                  <option value="trifasico">Trifásico</option>
+                </select>
+              </div>
+            </div>
+            <div id="tarifaPreview" class="mt-4 rounded-2xl bg-primary/10 px-4 py-3 text-sm text-text">
+              <span class="font-semibold">Previsão com tarifa atual: </span>
+              <span id="tarifaCalc">--</span>
+            </div>
+            <button type="submit" class="btn-primary mt-4">
+              <i data-lucide="save" class="w-[18px] h-[18px]" aria-hidden="true"></i>
+              <span>Salvar configurações</span>
+            </button>
+          </fieldset>
+        </form>
+      </section>
+
+      <!-- NOTIFICAÇÕES -->
+      <section id="notificacoes" class="card p-6">
+        <div class="flex items-center gap-2 mb-5">
+          <i data-lucide="bell" class="w-[18px] h-[18px] text-primary-hover dark:text-primary" aria-hidden="true"></i>
+          <h2 class="text-base font-semibold text-text">Notificações e Alertas</h2>
+        </div>
+        <fieldset>
+          <legend class="sr-only">Preferências de notificação</legend>
+          <div id="notifList" class="divide-y divide-border"></div>
+        </fieldset>
+        <button type="button" onclick="saveNotifications()" class="btn-primary mt-5">
+          <i data-lucide="save" class="w-[18px] h-[18px]" aria-hidden="true"></i>
+          <span>Salvar</span>
+        </button>
+      </section>
+
+      <!-- SINCRONIZAÇÃO -->
+      <section id="sincronizacao" class="card p-6">
+        <div class="flex items-center gap-2 mb-5">
+          <i data-lucide="refresh-cw" class="w-[18px] h-[18px] text-primary-hover dark:text-primary" aria-hidden="true"></i>
+          <h2 class="text-base font-semibold text-text">Sincronização e Dados</h2>
+        </div>
+        <fieldset>
+          <legend class="sr-only">Sincronização e retenção de dados</legend>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="cSyncInterval" class="label">Intervalo de sincronização</label>
+              <select id="cSyncInterval" class="input">
+                <option value="5">A cada 5 minutos</option>
+                <option value="15" selected>A cada 15 minutos</option>
+                <option value="30">A cada 30 minutos</option>
+                <option value="60">A cada hora</option>
+              </select>
+            </div>
+            <div>
+              <label for="cRetention" class="label">Retenção de histórico</label>
+              <select id="cRetention" class="input">
+                <option value="30">30 dias</option>
+                <option value="90" selected>90 dias</option>
+                <option value="180">6 meses</option>
+                <option value="365">1 ano</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+        <div class="mt-4 flex items-center gap-3 flex-wrap">
+          <button type="button" onclick="syncNow()" class="btn-secondary">
+            <i data-lucide="refresh-cw" class="w-4 h-4" aria-hidden="true"></i>
+            <span>Sincronizar agora</span>
+          </button>
+          <button type="button" onclick="exportData()" class="btn-secondary">
+            <i data-lucide="download" class="w-4 h-4" aria-hidden="true"></i>
+            <span>Exportar dados (JSON)</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- APARÊNCIA -->
+      <section id="aparencia" class="card p-6">
+        <div class="flex items-center gap-2 mb-5">
+          <i data-lucide="palette" class="w-[18px] h-[18px] text-primary-hover dark:text-primary" aria-hidden="true"></i>
+          <h2 class="text-base font-semibold text-text">Aparência</h2>
+        </div>
+        <fieldset>
+          <legend class="label">Tema da interface</legend>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <label class="cursor-pointer rounded-2xl border-2 border-border p-4 text-center transition-colors has-[:checked]:border-primary has-[:checked]:bg-primary/10 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-bg">
+              <input type="radio" name="themeChoice" value="light" class="sr-only" onchange="applyThemeChoice('light')">
+              <i data-lucide="sun" class="w-6 h-6 mx-auto text-text-muted" aria-hidden="true"></i>
+              <p class="text-sm font-semibold mt-2 text-text">Claro</p>
+              <p class="text-xs text-text-muted">Padrão EcoFlux</p>
+            </label>
+            <label class="cursor-pointer rounded-2xl border-2 border-border p-4 text-center transition-colors has-[:checked]:border-primary has-[:checked]:bg-primary/10 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-bg">
+              <input type="radio" name="themeChoice" value="dark" class="sr-only" onchange="applyThemeChoice('dark')">
+              <i data-lucide="moon" class="w-6 h-6 mx-auto text-text-muted" aria-hidden="true"></i>
+              <p class="text-sm font-semibold mt-2 text-text">Escuro</p>
+              <p class="text-xs text-text-muted">Conforto visual à noite</p>
+            </label>
+            <label class="cursor-pointer rounded-2xl border-2 border-border p-4 text-center transition-colors has-[:checked]:border-primary has-[:checked]:bg-primary/10 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-bg">
+              <input type="radio" name="themeChoice" value="auto" class="sr-only" onchange="applyThemeChoice('auto')">
+              <i data-lucide="monitor" class="w-6 h-6 mx-auto text-text-muted" aria-hidden="true"></i>
+              <p class="text-sm font-semibold mt-2 text-text">Automático</p>
+              <p class="text-xs text-text-muted">Segue o sistema operacional</p>
+            </label>
+          </div>
+        </fieldset>
+      </section>
+
+      <!-- SOBRE -->
+      <section id="sobre" class="card p-6">
+        <div class="flex items-center gap-2 mb-5">
+          <i data-lucide="info" class="w-[18px] h-[18px] text-primary-hover dark:text-primary" aria-hidden="true"></i>
+          <h2 class="text-base font-semibold text-text">Sobre o EcoFlux</h2>
+        </div>
+        <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 text-sm">
+          <div class="flex justify-between border-b border-border py-2.5"><dt class="text-text-muted">Versão</dt><dd class="font-medium text-text">2.0.0 (TCC 2026)</dd></div>
+          <div class="flex justify-between border-b border-border py-2.5"><dt class="text-text-muted">Ambiente</dt><dd class="font-medium text-text">Desenvolvimento</dd></div>
+          <div class="flex justify-between border-b border-border py-2.5"><dt class="text-text-muted">Backend</dt><dd class="font-medium text-text">Node.js + Express</dd></div>
+          <div class="flex justify-between border-b border-border py-2.5"><dt class="text-text-muted">Banco de dados</dt><dd class="font-medium text-text">Supabase (PostgreSQL)</dd></div>
+          <div class="flex justify-between py-2.5"><dt class="text-text-muted">Integração IoT</dt><dd class="font-medium text-text">API Tuya</dd></div>
+          <div class="flex justify-between py-2.5"><dt class="text-text-muted">IA/Chatbot</dt><dd class="font-medium text-text">Anthropic Claude</dd></div>
+        </dl>
+      </section>
+
+    </div>
+  </section>
+
+</main>
+
+<script src="/js/ecoflux-core.js"></script>
+<script>
+EcoFlux.checkAuth();
+EcoFlux.renderNav(null);
+
+// ── TARIFAS ───────────────────────────────────────────────────────────────
+function updateTarifaPreview() {
+  const t = parseFloat(document.getElementById('cTarifa').value) || 0.75;
+  const kwh = 240;
+  document.getElementById('tarifaCalc').textContent = `240 kWh × R$ ${t.toFixed(2)} = R$ ${(kwh * t).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`;
+}
+
+function saveTarifa() {
+  const t = parseFloat(document.getElementById('cTarifa').value);
+  if (!t || t <= 0) { EcoFlux.toast('Informe uma tarifa válida.', 'error'); return; }
+  localStorage.setItem('eco_tarifa', t);
+  localStorage.setItem('eco_meta', document.getElementById('cMeta').value);
+  EcoFlux.toast('Configurações de tarifa salvas!', 'success');
+}
+
+// ── NOTIFICAÇÕES ──────────────────────────────────────────────────────────
+const NOTIFICATIONS = [
+  { id: 'high-consumption', label: 'Alertas de consumo elevado', desc: 'Notificar quando superar 30% da média', checked: true },
+  { id: 'weekly-report',    label: 'Relatório semanal automático', desc: 'Toda segunda-feira às 08:00', checked: true },
+  { id: 'peak-tariff',      label: 'Alerta de pico de tarifa', desc: 'Aviso no horário de ponta (18h-21h)', checked: true },
+  { id: 'device-issue',     label: 'Dispositivos com problema', desc: 'Detecção automática de falhas', checked: true },
+  { id: 'goal-risk',        label: 'Meta mensal em risco', desc: 'Aviso quando estiver próximo do limite', checked: false },
+];
+
+function renderNotifications() {
+  document.getElementById('notifList').innerHTML = NOTIFICATIONS.map(n => `
+    <div class="flex items-center justify-between gap-4 py-4 first:pt-0 last:pb-0">
+      <div>
+        <p id="label-${n.id}" class="text-sm font-medium text-text">${n.label}</p>
+        <p class="text-xs text-text-muted mt-0.5">${n.desc}</p>
+      </div>
+      <button type="button" role="switch" aria-checked="${n.checked}" aria-labelledby="label-${n.id}" class="switch flex-shrink-0" onclick="toggleNotification('${n.id}')">
+        <span class="switch-thumb"></span>
+      </button>
+    </div>`).join('');
+}
+
+function toggleNotification(id) {
+  const n = NOTIFICATIONS.find(x => x.id === id);
+  n.checked = !n.checked;
+  renderNotifications();
+}
+
+function saveNotifications() {
+  EcoFlux.toast('Notificações salvas!', 'success');
+}
+
+// ── SINCRONIZAÇÃO ─────────────────────────────────────────────────────────
+function syncNow() { EcoFlux.toast('Sincronizando...', 'info', 2000); }
+function exportData() { EcoFlux.toast('Exportando dados...', 'info'); }
+
+// ── APARÊNCIA ─────────────────────────────────────────────────────────────
+function initThemeChoice() {
+  const stored = localStorage.getItem('eco_theme');
+  const choice = stored === 'dark' ? 'dark' : stored === 'light' ? 'light' : 'auto';
+  const radio = document.querySelector(`input[name="themeChoice"][value="${choice}"]`);
+  if (radio) radio.checked = true;
+}
+
+function applyThemeChoice(choice) {
+  if (choice === 'auto') {
+    localStorage.removeItem('eco_theme');
+    const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.classList.toggle('dark', dark);
+    window.dispatchEvent(new CustomEvent('eco-theme-change'));
+  } else {
+    EcoFlux.setTheme(choice);
+  }
+  EcoFlux.toast('Tema atualizado!', 'success', 2000);
+}
+
+// ── NAVEGAÇÃO LATERAL (scroll-spy) ────────────────────────────────────────
+const settingsSections = document.querySelectorAll('main section[id]');
+const settingsLinks = document.querySelectorAll('#settingsNav .dd-item');
+
+const settingsObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    settingsLinks.forEach(l => l.removeAttribute('aria-current'));
+    const link = document.querySelector(`#settingsNav .dd-item[href="#${entry.target.id}"]`);
+    if (link) link.setAttribute('aria-current', 'page');
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+
+settingsSections.forEach(s => settingsObserver.observe(s));
+
+renderNotifications();
+updateTarifaPreview();
+initThemeChoice();
+</script>
+</body>
+</html>

@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recomendações - EcoFlux</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .card-border {
+      box-shadow: 0 0 0 1px rgba(222, 214, 205, 0.95);
+    }
+
+    .modal-hidden {
+      display: none;
+    }
+  </style>
+</head>
+
+<body class="bg-[#f4f1eb] text-[#3b241d]">
+
+  <!-- NAVBAR -->
+  <header class="bg-[#f8f8f8] border-b border-[#e5ddd3]">
+    <div class="max-w-[1280px] mx-auto px-8 h-[72px] flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-[#f2b400] flex items-center justify-center text-[#3b241d] text-xl font-bold">
+          ⚡
+        </div>
+        <span class="text-[22px] font-semibold text-[#3d241c]">EcoFlux</span>
+      </div>
+
+      <nav class="flex items-center gap-12 text-[15px] font-medium">
+        <a href="dashboard.html" class="hover:text-[#e0a900] transition">Dashboard</a>
+        <a href="equipamentos.html" class="hover:text-[#e0a900] transition">Equipamentos</a>
+        <a href="recomendacoes.html" class="text-[#e0a900]">Recomendações</a>
+        <a href="suporte.html" class="hover:text-[#e0a900] transition">Suporte</a>
+      </nav>
+
+      <a href="login.html" class="text-[15px] font-medium hover:text-[#e0a900] transition">
+        Sair
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-[1280px] mx-auto px-8 py-10">
+    <!-- TOPO -->
+    <section>
+      <h1 class="text-[50px] leading-tight font-extrabold tracking-[-1.2px] text-[#3b241d]">
+        Recomendações de Economia
+      </h1>
+      <p class="mt-2 text-[18px] text-[#7a5d50]">
+        Sugestões personalizadas para reduzir seu consumo e economizar energia
+      </p>
+    </section>
+
+    <!-- RESUMO -->
+    <section class="mt-8 grid grid-cols-3 gap-6">
+      <div class="bg-[#f8f8f8] rounded-3xl p-7 card-border border-l-4 border-[#f2b400]">
+        <div class="flex items-start justify-between">
+          <p class="text-[16px] text-[#6f5649]">Economia Potencial</p>
+          <span class="text-[#f2b400] text-xl">⌁</span>
+        </div>
+        <p class="mt-8 text-[28px] font-bold">R$ 775</p>
+        <p class="text-[14px] text-[#7a5d50]">Por ano</p>
+      </div>
+
+      <div class="bg-[#f8f8f8] rounded-3xl p-7 card-border border-l-4 border-[#67bf6c]">
+        <div class="flex items-start justify-between">
+          <p class="text-[16px] text-[#6f5649]">Recomendações Ativas</p>
+          <span class="text-[#67bf6c] text-xl">💡</span>
+        </div>
+        <p class="mt-8 text-[28px] font-bold">3</p>
+        <p class="text-[14px] text-[#7a5d50]">Aguardando ação</p>
+      </div>
+
+      <div class="bg-[#f8f8f8] rounded-3xl p-7 card-border border-l-4 border-[#f3a32a]">
+        <div class="flex items-start justify-between">
+          <p class="text-[16px] text-[#6f5649]">Impacto Ambiental</p>
+          <span class="text-[#f3a32a] text-xl">🏅</span>
+        </div>
+        <p class="mt-8 text-[28px] font-bold">-320kg</p>
+        <p class="text-[14px] text-[#7a5d50]">CO₂ por ano</p>
+      </div>
+    </section>
+
+    <!-- RECOMENDAÇÃO 1 -->
+    <section class="mt-8 bg-[#f8f8f8] rounded-3xl p-6 card-border">
+      <div class="flex items-start justify-between gap-8">
+        <div class="flex items-start gap-4 flex-1">
+          <div class="w-14 h-14 rounded-2xl bg-[#f3ead2] flex items-center justify-center text-[#e0a900] text-2xl">
+            🌀
+          </div>
+
+          <div class="flex-1">
+            <div class="flex items-center gap-3 flex-wrap">
+              <span class="rounded-full border border-[#ddd4ca] px-4 py-1 text-[14px]">
+                Substituição de equipamento
+              </span>
+              <span class="rounded-full bg-[#f8e4e3] border border-[#f1c3c0] px-4 py-1 text-[14px] text-[#ef5350]">
+                Alta prioridade
+              </span>
+            </div>
+
+            <h2 class="mt-4 text-[22px] font-semibold">
+              Substitua seu ar condicionado por um modelo inverter
+            </h2>
+
+            <p class="mt-3 text-[16px] leading-8 text-[#6f5649] max-w-[860px]">
+              Seu ar condicionado convencional consome 35% mais energia que modelos inverter modernos.
+              A economia anual pode chegar a R$ 450.
+            </p>
+          </div>
+        </div>
+
+        <div class="text-right shrink-0">
+          <p class="text-[18px] text-[#67bf6c] font-bold md:text-[22px]">R$ 450/ano</p>
+          <p class="text-[14px] text-[#7a5d50]">Economia anual</p>
+        </div>
+      </div>
+
+      <div class="mt-8 grid grid-cols-2 gap-6">
+        <div>
+          <p class="text-[16px] font-medium mb-4">Atual</p>
+          <div class="rounded-2xl bg-[#f3efea] p-5">
+            <h3 class="text-[18px] font-medium">Ar Condicionado Convencional</h3>
+            <p class="mt-2 text-[16px] text-[#6f5649]">Consumo: 245 kWh/mês</p>
+            <div class="mt-3 flex items-center gap-2">
+              <span class="text-[15px] text-[#6f5649]">Eficiência:</span>
+              <span class="rounded-full border border-[#ddd4ca] px-3 py-1 text-[13px] text-[#ef5350]">C</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <p class="text-[16px] font-medium mb-4 text-[#e0a900]">→ Recomendado</p>
+          <div class="rounded-2xl bg-[#f8f5eb] border border-[#ecd594] p-5">
+            <h3 class="text-[18px] font-medium">Ar Condicionado Inverter</h3>
+            <p class="mt-2 text-[16px] text-[#6f5649]">Consumo: 160 kWh/mês</p>
+            <div class="mt-3 flex items-center gap-2">
+              <span class="text-[15px] text-[#6f5649]">Eficiência:</span>
+              <span class="rounded-full border border-[#d9e9d6] px-3 py-1 text-[13px] text-[#67bf6c]">A++</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 flex items-center gap-3 flex-wrap">
+        <a href="suporte.html" class="inline-flex items-center justify-center h-[42px] px-6 rounded-2xl bg-[#f2b400] text-[16px] font-medium hover:bg-[#e2aa00] transition">
+          Solicitar suporte técnico
+        </a>
+
+        <button
+          class="open-modal inline-flex items-center justify-center h-[42px] px-6 rounded-2xl border border-[#ddd4ca] bg-[#f3efea] text-[16px] font-medium"
+          data-key="geladeira"
+        >
+          Ver mais detalhes
+        </button>
+
+        <button class="h-[42px] px-4 text-[16px] font-medium">
+          Dispensar
+        </button>
+      </div>
+    </section>
+
+    <!-- RECOMENDAÇÃO 2 -->
+    <section class="mt-6 bg-[#f8f8f8] rounded-3xl p-6 card-border">
+      <div class="flex items-start justify-between gap-8">
+        <div class="flex items-start gap-4 flex-1">
+          <div class="w-14 h-14 rounded-2xl bg-[#f3ead2] flex items-center justify-center text-[#e0a900] text-2xl">
+            🧊
+          </div>
+
+          <div class="flex-1">
+            <div class="flex items-center gap-3 flex-wrap">
+              <span class="rounded-full border border-[#ddd4ca] px-4 py-1 text-[14px]">
+                Otimização
+              </span>
+              <span class="rounded-full bg-[#f8eedf] border border-[#f0d5a7] px-4 py-1 text-[14px] text-[#f3a32a]">
+                Média prioridade
+              </span>
+            </div>
+
+            <h2 class="mt-4 text-[22px] font-semibold">
+              Ajuste a temperatura da geladeira
+            </h2>
+
+            <p class="mt-3 text-[16px] leading-8 text-[#6f5649] max-w-[860px]">
+              A temperatura atual está muito baixa. Ajustar para -18°C no freezer e 4°C no refrigerador
+              pode economizar até 15% de energia.
+            </p>
+          </div>
+        </div>
+
+        <div class="text-right shrink-0">
+          <p class="text-[18px] text-[#67bf6c] font-bold md:text-[22px]">R$ 85/ano</p>
+          <p class="text-[14px] text-[#7a5d50]">Economia anual</p>
+        </div>
+      </div>
+
+      <div class="mt-8 grid grid-cols-2 gap-6">
+        <div>
+          <p class="text-[16px] font-medium mb-4">Atual</p>
+          <div class="rounded-2xl bg-[#f3efea] p-5">
+            <h3 class="text-[18px] font-medium">Geladeira Atual</h3>
+            <p class="mt-2 text-[16px] text-[#6f5649]">Consumo: 85 kWh/mês</p>
+            <div class="mt-3 flex items-center gap-2">
+              <span class="text-[15px] text-[#6f5649]">Eficiência:</span>
+              <span class="rounded-full border border-[#ddd4ca] px-3 py-1 text-[13px] text-[#f3a32a]">B</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <p class="text-[16px] font-medium mb-4 text-[#e0a900]">→ Recomendado</p>
+          <div class="rounded-2xl bg-[#f8f5eb] border border-[#ecd594] p-5">
+            <h3 class="text-[18px] font-medium">Configuração otimizada</h3>
+            <p class="mt-2 text-[16px] text-[#6f5649]">Consumo: 72 kWh/mês</p>
+            <div class="mt-3 flex items-center gap-2">
+              <span class="text-[15px] text-[#6f5649]">Eficiência:</span>
+              <span class="rounded-full border border-[#d9e9d6] px-3 py-1 text-[13px] text-[#67bf6c]">A</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 flex items-center gap-3 flex-wrap">
+        <a href="suporte.html" class="inline-flex items-center justify-center h-[42px] px-6 rounded-2xl bg-[#f2b400] text-[16px] font-medium hover:bg-[#e2aa00] transition">
+          Solicitar suporte técnico
+        </a>
+
+        <button
+          class="open-modal inline-flex items-center justify-center h-[42px] px-6 rounded-2xl border border-[#ddd4ca] bg-[#f3efea] text-[16px] font-medium"
+          data-key="geladeira"
+        >
+          Ver mais detalhes
+        </button>
+
+        <button class="h-[42px] px-4 text-[16px] font-medium">
+          Dispensar
+        </button>
+      </div>
+    </section>
+
+    <!-- RECOMENDAÇÃO 3 -->
+    <section class="mt-6 bg-[#f8f8f8] rounded-3xl p-6 card-border">
+      <div class="flex items-start justify-between gap-8">
+        <div class="flex items-start gap-4 flex-1">
+          <div class="w-14 h-14 rounded-2xl bg-[#f3ead2] flex items-center justify-center text-[#e0a900] text-2xl">
+            🧺
+          </div>
+
+          <div class="flex-1">
+            <div class="flex items-center gap-3 flex-wrap">
+              <span class="rounded-full border border-[#ddd4ca] px-4 py-1 text-[14px]">
+                Substituição de equipamento
+              </span>
+              <span class="rounded-full bg-[#f8eedf] border border-[#f0d5a7] px-4 py-1 text-[14px] text-[#f3a32a]">
+                Média prioridade
+              </span>
+            </div>
+
+            <h2 class="mt-4 text-[22px] font-semibold">
+              Troque para uma máquina de lavar mais eficiente
+            </h2>
+
+            <p class="mt-3 text-[16px] leading-8 text-[#6f5649] max-w-[860px]">
+              Máquinas com selo A de eficiência energética consomem até 40% menos energia e água.
+              Economia estimada ao longo de 5 anos: R$ 1.200.
+            </p>
+          </div>
+        </div>
+
+        <div class="text-right shrink-0">
+          <p class="text-[18px] text-[#67bf6c] font-bold md:text-[22px]">R$ 240/ano</p>
+          <p class="text-[14px] text-[#7a5d50]">Economia anual</p>
+        </div>
+      </div>
+
+      <div class="mt-8 grid grid-cols-2 gap-6">
+        <div>
+          <p class="text-[16px] font-medium mb-4">Atual</p>
+          <div class="rounded-2xl bg-[#f3efea] p-5">
+            <h3 class="text-[18px] font-medium">Máquina de Lavar Atual</h3>
+            <p class="mt-2 text-[16px] text-[#6f5649]">Consumo: 65 kWh/mês</p>
+            <div class="mt-3 flex items-center gap-2">
+              <span class="text-[15px] text-[#6f5649]">Eficiência:</span>
+              <span class="rounded-full border border-[#ddd4ca] px-3 py-1 text-[13px] text-[#ef5350]">C</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <p class="text-[16px] font-medium mb-4 text-[#e0a900]">→ Recomendado</p>
+          <div class="rounded-2xl bg-[#f8f5eb] border border-[#ecd594] p-5">
+            <h3 class="text-[18px] font-medium">Máquina Eficiente</h3>
+            <p class="mt-2 text-[16px] text-[#6f5649]">Consumo: 39 kWh/mês</p>
+            <div class="mt-3 flex items-center gap-2">
+              <span class="text-[15px] text-[#6f5649]">Eficiência:</span>
+              <span class="rounded-full border border-[#d9e9d6] px-3 py-1 text-[13px] text-[#67bf6c]">A</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 flex items-center gap-3 flex-wrap">
+        <a href="suporte.html" class="inline-flex items-center justify-center h-[42px] px-6 rounded-2xl bg-[#f2b400] text-[16px] font-medium hover:bg-[#e2aa00] transition">
+          Solicitar suporte técnico
+        </a>
+
+        <button
+          class="open-modal inline-flex items-center justify-center h-[42px] px-6 rounded-2xl border border-[#ddd4ca] bg-[#f3efea] text-[16px] font-medium"
+          data-key="maquina"
+        >
+          Ver mais detalhes
+        </button>
+
+        <button class="h-[42px] px-4 text-[16px] font-medium">
+          Dispensar
+        </button>
+      </div>
+    </section>
+
+    <!-- DICAS -->
+    <section class="mt-8 bg-[linear-gradient(90deg,#f8f5ee_0%,#f7f4ec_50%,#f8f5ee_100%)] rounded-3xl p-6 card-border">
+      <div class="flex items-center gap-3">
+        <span class="text-[#f2b400] text-xl">⚡</span>
+        <h3 class="text-[18px] font-semibold">Dicas rápidas de economia</h3>
+      </div>
+
+      <div class="mt-6 space-y-4">
+        <div class="flex items-center gap-4 text-[16px] text-[#6f5649]">
+          <span class="text-[#67bf6c] text-xl">✔</span>
+          Desligue aparelhos em standby à noite - economize até R$ 15/mês
+        </div>
+
+        <div class="flex items-center gap-4 text-[16px] text-[#6f5649]">
+          <span class="text-[#67bf6c] text-xl">✔</span>
+          Use a máquina de lavar com carga completa - reduza 30% do consumo
+        </div>
+
+        <div class="flex items-center gap-4 text-[16px] text-[#6f5649]">
+          <span class="text-[#67bf6c] text-xl">✔</span>
+          Substitua lâmpadas incandescentes por LED - economize R$ 25/mês
+        </div>
+
+        <div class="flex items-center gap-4 text-[16px] text-[#6f5649]">
+          <span class="text-[#67bf6c] text-xl">✔</span>
+          Limpe filtros do ar condicionado mensalmente - melhore eficiência em 15%
+        </div>
+
+        <div class="flex items-center gap-4 text-[16px] text-[#6f5649]">
+          <span class="text-[#67bf6c] text-xl">✔</span>
+          Use timer no chuveiro elétrico - reduza até 20% do consumo
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGRESSO -->
+    <section class="mt-8 bg-[#f8f8f8] rounded-3xl p-6 card-border">
+      <div class="flex items-center gap-3">
+        <span class="text-[#f2b400] text-xl">🏅</span>
+        <h3 class="text-[18px] font-semibold">Seu progresso</h3>
+      </div>
+
+      <div class="mt-8">
+        <div class="flex items-center justify-between text-[16px] mb-3">
+          <span class="text-[#6f5649]">Meta de economia mensal</span>
+          <strong>65% alcançado</strong>
+        </div>
+
+        <div class="w-full h-2 rounded-full bg-[#eadfb7] overflow-hidden">
+          <div class="h-full w-[65%] bg-[#e0a900]"></div>
+        </div>
+
+        <p class="mt-6 text-[16px] text-[#6f5649]">
+          Você está indo muito bem! Continue implementando as recomendações para atingir sua meta de economia.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL -->
+  <div id="detailsModal" class="modal-hidden fixed inset-0 z-50 bg-black/35 items-center justify-center px-4">
+    <div class="w-full max-w-[720px] rounded-[28px] bg-[#f8f5f0] p-6 shadow-2xl max-h-[92vh] overflow-y-auto">
+      <div class="flex items-start justify-between">
+        <div>
+          <h2 id="modalTitle" class="text-[28px] font-semibold">Detalhes</h2>
+          <p id="modalSubtitle" class="mt-4 text-[17px] leading-8 text-[#6f5649]">
+            Texto
+          </p>
+        </div>
+
+        <button id="closeModalTop" class="text-[28px] text-[#8a6c5f] leading-none">×</button>
+      </div>
+
+      <div class="mt-8 border-t border-[#e6ddd3] pt-6">
+        <h3 class="text-[18px] font-semibold">Comparação detalhada</h3>
+
+        <div class="mt-5 grid grid-cols-2 gap-6">
+          <div>
+            <p class="text-[16px] font-medium mb-4">Situação Atual</p>
+            <div class="rounded-2xl bg-[#f3efea] p-5">
+              <p class="text-[15px] text-[#7a5d50]">Modelo</p>
+              <h4 id="currentModel" class="mt-1 text-[18px] font-medium">Modelo atual</h4>
+
+              <p class="mt-5 text-[15px] text-[#7a5d50]">Consumo mensal</p>
+              <p id="currentConsumption" class="mt-1 text-[18px] font-medium">85 kWh/mês</p>
+
+              <p class="mt-5 text-[15px] text-[#7a5d50]">Eficiência energética</p>
+              <div class="mt-2">
+                <span id="currentEfficiency" class="rounded-full border px-3 py-1 text-[13px]">Classe B</span>
+              </div>
+
+              <div class="mt-5 border-t border-[#ddd4ca] pt-4">
+                <p class="text-[15px] text-[#7a5d50]">Custo mensal estimado</p>
+                <p id="currentCost" class="mt-1 text-[18px] font-bold text-[#ef5350]">R$ 68.00</p>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <p class="text-[16px] font-medium mb-4 text-[#e0a900]">→ Após Implementação</p>
+            <div class="rounded-2xl bg-[#f8f5eb] border border-[#ecd594] p-5">
+              <p class="text-[15px] text-[#7a5d50]">Modelo</p>
+              <h4 id="newModel" class="mt-1 text-[18px] font-medium">Configuração otimizada</h4>
+
+              <p class="mt-5 text-[15px] text-[#7a5d50]">Consumo mensal</p>
+              <p id="newConsumption" class="mt-1 text-[18px] font-medium">72 kWh/mês</p>
+
+              <p class="mt-5 text-[15px] text-[#7a5d50]">Eficiência energética</p>
+              <div class="mt-2">
+                <span id="newEfficiency" class="rounded-full border px-3 py-1 text-[13px]">Classe A</span>
+              </div>
+
+              <div class="mt-5 border-t border-[#e8dab5] pt-4">
+                <p class="text-[15px] text-[#7a5d50]">Custo mensal estimado</p>
+                <p id="newCost" class="mt-1 text-[18px] font-bold text-[#67bf6c]">R$ 57.60</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 border-t border-[#e6ddd3] pt-6">
+        <h3 class="text-[18px] font-semibold">Impacto esperado</h3>
+
+        <div class="mt-5 grid grid-cols-3 gap-4">
+          <div class="bg-[#e8f1e2] rounded-2xl p-5 text-center">
+            <p id="impactMoney" class="text-[24px] font-bold text-[#67bf6c]">R$ 85/ano</p>
+            <p class="mt-1 text-[14px] text-[#6f5649]">Economia anual</p>
+          </div>
+
+          <div class="bg-[#f3ead2] rounded-2xl p-5 text-center">
+            <p id="impactKwh" class="text-[24px] font-bold text-[#e0a900]">13 kWh</p>
+            <p class="mt-1 text-[14px] text-[#6f5649]">Redução mensal</p>
+          </div>
+
+          <div class="bg-[#f5e8d7] rounded-2xl p-5 text-center">
+            <p id="impactCo2" class="text-[24px] font-bold text-[#f3a32a]">5 kg</p>
+            <p class="mt-1 text-[14px] text-[#6f5649]">Menos CO₂/mês</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 border-t border-[#e6ddd3] pt-6">
+        <h3 class="text-[18px] font-semibold">Próximos passos</h3>
+
+        <div id="stepsContainer" class="mt-5 space-y-3"></div>
+      </div>
+
+      <div class="mt-8 flex justify-end gap-3">
+        <button id="closeModalBottom" class="h-[42px] px-6 rounded-2xl border border-[#ddd4ca] bg-[#f3efea] text-[16px] font-medium">
+          Fechar
+        </button>
+        <a href="suporte.html" class="inline-flex items-center justify-center h-[42px] px-6 rounded-2xl bg-[#f2b400] text-[16px] font-medium hover:bg-[#e2aa00] transition">
+          Solicitar suporte
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const modalData = {
+      geladeira: {
+        title: "Sobre esta recomendação",
+        subtitle: "A temperatura atual está muito baixa. Ajustar para -18°C no freezer e 4°C no refrigerador pode economizar até 15% de energia.",
+        currentModel: "Geladeira Atual",
+        currentConsumption: "85 kWh/mês",
+        currentEfficiency: "Classe B",
+        currentEfficiencyClass: "border-[#ddd4ca] text-[#f3a32a]",
+        currentCost: "R$ 68.00",
+        newModel: "Configuração otimizada",
+        newConsumption: "72 kWh/mês",
+        newEfficiency: "Classe A",
+        newEfficiencyClass: "border-[#d9e9d6] text-[#67bf6c]",
+        newCost: "R$ 57.60",
+        impactMoney: "R$ 85/ano",
+        impactKwh: "13 kWh",
+        impactCo2: "5 kg",
+        steps: [
+          {
+            title: "Solicite uma visita técnica",
+            description: "Nossos especialistas avaliarão sua situação"
+          },
+          {
+            title: "Receba um orçamento detalhado",
+            description: "Com análise de retorno do investimento"
+          },
+          {
+            title: "Implemente a recomendação",
+            description: "E acompanhe a economia no dashboard"
+          }
+        ]
+      },
+
+      maquina: {
+        title: "Sobre esta recomendação",
+        subtitle: "Máquinas com selo A de eficiência energética consomem menos energia e água. Essa troca pode gerar economia consistente ao longo dos próximos anos.",
+        currentModel: "Máquina de Lavar Atual",
+        currentConsumption: "65 kWh/mês",
+        currentEfficiency: "Classe C",
+        currentEfficiencyClass: "border-[#ddd4ca] text-[#ef5350]",
+        currentCost: "R$ 52.00",
+        newModel: "Máquina Eficiente",
+        newConsumption: "39 kWh/mês",
+        newEfficiency: "Classe A",
+        newEfficiencyClass: "border-[#d9e9d6] text-[#67bf6c]",
+        newCost: "R$ 31.20",
+        impactMoney: "R$ 240/ano",
+        impactKwh: "26 kWh",
+        impactCo2: "9 kg",
+        steps: [
+          {
+            title: "Solicite orientação técnica",
+            description: "Vamos indicar modelos compatíveis com sua necessidade"
+          },
+          {
+            title: "Compare custo e retorno",
+            description: "Avalie em quanto tempo o investimento se paga"
+          },
+          {
+            title: "Planeje a substituição",
+            description: "Implemente no melhor momento para seu orçamento"
+          }
+        ]
+      }
+    };
+
+    const modal = document.getElementById("detailsModal");
+    const openButtons = document.querySelectorAll(".open-modal");
+    const closeModalTop = document.getElementById("closeModalTop");
+    const closeModalBottom = document.getElementById("closeModalBottom");
+
+    function openModal(key) {
+      const data = modalData[key];
+      if (!data) return;
+
+      document.getElementById("modalTitle").textContent = data.title;
+      document.getElementById("modalSubtitle").textContent = data.subtitle;
+
+      document.getElementById("currentModel").textContent = data.currentModel;
+      document.getElementById("currentConsumption").textContent = data.currentConsumption;
+
+      const currentEfficiency = document.getElementById("currentEfficiency");
+      currentEfficiency.textContent = data.currentEfficiency;
+      currentEfficiency.className = `rounded-full border px-3 py-1 text-[13px] ${data.currentEfficiencyClass}`;
+
+      document.getElementById("currentCost").textContent = data.currentCost;
+
+      document.getElementById("newModel").textContent = data.newModel;
+      document.getElementById("newConsumption").textContent = data.newConsumption;
+
+      const newEfficiency = document.getElementById("newEfficiency");
+      newEfficiency.textContent = data.newEfficiency;
+      newEfficiency.className = `rounded-full border px-3 py-1 text-[13px] ${data.newEfficiencyClass}`;
+
+      document.getElementById("newCost").textContent = data.newCost;
+
+      document.getElementById("impactMoney").textContent = data.impactMoney;
+      document.getElementById("impactKwh").textContent = data.impactKwh;
+      document.getElementById("impactCo2").textContent = data.impactCo2;
+
+      const stepsContainer = document.getElementById("stepsContainer");
+      stepsContainer.innerHTML = "";
+
+      data.steps.forEach((step, index) => {
+        const stepElement = document.createElement("div");
+        stepElement.className = "flex items-start gap-4 rounded-2xl bg-[#f3efea] p-4";
+        stepElement.innerHTML = `
+          <div class="w-8 h-8 rounded-full bg-[#f2b400] text-[#2f211a] text-[14px] font-bold flex items-center justify-center shrink-0">
+            ${index + 1}
+          </div>
+          <div>
+            <p class="text-[18px] font-medium">${step.title}</p>
+            <p class="text-[15px] text-[#7a5d50] mt-1">${step.description}</p>
+          </div>
+        `;
+        stepsContainer.appendChild(stepElement);
+      });
+
+      modal.classList.remove("modal-hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeModal() {
+      modal.classList.add("modal-hidden");
+      modal.classList.remove("flex");
+    }
+
+    openButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        const key = button.dataset.key;
+        openModal(key);
+      });
+    });
+
+    closeModalTop.addEventListener("click", closeModal);
+    closeModalBottom.addEventListener("click", closeModal);
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+    });
+  </script>
+
+</body>
+</html>

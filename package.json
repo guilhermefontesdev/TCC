@@ -1,0 +1,38 @@
+{
+  "name": "ecoflux-backend",
+  "version": "1.0.0",
+  "description": "Backend da plataforma EcoFlux - Monitoramento de Eletrodomésticos IoT",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "concurrently -k -n CSS,API -c yellow,green \"npm:watch:css\" \"nodemon src/server.js\"",
+    "build:css": "tailwindcss -i ./web/src/styles/main.css -o ./web/public/css/app.css --minify",
+    "watch:css": "tailwindcss -i ./web/src/styles/main.css -o ./web/public/css/app.css --watch",
+    "postinstall": "npm run build:css",
+    "test": "echo \"Sem testes configurados\""
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.39.0",
+    "axios": "^1.6.5",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^4.18.2",
+    "express-rate-limit": "^7.1.5",
+    "express-validator": "^7.0.1",
+    "jsonwebtoken": "^9.0.2",
+    "node-cron": "^3.0.3",
+    "swagger-ui-express": "^5.0.0",
+    "yamljs": "^0.3.0"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.5.0",
+    "concurrently": "^10.0.3",
+    "nodemon": "^3.0.2",
+    "postcss": "^8.5.15",
+    "tailwindcss": "^3.4.19"
+  },
+  "engines": {
+    "node": ">=18.x"
+  }
+}

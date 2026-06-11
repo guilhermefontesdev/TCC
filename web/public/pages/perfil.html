@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#1a130f" media="(prefers-color-scheme: dark)" />
+  <meta name="description" content="Gerencie suas informações pessoais, senha e preferências de notificação na EcoFlux." />
+  <title>Meu Perfil - EcoFlux</title>
+  <script>(function(){const t=localStorage.getItem('eco_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(t==='dark')document.documentElement.classList.add('dark');})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/app.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-bg text-text">
+<a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+<div id="navbar"></div>
+
+<main id="main-content" tabindex="-1" class="page-shell">
+
+  <!-- TOPO -->
+  <section>
+    <h1 class="text-[clamp(1.875rem,1.5rem+1.5vw,2.875rem)] leading-tight font-extrabold tracking-tight text-text">Meu Perfil</h1>
+    <p class="mt-2 text-base sm:text-[17px] text-text-muted">Gerencie suas informações pessoais e preferências</p>
+  </section>
+
+  <section class="mt-8 grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-6 items-start">
+
+    <!-- AVATAR + STATS -->
+    <div class="space-y-5">
+      <div class="card p-6 text-center">
+        <div id="avatarCircle" aria-hidden="true" class="w-20 h-20 rounded-2xl bg-primary flex items-center justify-center text-4xl font-extrabold text-primary-contrast mx-auto mb-4">?</div>
+        <h2 id="profileName" class="text-base font-bold text-text">Carregando...</h2>
+        <p id="profileEmail" class="text-sm text-text-muted mt-1 break-all">--</p>
+        <span id="adminBadge" class="hidden mt-2 badge-warning">
+          <i data-lucide="shield" class="w-3 h-3" aria-hidden="true"></i> Administrador
+        </span>
+        <div class="mt-4 pt-4 border-t border-border text-sm text-text-muted">
+          Membro desde <span id="memberSince" class="font-medium text-text">--</span>
+        </div>
+      </div>
+
+      <div class="card p-5">
+        <h3 class="text-sm font-semibold text-text mb-4">Suas conquistas</h3>
+        <div class="space-y-3">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-primary/15 text-primary-hover dark:text-primary flex items-center justify-center shrink-0">
+              <i data-lucide="trophy" class="w-[18px] h-[18px]" aria-hidden="true"></i>
+            </div>
+            <div>
+              <p class="text-sm font-medium text-text">Meta atingida</p>
+              <p class="text-xs text-text-muted">3 meses abaixo da meta</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-success-bg text-success flex items-center justify-center shrink-0">
+              <i data-lucide="sprout" class="w-[18px] h-[18px]" aria-hidden="true"></i>
+            </div>
+            <div>
+              <p class="text-sm font-medium text-text">Eco-consciente</p>
+              <p class="text-xs text-text-muted">Economizou 120 kg CO₂</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-primary/15 text-primary-hover dark:text-primary flex items-center justify-center shrink-0">
+              <i data-lucide="zap" class="w-[18px] h-[18px]" aria-hidden="true"></i>
+            </div>
+            <div>
+              <p class="text-sm font-medium text-text">Economizador</p>
+              <p class="text-xs text-text-muted">Economizou R$ 300+</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card p-5">
+        <h3 class="text-sm font-semibold text-text mb-3">Resumo de consumo</h3>
+        <div class="space-y-2 text-sm">
+          <div class="flex justify-between"><span class="text-text-muted">Este mês</span><span class="font-semibold text-text">240 kWh</span></div>
+          <div class="flex justify-between"><span class="text-text-muted">Custo estimado</span><span class="font-semibold text-text">R$ 180,00</span></div>
+          <div class="flex justify-between"><span class="text-text-muted">Economia</span><span class="font-semibold text-success">-20%</span></div>
+          <div class="flex justify-between"><span class="text-text-muted">Equipamentos</span><span id="devCount" class="font-semibold text-text">--</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FORMULÁRIOS -->
+    <div class="space-y-5 min-w-0">
+
+      <!-- INFORMAÇÕES PESSOAIS -->
+      <div class="card p-6">
+        <h3 class="text-base font-semibold text-text mb-5">Informações pessoais</h3>
+        <form onsubmit="event.preventDefault(); savePerfil();">
+          <fieldset>
+            <legend class="sr-only">Informações pessoais</legend>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="sm:col-span-2">
+                <label for="pNome" class="label">Nome completo</label>
+                <input id="pNome" type="text" class="input" />
+              </div>
+              <div>
+                <label for="pEmail" class="label">Email</label>
+                <input id="pEmail" type="email" class="input bg-surface-alt text-text-muted cursor-not-allowed" readonly aria-readonly="true" />
+              </div>
+              <div>
+                <label for="pTelefone" class="label">Telefone</label>
+                <input id="pTelefone" type="tel" placeholder="(11) 9 9999-9999" class="input" />
+              </div>
+              <div>
+                <label for="pCep" class="label">CEP</label>
+                <input id="pCep" type="text" placeholder="00000-000" class="input" />
+              </div>
+              <div>
+                <label for="pCidade" class="label">Cidade / Estado</label>
+                <input id="pCidade" type="text" placeholder="São Paulo, SP" class="input" />
+              </div>
+            </div>
+            <button type="submit" class="btn-primary mt-5">
+              <i data-lucide="save" class="w-[18px] h-[18px]" aria-hidden="true"></i>
+              <span>Salvar alterações</span>
+            </button>
+          </fieldset>
+        </form>
+      </div>
+
+      <!-- ALTERAR SENHA -->
+      <div class="card p-6">
+        <h3 class="text-base font-semibold text-text mb-5">Alterar senha</h3>
+        <form onsubmit="event.preventDefault(); changePwd();">
+          <fieldset>
+            <legend class="sr-only">Alterar senha</legend>
+            <div class="space-y-4">
+              <div>
+                <label for="pSenhaAtual" class="label">Senha atual</label>
+                <div class="relative">
+                  <span class="absolute left-4 top-1/2 -translate-y-1/2 text-text-muted" aria-hidden="true">
+                    <i data-lucide="lock" class="w-[18px] h-[18px]"></i>
+                  </span>
+                  <input id="pSenhaAtual" type="password" placeholder="••••••••" class="input !pl-11 !pr-11" autocomplete="current-password" />
+                  <button type="button" id="toggleSenhaAtual" class="absolute right-2 top-1/2 -translate-y-1/2 icon-btn !w-8 !h-8" aria-label="Mostrar senha" aria-pressed="false">
+                    <i data-lucide="eye" class="w-[18px] h-[18px] icon-show" aria-hidden="true"></i>
+                    <i data-lucide="eye-off" class="w-[18px] h-[18px] icon-hide hidden" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+              <div>
+                <label for="pNovaSenha" class="label">Nova senha</label>
+                <div class="relative">
+                  <span class="absolute left-4 top-1/2 -translate-y-1/2 text-text-muted" aria-hidden="true">
+                    <i data-lucide="lock" class="w-[18px] h-[18px]"></i>
+                  </span>
+                  <input id="pNovaSenha" type="password" placeholder="Mínimo 6 caracteres" class="input !pl-11 !pr-11" autocomplete="new-password" />
+                  <button type="button" id="toggleNovaSenha" class="absolute right-2 top-1/2 -translate-y-1/2 icon-btn !w-8 !h-8" aria-label="Mostrar senha" aria-pressed="false">
+                    <i data-lucide="eye" class="w-[18px] h-[18px] icon-show" aria-hidden="true"></i>
+                    <i data-lucide="eye-off" class="w-[18px] h-[18px] icon-hide hidden" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+              <div>
+                <label for="pConfirmSenha" class="label">Confirmar nova senha</label>
+                <div class="relative">
+                  <span class="absolute left-4 top-1/2 -translate-y-1/2 text-text-muted" aria-hidden="true">
+                    <i data-lucide="lock" class="w-[18px] h-[18px]"></i>
+                  </span>
+                  <input id="pConfirmSenha" type="password" placeholder="Repita a nova senha" class="input !pl-11 !pr-11" autocomplete="new-password" />
+                  <button type="button" id="toggleConfirmSenha" class="absolute right-2 top-1/2 -translate-y-1/2 icon-btn !w-8 !h-8" aria-label="Mostrar senha" aria-pressed="false">
+                    <i data-lucide="eye" class="w-[18px] h-[18px] icon-show" aria-hidden="true"></i>
+                    <i data-lucide="eye-off" class="w-[18px] h-[18px] icon-hide hidden" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <button type="submit" class="btn-secondary mt-5">
+              <i data-lucide="key-round" class="w-[18px] h-[18px]" aria-hidden="true"></i>
+              <span>Atualizar senha</span>
+            </button>
+          </fieldset>
+        </form>
+      </div>
+
+      <!-- PREFERÊNCIAS DE NOTIFICAÇÃO -->
+      <div class="card p-6">
+        <h3 class="text-base font-semibold text-text mb-1">Preferências de notificação</h3>
+        <p class="text-sm text-text-muted mb-5">Escolha como deseja ser notificado</p>
+        <fieldset>
+          <legend class="sr-only">Preferências de notificação</legend>
+          <div id="profileNotifList" class="divide-y divide-border"></div>
+        </fieldset>
+        <button type="button" onclick="saveNotifs()" class="btn-primary mt-5">
+          <i data-lucide="save" class="w-[18px] h-[18px]" aria-hidden="true"></i>
+          <span>Salvar preferências</span>
+        </button>
+      </div>
+
+      <!-- ZONA DE PERIGO -->
+      <div class="rounded-3xl p-6 bg-danger-bg border border-danger/30">
+        <h3 class="text-[15px] font-semibold text-danger mb-1">Zona de perigo</h3>
+        <p class="text-sm text-text-muted mb-4">Estas ações são irreversíveis. Tenha certeza antes de prosseguir.</p>
+        <button type="button" onclick="EcoFlux.toast('Funcionalidade disponível em breve.','warning')" class="btn-danger">
+          <i data-lucide="trash-2" class="w-[18px] h-[18px]" aria-hidden="true"></i>
+          <span>Excluir minha conta</span>
+        </button>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<script src="/js/ecoflux-core.js"></script>
+<script>
+EcoFlux.checkAuth();
+EcoFlux.renderNav(null);
+const user = EcoFlux.getUser();
+
+if (user) {
+  const nome = user.nome || user.name || 'Usuário';
+  const criadoEm = user.criado_em || user.created_at;
+
+  document.getElementById('avatarCircle').textContent = nome[0]?.toUpperCase() || '?';
+  document.getElementById('profileName').textContent = nome;
+  document.getElementById('profileEmail').textContent = user.email || '';
+  document.getElementById('pNome').value = nome;
+  document.getElementById('pEmail').value = user.email || '';
+  if (EcoFlux.isAdmin()) document.getElementById('adminBadge').classList.remove('hidden');
+  document.getElementById('memberSince').textContent = criadoEm ? EcoFlux.dtFmt(criadoEm) : 'recentemente';
+}
+
+const devices = JSON.parse(localStorage.getItem('eco_devices') || '[]');
+document.getElementById('devCount').textContent = `${devices.length} aparelhos`;
+
+function savePerfil() {
+  const nome = document.getElementById('pNome').value.trim();
+  if (!nome) { EcoFlux.toast('Informe seu nome.', 'error'); return; }
+  const updUser = { ...user, nome };
+  EcoFlux.setUser(updUser);
+  document.getElementById('avatarCircle').textContent = nome[0].toUpperCase();
+  document.getElementById('profileName').textContent = nome;
+  EcoFlux.toast('Perfil atualizado com sucesso!', 'success');
+}
+
+function changePwd() {
+  const atual = document.getElementById('pSenhaAtual').value;
+  const nova  = document.getElementById('pNovaSenha').value;
+  const conf  = document.getElementById('pConfirmSenha').value;
+  if (!atual || !nova || !conf) { EcoFlux.toast('Preencha todos os campos.', 'error'); return; }
+  if (nova.length < 6) { EcoFlux.toast('Nova senha deve ter pelo menos 6 caracteres.', 'error'); return; }
+  if (nova !== conf) { EcoFlux.toast('As senhas não coincidem.', 'error'); return; }
+  EcoFlux.toast('Senha atualizada com sucesso!', 'success');
+  ['pSenhaAtual', 'pNovaSenha', 'pConfirmSenha'].forEach(id => document.getElementById(id).value = '');
+}
+
+// ── TOGGLE SENHA ──────────────────────────────────────────────────────────
+function setupPasswordToggle(btnId, inputId) {
+  const btn = document.getElementById(btnId);
+  const inp = document.getElementById(inputId);
+  btn.addEventListener('click', () => {
+    const show = inp.type === 'password';
+    inp.type = show ? 'text' : 'password';
+    btn.setAttribute('aria-pressed', String(show));
+    btn.setAttribute('aria-label', show ? 'Ocultar senha' : 'Mostrar senha');
+    btn.querySelector('.icon-show').classList.toggle('hidden', show);
+    btn.querySelector('.icon-hide').classList.toggle('hidden', !show);
+  });
+}
+setupPasswordToggle('toggleSenhaAtual', 'pSenhaAtual');
+setupPasswordToggle('toggleNovaSenha', 'pNovaSenha');
+setupPasswordToggle('toggleConfirmSenha', 'pConfirmSenha');
+
+// ── PREFERÊNCIAS DE NOTIFICAÇÃO ───────────────────────────────────────────
+const PROFILE_NOTIFS = [
+  { id: 'consumo',  label: 'Alertas de consumo', desc: 'Quando o consumo estiver acima da média', checked: true },
+  { id: 'semanal',  label: 'Relatório semanal', desc: 'Resumo toda segunda-feira', checked: true },
+  { id: 'meta',     label: 'Meta mensal', desc: 'Alertas sobre sua meta de consumo', checked: false },
+];
+
+function renderProfileNotifs() {
+  document.getElementById('profileNotifList').innerHTML = PROFILE_NOTIFS.map(n => `
+    <div class="flex items-center justify-between gap-4 py-4 first:pt-0 last:pb-0">
+      <div>
+        <p id="plabel-${n.id}" class="text-sm font-medium text-text">${n.label}</p>
+        <p class="text-xs text-text-muted mt-0.5">${n.desc}</p>
+      </div>
+      <button type="button" role="switch" aria-checked="${n.checked}" aria-labelledby="plabel-${n.id}" class="switch flex-shrink-0" onclick="toggleProfileNotif('${n.id}')">
+        <span class="switch-thumb"></span>
+      </button>
+    </div>`).join('');
+}
+
+function toggleProfileNotif(id) {
+  const n = PROFILE_NOTIFS.find(x => x.id === id);
+  n.checked = !n.checked;
+  renderProfileNotifs();
+}
+
+function saveNotifs() { EcoFlux.toast('Preferências salvas!', 'success'); }
+
+renderProfileNotifs();
+</script>
+</body>
+</html>

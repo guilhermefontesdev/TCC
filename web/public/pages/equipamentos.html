@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#1a130f" media="(prefers-color-scheme: dark)" />
+  <meta name="description" content="Gerencie seus eletrodomésticos, acompanhe o consumo individual e configure o tipo de monitoramento de cada equipamento." />
+  <title>Equipamentos - EcoFlux</title>
+  <script>(function(){const t=localStorage.getItem('eco_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(t==='dark')document.documentElement.classList.add('dark');})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/app.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-bg text-text">
+<a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+<div id="navbar"></div>
+
+<main id="main-content" tabindex="-1" class="page-shell">
+
+  <!-- TOPO -->
+  <section class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+    <div>
+      <h1 class="text-[clamp(1.875rem,1.5rem+1.5vw,2.875rem)] leading-tight font-extrabold tracking-tight text-text">Meus Equipamentos</h1>
+      <p class="mt-2 text-base sm:text-[17px] text-text-muted">Gerencie e monitore todos os seus eletrodomésticos</p>
+    </div>
+    <button type="button" onclick="openAddModal()" class="btn-primary shrink-0">
+      <i data-lucide="plus" class="w-[18px] h-[18px]" aria-hidden="true"></i>
+      <span>Adicionar Aparelho</span>
+    </button>
+  </section>
+
+  <!-- AVISO INTEGRAÇÃO TUYA -->
+  <div id="tuyaBanner" class="hidden mt-6 rounded-2xl border border-info/30 bg-info-bg px-4 py-3.5 sm:px-5 sm:py-4 flex items-start gap-3">
+    <i data-lucide="info" class="w-5 h-5 text-info flex-shrink-0 mt-0.5" aria-hidden="true"></i>
+    <p class="flex-1 text-sm text-text">
+      <strong>Modo de demonstração:</strong> os equipamentos abaixo usam dados simulados salvos neste navegador.
+      Para sincronizar dispositivos reais via API Tuya, configure as credenciais em
+      <a href="iot-integracao.html" class="font-medium text-info underline hover:no-underline">Integração IoT</a>.
+    </p>
+    <button type="button" id="tuyaBannerClose" class="icon-btn !w-8 !h-8 shrink-0" aria-label="Dispensar aviso">
+      <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <!-- CARDS RESUMO -->
+  <section class="mt-8 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+    <div class="card p-6">
+      <div class="flex items-start justify-between">
+        <p class="kpi-label">Total</p>
+        <div class="w-10 h-10 rounded-xl bg-primary/15 text-primary-hover dark:text-primary flex items-center justify-center shrink-0">
+          <i data-lucide="zap" class="w-5 h-5" aria-hidden="true"></i>
+        </div>
+      </div>
+      <h2 id="totalDevices" class="mt-5 text-[28px] font-bold text-text" aria-live="polite">0</h2>
+      <p class="text-xs text-text-muted">Equipamentos cadastrados</p>
+    </div>
+    <div class="card p-6">
+      <div class="flex items-start justify-between">
+        <p class="kpi-label">Online</p>
+        <div class="w-10 h-10 rounded-xl bg-success-bg text-success flex items-center justify-center shrink-0">
+          <i data-lucide="wifi" class="w-5 h-5" aria-hidden="true"></i>
+        </div>
+      </div>
+      <h2 id="onlineDevices" class="mt-5 text-[28px] font-bold text-success" aria-live="polite">0</h2>
+      <p class="text-xs text-text-muted">Conectados agora</p>
+    </div>
+    <div class="card p-6">
+      <div class="flex items-start justify-between">
+        <p class="kpi-label">Alto Consumo</p>
+        <div class="w-10 h-10 rounded-xl bg-danger-bg text-danger flex items-center justify-center shrink-0">
+          <i data-lucide="alert-triangle" class="w-5 h-5" aria-hidden="true"></i>
+        </div>
+      </div>
+      <h2 id="highDevices" class="mt-5 text-[28px] font-bold text-danger" aria-live="polite">0</h2>
+      <p class="text-xs text-text-muted">Acima da média</p>
+    </div>
+    <div class="card p-6">
+      <div class="flex items-start justify-between">
+        <p class="kpi-label">Consumo Total</p>
+        <div class="w-10 h-10 rounded-xl bg-primary/15 text-primary-hover dark:text-primary flex items-center justify-center shrink-0">
+          <i data-lucide="activity" class="w-5 h-5" aria-hidden="true"></i>
+        </div>
+      </div>
+      <h2 id="totalKwh" class="mt-5 text-[28px] font-bold text-text" aria-live="polite">-- kWh</h2>
+      <p class="text-xs text-text-muted">Este mês (estimado)</p>
+    </div>
+  </section>
+
+  <!-- FILTROS + BUSCA -->
+  <section class="mt-8 flex items-center gap-3 flex-wrap">
+    <div class="flex-1 min-w-[240px] relative">
+      <label for="searchDevices" class="sr-only">Buscar equipamentos</label>
+      <div class="flex items-center gap-3 h-11 rounded-xl border border-border bg-surface px-4 transition-colors focus-within:border-primary">
+        <i data-lucide="search" class="w-[18px] h-[18px] text-text-muted" aria-hidden="true"></i>
+        <input id="searchDevices" type="text" placeholder="Buscar equipamentos..." class="flex-1 bg-transparent outline-none text-sm text-text placeholder:text-text-muted/70" oninput="filterDevices()" />
+      </div>
+    </div>
+    <label for="filterCategory" class="sr-only">Filtrar por categoria</label>
+    <select id="filterCategory" onchange="filterDevices()" class="h-11 rounded-xl border border-border bg-surface px-4 text-sm text-text outline-none focus:border-primary">
+      <option value="">Todas as categorias</option>
+      <option value="ar-condicionado">Ar-condicionado</option>
+      <option value="geladeira">Geladeira</option>
+      <option value="maquina-lavar">Máquina de Lavar</option>
+      <option value="chuveiro">Chuveiro</option>
+      <option value="televisao">Televisão</option>
+      <option value="outros">Outros</option>
+    </select>
+    <label for="filterStatus" class="sr-only">Filtrar por status</label>
+    <select id="filterStatus" onchange="filterDevices()" class="h-11 rounded-xl border border-border bg-surface px-4 text-sm text-text outline-none focus:border-primary">
+      <option value="">Todos os status</option>
+      <option value="online">Online</option>
+      <option value="offline">Offline</option>
+    </select>
+    <p id="searchStatus" class="sr-only" aria-live="polite"></p>
+  </section>
+
+  <!-- LISTA DE DISPOSITIVOS -->
+  <section class="mt-6" id="deviceGrid">
+    <!-- Preenchido via JS -->
+  </section>
+
+  <!-- ESTADO VAZIO -->
+  <div id="emptyState" class="hidden mt-16 text-center">
+    <div class="w-20 h-20 rounded-3xl bg-primary/15 text-primary-hover dark:text-primary flex items-center justify-center mx-auto mb-5">
+      <i data-lucide="zap" class="w-9 h-9" aria-hidden="true"></i>
+    </div>
+    <h3 class="text-xl font-bold text-text">Nenhum equipamento cadastrado</h3>
+    <p class="mt-2 text-[15px] text-text-muted max-w-sm mx-auto">Adicione seus eletrodomésticos para começar a monitorar o consumo de energia.</p>
+    <button type="button" onclick="openAddModal()" class="btn-primary mt-6 mx-auto">
+      <i data-lucide="plus" class="w-[18px] h-[18px]" aria-hidden="true"></i>
+      <span>Adicionar primeiro aparelho</span>
+    </button>
+  </div>
+
+</main>
+
+<!-- ── MODAL ADICIONAR ────────────────────────────────────────────────────────── -->
+<div id="addModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
+  <div class="min-h-screen flex items-center justify-center p-4" onclick="if(event.target===this) closeAddModal()">
+    <div class="card w-full max-w-[600px] p-6 sm:p-8 max-h-[90vh] overflow-y-auto animate-slide-up shadow-soft dark:shadow-soft-dark">
+      <div class="flex items-center justify-between mb-6">
+        <h2 id="addModalTitle" class="text-xl font-bold text-text">Adicionar Equipamento</h2>
+        <button type="button" onclick="closeAddModal()" class="icon-btn" aria-label="Fechar modal">
+          <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <!-- BUSCA INTELIGENTE -->
+      <div class="mb-6">
+        <label for="modelSearch" class="label">
+          <i data-lucide="search" class="w-4 h-4 inline -mt-0.5 mr-1" aria-hidden="true"></i>
+          Buscar modelo do aparelho
+        </label>
+        <div class="relative">
+          <div class="flex items-center gap-3 h-12 rounded-2xl border border-border bg-surface px-4 transition-colors focus-within:border-primary">
+            <i data-lucide="search" class="w-[18px] h-[18px] text-text-muted" aria-hidden="true"></i>
+            <input id="modelSearch" type="text" placeholder="Digite marca, modelo ou tipo (ex: LG Inverter 12000, geladeira...)" class="flex-1 bg-transparent outline-none text-sm text-text placeholder:text-text-muted/70" oninput="onModelSearch()" autocomplete="off" />
+            <i id="searchSpinner" data-lucide="loader-2" class="hidden w-4 h-4 animate-spin text-primary-hover dark:text-primary" aria-hidden="true"></i>
+          </div>
+          <div id="searchResults" class="hidden absolute top-full left-0 right-0 mt-1.5 bg-surface border border-border rounded-2xl z-50 max-h-80 overflow-y-auto shadow-soft dark:shadow-soft-dark"></div>
+        </div>
+        <p class="text-xs text-text-muted mt-1.5">O sistema preencherá automaticamente os dados técnicos com base no banco INMETRO/PROCEL.</p>
+      </div>
+
+      <!-- BADGE FONTE DOS DADOS -->
+      <div id="dataSource" class="hidden mb-5 rounded-2xl px-4 py-3 flex items-center gap-3 text-sm border"></div>
+
+      <!-- FORMULÁRIO -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="addForm">
+        <div class="sm:col-span-2">
+          <label for="fNome" class="label">Nome do aparelho *</label>
+          <input id="fNome" type="text" placeholder="Ex: Ar-condicionado Sala" class="input" />
+        </div>
+        <div>
+          <label for="fFabricante" class="label">Fabricante</label>
+          <input id="fFabricante" type="text" placeholder="Ex: LG" class="input" />
+        </div>
+        <div>
+          <label for="fModelo" class="label">Modelo</label>
+          <input id="fModelo" type="text" placeholder="Ex: S4-W12WA3QA" class="input" />
+        </div>
+        <div>
+          <label for="fCategoria" class="label">Categoria *</label>
+          <select id="fCategoria" class="input">
+            <option value="">Selecione...</option>
+            <option value="ar-condicionado">Ar-condicionado</option>
+            <option value="geladeira">Geladeira / Refrigerador</option>
+            <option value="maquina-lavar">Máquina de Lavar</option>
+            <option value="chuveiro">Chuveiro Elétrico</option>
+            <option value="televisao">Televisão</option>
+            <option value="microondas">Microondas</option>
+            <option value="computador">Computador / Notebook</option>
+            <option value="lampada">Lâmpada</option>
+            <option value="outros">Outros</option>
+          </select>
+        </div>
+        <div>
+          <label for="fPotencia" class="label">Potência (W) *</label>
+          <input id="fPotencia" type="number" placeholder="Ex: 1200" class="input" oninput="calcEstimate()" />
+        </div>
+        <div>
+          <label for="fTensao" class="label">Tensão</label>
+          <select id="fTensao" class="input">
+            <option value="Bivolt">Bivolt (127/220V)</option>
+            <option value="127V">127V</option>
+            <option value="220V">220V</option>
+          </select>
+        </div>
+        <div>
+          <label for="fHoras" class="label">Horas de uso/dia</label>
+          <input id="fHoras" type="number" placeholder="Ex: 8" min="0.5" max="24" step="0.5" class="input" oninput="calcEstimate()" value="8" />
+        </div>
+        <div>
+          <label for="fEficiencia" class="label">Eficiência Energética</label>
+          <select id="fEficiencia" class="input">
+            <option value="">Não informado</option>
+            <option value="A">A (Excelente)</option>
+            <option value="B">B (Boa)</option>
+            <option value="C">C (Regular)</option>
+            <option value="D">D (Ruim)</option>
+          </select>
+        </div>
+
+        <!-- ESTIMATIVA -->
+        <div class="sm:col-span-2">
+          <div id="estimateBox" class="hidden rounded-2xl bg-primary/10 border border-primary/20 px-4 py-3">
+            <p class="text-sm font-semibold text-text mb-1">
+              <i data-lucide="lightbulb" class="w-4 h-4 inline -mt-0.5 mr-1 text-primary-hover dark:text-primary" aria-hidden="true"></i>
+              Estimativa de consumo:
+            </p>
+            <div class="grid grid-cols-3 gap-3 text-center">
+              <div><p class="text-[11px] text-text-muted">Por dia</p><p id="estDay" class="text-[15px] font-bold text-text">-- kWh</p></div>
+              <div><p class="text-[11px] text-text-muted">Por mês</p><p id="estMonth" class="text-[15px] font-bold text-text">-- kWh</p></div>
+              <div><p class="text-[11px] text-text-muted">Custo/mês</p><p id="estCost" class="text-[15px] font-bold text-primary-hover dark:text-primary">R$ --</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TIPO DE MONITORAMENTO -->
+      <fieldset class="mt-5 border-0 p-0 m-0">
+        <legend class="label">Tipo de monitoramento</legend>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <label class="cursor-pointer rounded-xl border-2 border-border p-3 text-center transition-colors has-[:checked]:border-primary has-[:checked]:bg-primary/10 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-bg">
+            <input type="radio" name="monitorType" value="tuya" class="sr-only" onchange="selectedMonitor='tuya'">
+            <i data-lucide="radio-tower" class="w-5 h-5 mx-auto text-text-muted" aria-hidden="true"></i>
+            <p class="text-xs font-semibold mt-1.5 text-text">API Tuya</p>
+            <p class="text-[10px] text-text-muted">Dispositivo smart</p>
+          </label>
+          <label class="cursor-pointer rounded-xl border-2 border-border p-3 text-center transition-colors has-[:checked]:border-primary has-[:checked]:bg-primary/10 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-bg">
+            <input type="radio" name="monitorType" value="tomada" class="sr-only" onchange="selectedMonitor='tomada'">
+            <i data-lucide="plug" class="w-5 h-5 mx-auto text-text-muted" aria-hidden="true"></i>
+            <p class="text-xs font-semibold mt-1.5 text-text">Tomada Smart</p>
+            <p class="text-[10px] text-text-muted">Medição real</p>
+          </label>
+          <label class="cursor-pointer rounded-xl border-2 border-border p-3 text-center transition-colors has-[:checked]:border-primary has-[:checked]:bg-primary/10 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-bg">
+            <input type="radio" name="monitorType" value="estimado" class="sr-only" checked onchange="selectedMonitor='estimado'">
+            <i data-lucide="bar-chart-3" class="w-5 h-5 mx-auto text-text-muted" aria-hidden="true"></i>
+            <p class="text-xs font-semibold mt-1.5 text-text">Estimado</p>
+            <p class="text-[10px] text-text-muted">Base INMETRO</p>
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- AÇÕES -->
+      <div class="flex gap-3 mt-7">
+        <button type="button" onclick="closeAddModal()" class="btn-secondary flex-1">Cancelar</button>
+        <button type="button" onclick="saveDevice()" id="btnSave" class="btn-primary flex-1">Salvar Equipamento</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/js/ecoflux-core.js"></script>
+<script src="/js/appliances-db.js"></script>
+<script>
+EcoFlux.checkAuth();
+EcoFlux.renderNav('equipamentos');
+
+// ── AVISO TUYA ────────────────────────────────────────────────────────────
+const tuyaBanner = document.getElementById('tuyaBanner');
+if (localStorage.getItem('eco_hide_tuya_banner') !== '1') tuyaBanner.classList.remove('hidden');
+document.getElementById('tuyaBannerClose').addEventListener('click', () => {
+  tuyaBanner.classList.add('hidden');
+  localStorage.setItem('eco_hide_tuya_banner', '1');
+});
+
+// ── DADOS LOCAIS ──────────────────────────────────────────────────────────
+let devices = JSON.parse(localStorage.getItem('eco_devices') || '[]');
+
+if (devices.length === 0) {
+  // Dados demo para primeira experiência
+  devices = [
+    { id:'d1', nome:'Ar-condicionado Sala', fabricante:'LG', modelo:'S4-W12WA3QA', categoria:'ar-condicionado', potencia:1100, tensao:'220V', eficiencia:'A', horasDia:8, ligado:true, online:true, monitor:'tuya', consumoMes:79.2, custoMes:59.40, procel:true },
+    { id:'d2', nome:'Geladeira Cozinha', fabricante:'Brastemp', modelo:'BRM44HB', categoria:'geladeira', potencia:90, tensao:'Bivolt', eficiencia:'A', horasDia:24, ligado:true, online:true, monitor:'tomada', consumoMes:43.2, custoMes:32.40, procel:true },
+    { id:'d3', nome:'Chuveiro Banheiro', fabricante:'Lorenzetti', modelo:'Acqua Storm', categoria:'chuveiro', potencia:7800, tensao:'Bivolt', eficiencia:'C', horasDia:0.5, ligado:false, online:false, monitor:'estimado', consumoMes:28.1, custoMes:21.08, procel:false },
+    { id:'d4', nome:'TV Quarto', fabricante:'Samsung', modelo:'UN65TU7020G', categoria:'televisao', potencia:145, tensao:'Bivolt', eficiencia:'A', horasDia:4, ligado:true, online:true, monitor:'estimado', consumoMes:17.4, custoMes:13.05, procel:true },
+  ];
+  saveDevices();
+}
+
+function saveDevices() { localStorage.setItem('eco_devices', JSON.stringify(devices)); updateSummary(); renderDevices(); }
+
+// ── ÍCONES POR CATEGORIA ──────────────────────────────────────────────────
+const CAT_ICONS = { 'ar-condicionado':'snowflake','geladeira':'refrigerator','maquina-lavar':'shirt','chuveiro':'droplets','televisao':'tv','microondas':'microwave','computador':'laptop','lampada':'lightbulb','outros':'plug' };
+const CAT_LABELS = { 'ar-condicionado':'Ar-condicionado','geladeira':'Geladeira','maquina-lavar':'Máq. Lavar','chuveiro':'Chuveiro','televisao':'Televisão','microondas':'Microondas','computador':'Computador','lampada':'Lâmpada','outros':'Outros' };
+const EFF_BADGE = { A:'badge-success', B:'badge-warning', C:'badge-warning', D:'badge-danger' };
+
+function updateSummary() {
+  const total = devices.length;
+  const online = devices.filter(d => d.online).length;
+  const high = devices.filter(d => d.consumoMes > 50).length;
+  const totalKwh = devices.reduce((s, d) => s + (d.consumoMes || 0), 0);
+  document.getElementById('totalDevices').textContent = total;
+  document.getElementById('onlineDevices').textContent = online;
+  document.getElementById('highDevices').textContent = high;
+  document.getElementById('totalKwh').textContent = `${totalKwh.toFixed(1)} kWh`;
+}
+
+function renderDevices(filtered) {
+  const list = filtered || devices;
+  const grid = document.getElementById('deviceGrid');
+  const empty = document.getElementById('emptyState');
+
+  if (list.length === 0) { grid.innerHTML = ''; empty.classList.remove('hidden'); return; }
+  empty.classList.add('hidden');
+
+  grid.innerHTML = `<div class="grid grid-cols-1 lg:grid-cols-2 gap-4">${list.map(d => deviceCardHTML(d)).join('')}</div>`;
+  EcoFlux.icons();
+}
+
+function deviceCardHTML(d) {
+  const catIcon = CAT_ICONS[d.categoria] || 'plug';
+  const catLabel = CAT_LABELS[d.categoria] || d.categoria;
+  const onlineLabel = d.online ? 'Online' : 'Offline';
+  const monitorLabel = { tuya:'API Tuya', tomada:'Tomada Smart', estimado:'Estimado' }[d.monitor] || d.monitor;
+  const effBadge = EFF_BADGE[d.eficiencia] || 'badge-neutral';
+  const kwh = EcoFlux.jitter(d.consumoMes || 0, 0.05).toFixed(1);
+  const custo = (kwh * 0.75).toFixed(2);
+
+  return `<div class="card p-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card" id="card-${d.id}">
+    <div class="flex items-start justify-between gap-3">
+      <div class="flex items-start gap-3 flex-1 min-w-0">
+        <div class="w-12 h-12 rounded-2xl bg-primary/15 text-primary-hover dark:text-primary flex items-center justify-center flex-shrink-0">
+          <i data-lucide="${catIcon}" class="w-6 h-6" aria-hidden="true"></i>
+        </div>
+        <div class="min-w-0">
+          <h3 class="text-[15px] font-semibold text-text truncate">${d.nome}</h3>
+          <p class="text-xs text-text-muted">${d.fabricante || ''}${d.modelo ? ' · ' + d.modelo : ''}</p>
+          <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
+            <span class="badge-neutral">${catLabel}</span>
+            ${d.eficiencia ? `<span class="${effBadge}">${d.eficiencia}</span>` : ''}
+            ${d.procel ? '<span class="badge-info">PROCEL</span>' : ''}
+            <span class="badge-success">${monitorLabel}</span>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" role="switch" aria-checked="${d.ligado ? 'true' : 'false'}" aria-label="${d.ligado ? 'Desligar' : 'Ligar'} ${d.nome}" class="switch flex-shrink-0" onclick="toggleDevice('${d.id}')">
+        <span class="switch-thumb"></span>
+      </button>
+    </div>
+
+    <div class="mt-4 grid grid-cols-3 gap-3">
+      <div class="bg-surface-alt rounded-xl px-3 py-2.5 text-center">
+        <p class="text-[11px] text-text-muted">Potência</p>
+        <p class="text-sm font-bold text-text">${d.potencia}W</p>
+      </div>
+      <div class="bg-surface-alt rounded-xl px-3 py-2.5 text-center">
+        <p class="text-[11px] text-text-muted">kWh/mês</p>
+        <p class="text-sm font-bold text-text">${kwh}</p>
+      </div>
+      <div class="bg-surface-alt rounded-xl px-3 py-2.5 text-center">
+        <p class="text-[11px] text-text-muted">Custo/mês</p>
+        <p class="text-sm font-bold text-primary-hover dark:text-primary">R$ ${Number(custo).toLocaleString('pt-BR',{minimumFractionDigits:2})}</p>
+      </div>
+    </div>
+
+    <div class="mt-3 flex items-center justify-between flex-wrap gap-2">
+      <div class="flex items-center gap-1.5 text-xs text-text-muted">
+        <span class="w-2 h-2 rounded-full ${d.online ? 'bg-success' : 'bg-text-muted'}" aria-hidden="true"></span>
+        <span>${onlineLabel}</span>
+        <span aria-hidden="true">·</span>
+        <span>${d.horasDia}h/dia</span>
+      </div>
+      <div class="flex items-center gap-1">
+        <button type="button" onclick="editDevice('${d.id}')" class="inline-flex items-center gap-1.5 text-xs text-text-muted hover:text-text px-2 py-1 rounded-lg hover:bg-surface-alt transition-colors">
+          <i data-lucide="pencil" class="w-3.5 h-3.5" aria-hidden="true"></i> Editar
+        </button>
+        <button type="button" onclick="deleteDevice('${d.id}')" class="inline-flex items-center gap-1.5 text-xs text-danger hover:bg-danger-bg px-2 py-1 rounded-lg transition-colors">
+          <i data-lucide="trash-2" class="w-3.5 h-3.5" aria-hidden="true"></i> Remover
+        </button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function filterDevices() {
+  const q = document.getElementById('searchDevices').value.toLowerCase();
+  const cat = document.getElementById('filterCategory').value;
+  const status = document.getElementById('filterStatus').value;
+
+  const filtered = devices.filter(d => {
+    const matchQ = !q || d.nome.toLowerCase().includes(q) || d.fabricante?.toLowerCase().includes(q) || d.categoria.includes(q);
+    const matchCat = !cat || d.categoria === cat;
+    const matchStatus = !status || (status === 'online' ? d.online : !d.online);
+    return matchQ && matchCat && matchStatus;
+  });
+  renderDevices(filtered);
+  document.getElementById('searchStatus').textContent = `${filtered.length} ${filtered.length === 1 ? 'equipamento encontrado' : 'equipamentos encontrados'}.`;
+}
+
+function toggleDevice(id) {
+  const idx = devices.findIndex(d => d.id === id);
+  if (idx < 0) return;
+  devices[idx].ligado = !devices[idx].ligado;
+  devices[idx].online = devices[idx].ligado;
+  saveDevices();
+  EcoFlux.toast(`${devices[idx].nome} ${devices[idx].ligado ? 'ligado' : 'desligado'}!`, 'info', 2000);
+}
+
+function deleteDevice(id) {
+  const d = devices.find(d => d.id === id);
+  EcoFlux.modal({ title:'Remover equipamento', content:`Deseja remover <strong>${d?.nome}</strong>? Esta ação não pode ser desfeita.`,
+    actions: [
+      { label:'Cancelar', primary:false },
+      { label:'Remover', primary:true, action: () => {
+        devices = devices.filter(d => d.id !== id);
+        saveDevices();
+        EcoFlux.toast('Equipamento removido.', 'warning');
+      }},
+    ],
+  });
+}
+
+function editDevice(id) { EcoFlux.toast('Funcionalidade em desenvolvimento. Disponível na próxima versão.', 'info'); }
+
+// ── MODAL ADICIONAR ───────────────────────────────────────────────────────
+let selectedMonitor = 'estimado';
+let lastFocusedBeforeModal = null;
+
+function openAddModal() {
+  lastFocusedBeforeModal = document.activeElement;
+  document.getElementById('addModal').classList.remove('hidden');
+  clearForm();
+  document.addEventListener('keydown', onAddModalKeydown);
+  document.getElementById('fNome').focus();
+}
+function closeAddModal() {
+  document.getElementById('addModal').classList.add('hidden');
+  document.removeEventListener('keydown', onAddModalKeydown);
+  lastFocusedBeforeModal?.focus();
+}
+function onAddModalKeydown(e) {
+  if (e.key === 'Escape') { closeAddModal(); return; }
+  EcoFlux.trapFocus(document.querySelector('#addModal .card'), e);
+}
+
+function clearForm() {
+  ['fNome','fFabricante','fModelo','fPotencia'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('fCategoria').value = '';
+  document.getElementById('fTensao').value = 'Bivolt';
+  document.getElementById('fEficiencia').value = '';
+  document.getElementById('fHoras').value = '8';
+  document.getElementById('modelSearch').value = '';
+  document.getElementById('searchResults').classList.add('hidden');
+  document.getElementById('estimateBox').classList.add('hidden');
+  document.getElementById('dataSource').classList.add('hidden');
+  document.querySelector('input[name="monitorType"][value="estimado"]').checked = true;
+  selectedMonitor = 'estimado';
+}
+
+// ── BUSCA INTELIGENTE ─────────────────────────────────────────────────────
+let searchTimeout;
+function onModelSearch() {
+  clearTimeout(searchTimeout);
+  const q = document.getElementById('modelSearch').value;
+  if (q.length < 2) { document.getElementById('searchResults').classList.add('hidden'); return; }
+  document.getElementById('searchSpinner').classList.remove('hidden');
+  searchTimeout = setTimeout(() => {
+    document.getElementById('searchSpinner').classList.add('hidden');
+    const results = searchAppliances(q, 8);
+    renderSearchResults(results);
+  }, 300);
+}
+
+function renderSearchResults(results) {
+  const container = document.getElementById('searchResults');
+  if (!results.length) {
+    container.innerHTML = `<div class="px-4 py-4 text-center">
+      <p class="text-sm text-text-muted">Nenhum modelo encontrado.</p>
+      <p class="text-xs text-text-muted mt-1">Preencha os dados manualmente abaixo.</p>
+    </div>`;
+    container.classList.remove('hidden');
+    return;
+  }
+  container.innerHTML = results.map(a => `
+    <button type="button" class="w-full flex items-center gap-3 px-4 py-3 text-left transition-colors rounded-xl hover:bg-surface-alt" onclick="selectAppliance('${a.id}')">
+      <span class="text-xl flex-shrink-0" aria-hidden="true">${a.icon}</span>
+      <div class="flex-1 min-w-0">
+        <p class="text-sm font-semibold text-text truncate">${a.fullName}</p>
+        <div class="flex items-center gap-2 mt-0.5">
+          <span class="text-xs text-text-muted">${a.power}W · ${a.voltage}</span>
+          ${a.efficiency ? `<span class="${EFF_BADGE[a.efficiency] || 'badge-neutral'} !py-0 !px-2 !text-[10px]">${a.efficiency}</span>` : ''}
+          ${a.procel ? '<span class="badge-info !py-0 !px-2 !text-[10px]">PROCEL</span>' : ''}
+        </div>
+      </div>
+      <span class="text-xs text-primary-hover dark:text-primary font-medium">Selecionar</span>
+    </button>
+  `).join('');
+  container.classList.remove('hidden');
+}
+
+function selectAppliance(id) {
+  const a = getApplianceById(id);
+  if (!a) return;
+  document.getElementById('searchResults').classList.add('hidden');
+  document.getElementById('modelSearch').value = a.fullName;
+
+  document.getElementById('fNome').value = a.fullName;
+  document.getElementById('fFabricante').value = a.brand;
+  document.getElementById('fModelo').value = a.model;
+  document.getElementById('fCategoria').value = a.category;
+  document.getElementById('fPotencia').value = a.power;
+  document.getElementById('fTensao').value = a.voltage;
+  document.getElementById('fEficiencia').value = a.efficiency || '';
+
+  const src = document.getElementById('dataSource');
+  src.className = 'mb-5 rounded-2xl px-4 py-3 flex items-center gap-3 text-sm border bg-success-bg border-success/30 text-success';
+  src.innerHTML = `<i data-lucide="check-circle-2" class="w-5 h-5 flex-shrink-0" aria-hidden="true"></i><span>Dados técnicos preenchidos automaticamente com base no banco INMETRO/PROCEL — Nível 3 de precisão.</span>`;
+  src.classList.remove('hidden');
+  EcoFlux.icons();
+
+  calcEstimate();
+  EcoFlux.toast('Dados técnicos carregados automaticamente!', 'success');
+}
+
+// ── CALCULAR ESTIMATIVA ──────────────────────────────────────────────────
+function calcEstimate() {
+  const p = parseFloat(document.getElementById('fPotencia').value);
+  const h = parseFloat(document.getElementById('fHoras').value) || 8;
+  if (!p || p <= 0) { document.getElementById('estimateBox').classList.add('hidden'); return; }
+
+  const day = (p / 1000) * h;
+  const month = day * 30;
+  const cost = month * 0.75;
+
+  document.getElementById('estDay').textContent = `${day.toFixed(2)} kWh`;
+  document.getElementById('estMonth').textContent = `${month.toFixed(1)} kWh`;
+  document.getElementById('estCost').textContent = `R$ ${cost.toLocaleString('pt-BR', {minimumFractionDigits:2})}`;
+  document.getElementById('estimateBox').classList.remove('hidden');
+}
+
+// ── SALVAR DISPOSITIVO ────────────────────────────────────────────────────
+function saveDevice() {
+  const nome = document.getElementById('fNome').value.trim();
+  const cat  = document.getElementById('fCategoria').value;
+  const pot  = parseFloat(document.getElementById('fPotencia').value);
+
+  if (!nome) { EcoFlux.toast('Informe o nome do aparelho.', 'error'); return; }
+  if (!cat)  { EcoFlux.toast('Selecione a categoria.', 'error'); return; }
+  if (!pot || pot <= 0) { EcoFlux.toast('Informe a potência do aparelho.', 'error'); return; }
+
+  const horas = parseFloat(document.getElementById('fHoras').value) || 8;
+  const consumoMes = calcMonthlyKwh(pot, horas);
+  const custoMes = calcMonthlyCost(consumoMes);
+
+  const newDevice = {
+    id: 'dev_' + Date.now(),
+    nome,
+    fabricante: document.getElementById('fFabricante').value.trim(),
+    modelo: document.getElementById('fModelo').value.trim(),
+    categoria: cat,
+    potencia: pot,
+    tensao: document.getElementById('fTensao').value,
+    eficiencia: document.getElementById('fEficiencia').value,
+    horasDia: horas,
+    ligado: true,
+    online: selectedMonitor !== 'estimado',
+    monitor: selectedMonitor,
+    consumoMes,
+    custoMes,
+    procel: document.getElementById('fEficiencia').value === 'A',
+    addedAt: new Date().toISOString(),
+  };
+
+  devices.unshift(newDevice);
+  saveDevices();
+  closeAddModal();
+  EcoFlux.toast(`${nome} adicionado com sucesso!`, 'success');
+}
+
+// ── INIT ─────────────────────────────────────────────────────────────────
+updateSummary();
+renderDevices();
+</script>
+</body>
+</html>

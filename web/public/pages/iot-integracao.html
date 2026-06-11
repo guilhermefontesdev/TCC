@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#1a130f" media="(prefers-color-scheme: dark)" />
+  <meta name="description" content="Conheça a arquitetura de monitoramento em 3 níveis da EcoFlux: API Tuya, tomada inteligente e estimativa certificada INMETRO." />
+  <title>Integração IoT - EcoFlux</title>
+  <script>(function(){const t=localStorage.getItem('eco_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(t==='dark')document.documentElement.classList.add('dark');})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/app.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-bg text-text">
+<a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+<div id="navbar"></div>
+
+<main id="main-content" tabindex="-1" class="page-shell">
+
+  <!-- TOPO -->
+  <section>
+    <h1 class="text-[clamp(1.875rem,1.5rem+1.5vw,2.875rem)] leading-tight font-extrabold tracking-tight text-text">Integração IoT</h1>
+    <p class="mt-2 text-base sm:text-[17px] text-text-muted">Arquitetura de monitoramento em 3 níveis de precisão</p>
+  </section>
+
+  <!-- STATUS DA INTEGRAÇÃO TUYA -->
+  <div id="tuyaStatus" role="status" aria-live="polite" class="mt-6 rounded-2xl border border-border bg-surface-alt px-4 py-3.5 sm:px-5 sm:py-4 flex items-center gap-3">
+    <div class="skeleton w-5 h-5 rounded-full shrink-0"></div>
+    <div class="skeleton h-4 w-72 max-w-full"></div>
+  </div>
+
+  <!-- OS 3 NÍVEIS -->
+  <section class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-5">
+    <!-- NÍVEL 1 -->
+    <div class="card p-6 border-t-4 border-primary">
+      <div class="flex items-center justify-between mb-4">
+        <div class="w-14 h-14 rounded-2xl bg-primary/15 text-primary-hover dark:text-primary flex items-center justify-center">
+          <i data-lucide="radio-tower" class="w-6 h-6" aria-hidden="true"></i>
+        </div>
+        <span class="badge-primary">Nível 1</span>
+      </div>
+      <h3 class="text-lg font-bold text-text">API Tuya</h3>
+      <p class="mt-2 text-sm leading-relaxed text-text-muted">Integração direta com aparelhos smart (ar-condicionado, lâmpadas, tomadas inteligentes) via protocolo Tuya IoT.</p>
+      <ul class="mt-4 space-y-2 text-sm">
+        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-success shrink-0" aria-hidden="true"></i><span class="text-text">Leitura de potência em tempo real</span></li>
+        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-success shrink-0" aria-hidden="true"></i><span class="text-text">Controle remoto de dispositivos</span></li>
+        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-success shrink-0" aria-hidden="true"></i><span class="text-text">Histórico de consumo completo</span></li>
+        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-success shrink-0" aria-hidden="true"></i><span class="text-text">Status online/offline automático</span></li>
+      </ul>
+      <div class="mt-4 rounded-xl bg-primary/10 px-3 py-2 text-center">
+        <p class="text-xs text-text-muted">Precisão</p>
+        <p class="text-xl font-extrabold text-primary-hover dark:text-primary">99%</p>
+      </div>
+      <button type="button" onclick="openTuyaConnect()" class="btn-primary w-full justify-center mt-4">
+        <i data-lucide="plug" class="w-[18px] h-[18px]" aria-hidden="true"></i>
+        <span>Conectar dispositivo</span>
+      </button>
+    </div>
+
+    <!-- NÍVEL 2 -->
+    <div class="card p-6 border-t-4 border-violet-500">
+      <div class="flex items-center justify-between mb-4">
+        <div class="w-14 h-14 rounded-2xl bg-violet-100 dark:bg-violet-500/20 text-violet-600 dark:text-violet-300 flex items-center justify-center">
+          <i data-lucide="plug-zap" class="w-6 h-6" aria-hidden="true"></i>
+        </div>
+        <span class="rounded-full bg-violet-500 text-white text-xs font-bold px-2.5 py-1">Nível 2</span>
+      </div>
+      <h3 class="text-lg font-bold text-text">Tomada Inteligente</h3>
+      <p class="mt-2 text-sm leading-relaxed text-text-muted">Para aparelhos comuns (geladeira, chuveiro, TV), uma tomada smart é instalada para medir o consumo real individualmente.</p>
+      <ul class="mt-4 space-y-2 text-sm">
+        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-success shrink-0" aria-hidden="true"></i><span class="text-text">Medição de potência individual</span></li>
+        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-success shrink-0" aria-hidden="true"></i><span class="text-text">Detecção de uso por tempo</span></li>
+        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-success shrink-0" aria-hidden="true"></i><span class="text-text">Funciona com qualquer aparelho</span></li>
+        <li class="flex items-center gap-2"><i data-lucide="info" class="w-4 h-4 text-violet-500 shrink-0" aria-hidden="true"></i><span class="text-text-muted">Instalação física necessária</span></li>
+      </ul>
+      <div class="mt-4 rounded-xl bg-violet-100 dark:bg-violet-500/10 px-3 py-2 text-center">
+        <p class="text-xs text-text-muted">Precisão</p>
+        <p class="text-xl font-extrabold text-violet-600 dark:text-violet-300">95%</p>
+      </div>
+      <button type="button" onclick="EcoFlux.toast('Associe uma tomada smart ao seu aparelho via QR code no aplicativo.','info',5000)" class="btn w-full justify-center mt-4 border border-violet-500 text-violet-600 dark:text-violet-300 hover:bg-violet-100 dark:hover:bg-violet-500/10">
+        <i data-lucide="qr-code" class="w-[18px] h-[18px]" aria-hidden="true"></i>
+        <span>Adicionar tomada smart</span>
+      </button>
+    </div>
+
+    <!-- NÍVEL 3 -->
+    <div class="card p-6 border-t-4 border-success">
+      <div class="flex items-center justify-between mb-4">
+        <div class="w-14 h-14 rounded-2xl bg-success-bg text-success flex items-center justify-center">
+          <i data-lucide="bar-chart-3" class="w-6 h-6" aria-hidden="true"></i>
+        </div>
+        <span class="badge-success">Nível 3</span>
+      </div>
+      <h3 class="text-lg font-bold text-text">Base INMETRO / Estimado</h3>
+      <p class="mt-2 text-sm leading-relaxed text-text-muted">Usa os dados técnicos certificados pelo INMETRO/PROCEL para estimar o consumo com base no perfil de uso do aparelho.</p>
+      <ul class="mt-4 space-y-2 text-sm">
+        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-success shrink-0" aria-hidden="true"></i><span class="text-text">Zero instalação necessária</span></li>
+        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-success shrink-0" aria-hidden="true"></i><span class="text-text">80+ modelos no banco de dados</span></li>
+        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-success shrink-0" aria-hidden="true"></i><span class="text-text">Dados certificados INMETRO</span></li>
+        <li class="flex items-center gap-2"><i data-lucide="info" class="w-4 h-4 text-text-muted shrink-0" aria-hidden="true"></i><span class="text-text-muted">Estimativa (não leitura real)</span></li>
+      </ul>
+      <div class="mt-4 rounded-xl bg-success-bg px-3 py-2 text-center">
+        <p class="text-xs text-text-muted">Precisão</p>
+        <p class="text-xl font-extrabold text-success">85%</p>
+      </div>
+      <a href="equipamentos.html" class="btn-secondary w-full justify-center mt-4">
+        <i data-lucide="plus" class="w-[18px] h-[18px]" aria-hidden="true"></i>
+        <span>Cadastrar aparelho</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- DISPOSITIVOS TUYA -->
+  <section class="mt-8 card p-6">
+    <div class="flex items-center justify-between mb-5 flex-wrap gap-3">
+      <div class="flex items-center gap-2">
+        <i data-lucide="radio-tower" class="w-5 h-5 text-primary-hover dark:text-primary" aria-hidden="true"></i>
+        <h2 class="text-base font-semibold text-text">Dispositivos Tuya detectados</h2>
+      </div>
+      <button type="button" onclick="scanDevices()" class="btn-primary btn-sm">
+        <i data-lucide="search" class="w-4 h-4" aria-hidden="true"></i>
+        <span>Escanear rede</span>
+      </button>
+    </div>
+    <p id="scanStatus" class="sr-only" aria-live="polite"></p>
+    <div id="tuyaDevices" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div class="rounded-2xl border border-border bg-surface-alt p-4">
+        <div class="flex items-center gap-3 mb-3">
+          <div class="w-9 h-9 rounded-xl bg-primary/15 text-primary-hover dark:text-primary flex items-center justify-center shrink-0">
+            <i data-lucide="snowflake" class="w-[18px] h-[18px]" aria-hidden="true"></i>
+          </div>
+          <div class="min-w-0">
+            <p class="text-sm font-semibold text-text truncate">AC LG Dual Inverter</p>
+            <p class="text-xs text-text-muted">ID: tuya_abc123</p>
+          </div>
+        </div>
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+            <span class="text-xs text-text-muted">Online · 1.1 kW</span>
+          </div>
+          <span class="badge-primary">Nível 1</span>
+        </div>
+      </div>
+      <div class="rounded-2xl border border-border bg-surface-alt p-4">
+        <div class="flex items-center gap-3 mb-3">
+          <div class="w-9 h-9 rounded-xl bg-primary/15 text-primary-hover dark:text-primary flex items-center justify-center shrink-0">
+            <i data-lucide="lightbulb" class="w-[18px] h-[18px]" aria-hidden="true"></i>
+          </div>
+          <div class="min-w-0">
+            <p class="text-sm font-semibold text-text truncate">Lâmpada Inteligente</p>
+            <p class="text-xs text-text-muted">ID: tuya_lmp456</p>
+          </div>
+        </div>
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+            <span class="text-xs text-text-muted">Online · 9W</span>
+          </div>
+          <span class="badge-primary">Nível 1</span>
+        </div>
+      </div>
+      <div class="rounded-2xl border border-border bg-surface-alt p-4 opacity-60">
+        <div class="flex items-center gap-3 mb-3">
+          <div class="w-9 h-9 rounded-xl bg-violet-100 dark:bg-violet-500/20 text-violet-600 dark:text-violet-300 flex items-center justify-center shrink-0">
+            <i data-lucide="plug" class="w-[18px] h-[18px]" aria-hidden="true"></i>
+          </div>
+          <div class="min-w-0">
+            <p class="text-sm font-semibold text-text truncate">Tomada Smart 01</p>
+            <p class="text-xs text-text-muted">ID: tuya_sw789</p>
+          </div>
+        </div>
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-text-muted" aria-hidden="true"></span>
+            <span class="text-xs text-text-muted">Offline</span>
+          </div>
+          <span class="rounded-full bg-violet-500 text-white text-xs font-medium px-2.5 py-0.5">Nível 2</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESUMO COMPARATIVO -->
+  <section class="mt-6 card p-6">
+    <div class="flex items-center gap-2 mb-5">
+      <i data-lucide="target" class="w-5 h-5 text-primary-hover dark:text-primary" aria-hidden="true"></i>
+      <h2 class="text-base font-semibold text-text">Comparativo dos níveis para o TCC</h2>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm">
+        <caption class="sr-only">Comparação entre os três níveis de monitoramento de consumo de energia</caption>
+        <thead>
+          <tr class="text-text-muted border-b border-border">
+            <th scope="col" class="text-left py-3 font-semibold">Característica</th>
+            <th scope="col" class="text-center py-3 font-semibold text-primary-hover dark:text-primary">Nível 1 — Tuya</th>
+            <th scope="col" class="text-center py-3 font-semibold text-violet-600 dark:text-violet-300">Nível 2 — Tomada</th>
+            <th scope="col" class="text-center py-3 font-semibold text-success">Nível 3 — INMETRO</th>
+          </tr>
+        </thead>
+        <tbody class="text-text">
+          <tr class="border-b border-border">
+            <th scope="row" class="text-left py-3 font-normal">Precisão</th>
+            <td class="py-3 text-center font-medium text-primary-hover dark:text-primary">99%</td>
+            <td class="py-3 text-center font-medium text-violet-600 dark:text-violet-300">95%</td>
+            <td class="py-3 text-center font-medium text-success">85%</td>
+          </tr>
+          <tr class="border-b border-border">
+            <th scope="row" class="text-left py-3 font-normal">Instalação</th>
+            <td class="py-3 text-center">Moderada</td>
+            <td class="py-3 text-center">Física</td>
+            <td class="py-3 text-center text-success font-medium">Nenhuma</td>
+          </tr>
+          <tr class="border-b border-border">
+            <th scope="row" class="text-left py-3 font-normal">Custo</th>
+            <td class="py-3 text-center">Médio</td>
+            <td class="py-3 text-center">Médio</td>
+            <td class="py-3 text-center text-success font-medium">Gratuito</td>
+          </tr>
+          <tr class="border-b border-border">
+            <th scope="row" class="text-left py-3 font-normal">Controle remoto</th>
+            <td class="py-3 text-center text-success"><i data-lucide="check" class="w-4 h-4 mx-auto" aria-hidden="true"></i><span class="sr-only">Sim</span></td>
+            <td class="py-3 text-center text-success"><i data-lucide="check" class="w-4 h-4 mx-auto" aria-hidden="true"></i><span class="sr-only">Sim</span></td>
+            <td class="py-3 text-center text-text-muted">—<span class="sr-only">Não</span></td>
+          </tr>
+          <tr class="border-b border-border">
+            <th scope="row" class="text-left py-3 font-normal">Compatibilidade</th>
+            <td class="py-3 text-center">Dispositivos Tuya</td>
+            <td class="py-3 text-center text-success font-medium">Qualquer aparelho</td>
+            <td class="py-3 text-center text-success font-medium">Qualquer aparelho</td>
+          </tr>
+          <tr>
+            <th scope="row" class="text-left py-3 font-normal">Dados históricos</th>
+            <td class="py-3 text-center text-success">Tempo real</td>
+            <td class="py-3 text-center text-success">Tempo real</td>
+            <td class="py-3 text-center">Estimado</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<script src="/js/ecoflux-core.js"></script>
+<script>
+EcoFlux.checkAuth();
+EcoFlux.renderNav('iot');
+
+// ── STATUS DA INTEGRAÇÃO TUYA ─────────────────────────────────────────────
+let tuyaConfigured = false;
+
+function renderTuyaStatus(configured, error) {
+  const el = document.getElementById('tuyaStatus');
+  if (error) {
+    el.className = 'mt-6 rounded-2xl border border-warning/30 bg-warning-bg px-4 py-3.5 sm:px-5 sm:py-4 flex items-start gap-3';
+    el.innerHTML = `
+      <i data-lucide="alert-triangle" class="w-5 h-5 text-warning flex-shrink-0 mt-0.5" aria-hidden="true"></i>
+      <p class="flex-1 text-sm text-text"><strong>Não foi possível verificar o status da integração Tuya.</strong> Verifique se o servidor da API está em execução.</p>`;
+  } else if (configured) {
+    el.className = 'mt-6 rounded-2xl border border-success/30 bg-success-bg px-4 py-3.5 sm:px-5 sm:py-4 flex items-start gap-3';
+    el.innerHTML = `
+      <i data-lucide="check-circle-2" class="w-5 h-5 text-success flex-shrink-0 mt-0.5" aria-hidden="true"></i>
+      <p class="flex-1 text-sm text-text"><strong>Integração Tuya configurada.</strong> Dispositivos do Nível 1 sincronizam potência e status em tempo real a partir da API Tuya.</p>`;
+  } else {
+    el.className = 'mt-6 rounded-2xl border border-info/30 bg-info-bg px-4 py-3.5 sm:px-5 sm:py-4 flex items-start gap-3';
+    el.innerHTML = `
+      <i data-lucide="info" class="w-5 h-5 text-info flex-shrink-0 mt-0.5" aria-hidden="true"></i>
+      <p class="flex-1 text-sm text-text"><strong>Integração Tuya não configurada neste servidor.</strong> Para conectar dispositivos reais, defina
+        <code class="rounded bg-surface px-1.5 py-0.5 text-xs">TUYA_CLIENT_ID</code>,
+        <code class="rounded bg-surface px-1.5 py-0.5 text-xs">TUYA_CLIENT_SECRET</code> e
+        <code class="rounded bg-surface px-1.5 py-0.5 text-xs">TUYA_API_ENDPOINT</code>
+        no arquivo <code class="rounded bg-surface px-1.5 py-0.5 text-xs">.env</code> do servidor e reinicie a aplicação.
+        Enquanto isso, o Nível 1 funciona em modo de demonstração.</p>`;
+  }
+  EcoFlux.icons();
+}
+
+EcoFlux.api('/api/health')
+  .then(data => { tuyaConfigured = !!data?.tuya_configured; renderTuyaStatus(tuyaConfigured, false); })
+  .catch(() => renderTuyaStatus(false, true));
+
+// ── MODAL CONECTAR DISPOSITIVO TUYA ───────────────────────────────────────
+function openTuyaConnect() {
+  const note = tuyaConfigured
+    ? `<div class="rounded-xl border border-success/30 bg-success-bg px-4 py-3 mb-5 text-sm">
+         <p class="font-semibold text-success flex items-center gap-2">${EcoFlux.icon('check-circle-2', 'w-4 h-4')} Integração ativa</p>
+         <p class="mt-1 text-text-muted">As credenciais Tuya já estão configuradas neste servidor.</p>
+       </div>`
+    : `<div class="rounded-xl border border-warning/30 bg-warning-bg px-4 py-3 mb-5 text-sm">
+         <p class="font-semibold text-warning flex items-center gap-2">${EcoFlux.icon('alert-triangle', 'w-4 h-4')} Pré-requisito</p>
+         <p class="mt-1 text-text-muted">Configure <code class="rounded bg-surface px-1.5 py-0.5 text-xs">TUYA_CLIENT_ID</code> e
+           <code class="rounded bg-surface px-1.5 py-0.5 text-xs">TUYA_CLIENT_SECRET</code> no arquivo <code class="rounded bg-surface px-1.5 py-0.5 text-xs">.env</code> do servidor.</p>
+       </div>`;
+
+  EcoFlux.modal({
+    title: 'Conectar dispositivo Tuya',
+    content: `
+      ${note}
+      <div class="space-y-4 text-left">
+        <div>
+          <label for="tuyaDeviceId" class="label">Device ID (Tuya)</label>
+          <input id="tuyaDeviceId" type="text" placeholder="Ex: abc123def456" class="input" />
+        </div>
+        <div>
+          <label for="tuyaDeviceName" class="label">Nome do aparelho</label>
+          <input id="tuyaDeviceName" type="text" placeholder="Ex: Ar-condicionado Sala" class="input" />
+        </div>
+      </div>
+    `,
+    actions: [
+      { label: 'Cancelar' },
+      { label: 'Conectar', primary: true, action: () => EcoFlux.toast('Dispositivo conectado com sucesso!', 'success') },
+    ],
+  });
+}
+
+// ── ESCANEAR REDE ──────────────────────────────────────────────────────────
+function scanDevices() {
+  document.getElementById('scanStatus').textContent = 'Escaneando rede local...';
+  EcoFlux.toast('Escaneando rede local...', 'info', 2000);
+  setTimeout(() => {
+    document.getElementById('scanStatus').textContent = '3 dispositivos Tuya encontrados.';
+    EcoFlux.toast('3 dispositivos Tuya encontrados!', 'success');
+  }, 2000);
+}
+</script>
+</body>
+</html>

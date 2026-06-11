@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#1a130f" media="(prefers-color-scheme: dark)" />
+  <meta name="description" content="Painel de administração da EcoFlux: métricas da plataforma, usuários cadastrados e log do sistema." />
+  <title>Administração - EcoFlux</title>
+  <script>(function(){const t=localStorage.getItem('eco_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(t==='dark')document.documentElement.classList.add('dark');})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/app.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-bg text-text">
+<a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+<div id="navbar"></div>
+
+<main id="main-content" tabindex="-1" class="page-shell">
+
+  <!-- ACESSO NEGADO -->
+  <div id="accessDenied" class="hidden min-h-[60vh] flex items-center justify-center">
+    <div class="text-center">
+      <div class="w-16 h-16 rounded-2xl bg-danger-bg text-danger flex items-center justify-center mx-auto mb-4">
+        <i data-lucide="lock" class="w-8 h-8" aria-hidden="true"></i>
+      </div>
+      <h2 class="text-xl font-bold text-text">Acesso restrito</h2>
+      <p class="mt-2 text-sm text-text-muted max-w-xs mx-auto">Esta área é exclusiva para administradores do EcoFlux.</p>
+      <a href="dashboard.html" class="btn-primary mt-6">
+        <i data-lucide="arrow-left" class="w-[18px] h-[18px]" aria-hidden="true"></i>
+        <span>Voltar ao Dashboard</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- CONTEÚDO ADMIN -->
+  <div id="adminContent" class="hidden">
+
+    <!-- TOPO -->
+    <section class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+      <div>
+        <span class="badge-warning mb-2">
+          <i data-lucide="shield" class="w-3 h-3" aria-hidden="true"></i> Painel de Administração
+        </span>
+        <h1 class="text-[clamp(1.875rem,1.5rem+1.5vw,2.875rem)] leading-tight font-extrabold tracking-tight text-text">Administração</h1>
+        <p class="mt-2 text-base sm:text-[17px] text-text-muted">Visão geral da plataforma e gerenciamento de usuários</p>
+      </div>
+      <div class="flex items-center gap-2 card px-4 py-2.5 shrink-0">
+        <span class="w-2 h-2 rounded-full bg-success animate-pulse-soft" aria-hidden="true"></span>
+        <span class="text-sm font-medium text-text-muted">Sistema operacional</span>
+      </div>
+    </section>
+
+    <!-- MÉTRICAS DO SISTEMA -->
+    <section class="mt-8 grid grid-cols-2 lg:grid-cols-5 gap-4">
+      <div class="card p-5 text-center">
+        <p class="kpi-label">Usuários Total</p>
+        <p class="mt-1 text-2xl font-extrabold text-text">10.482</p>
+        <p class="mt-1 text-xs text-success">+12% este mês</p>
+      </div>
+      <div class="card p-5 text-center">
+        <p class="kpi-label">Ativos hoje</p>
+        <p class="mt-1 text-2xl font-extrabold text-text">847</p>
+        <p class="mt-1 text-xs text-text-muted">8% do total</p>
+      </div>
+      <div class="card p-5 text-center">
+        <p class="kpi-label">Dispositivos</p>
+        <p class="mt-1 text-2xl font-extrabold text-text">48.300</p>
+        <p class="mt-1 text-xs text-success">+5% semana</p>
+      </div>
+      <div class="card p-5 text-center">
+        <p class="kpi-label">API Req/hora</p>
+        <p class="mt-1 text-2xl font-extrabold text-text">24,5k</p>
+        <p class="mt-1 text-xs text-text-muted">Dentro do limite</p>
+      </div>
+      <div class="card p-5 text-center">
+        <p class="kpi-label">Uptime</p>
+        <p class="mt-1 text-2xl font-extrabold text-success">99.9%</p>
+        <p class="mt-1 text-xs text-text-muted">Últimos 30 dias</p>
+      </div>
+    </section>
+
+    <!-- GRÁFICOS -->
+    <section class="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <div class="card p-6">
+        <div class="flex items-center gap-2 mb-4">
+          <i data-lucide="users" class="w-[18px] h-[18px] text-primary-hover dark:text-primary" aria-hidden="true"></i>
+          <h2 class="text-[15px] font-semibold text-text">Novos usuários por mês</h2>
+        </div>
+        <div class="h-[220px]">
+          <canvas id="usersChart" role="img" aria-label="Gráfico de barras com o número de novos usuários cadastrados por mês."></canvas>
+        </div>
+      </div>
+      <div class="card p-6">
+        <div class="flex items-center gap-2 mb-4">
+          <i data-lucide="zap" class="w-[18px] h-[18px] text-primary-hover dark:text-primary" aria-hidden="true"></i>
+          <h2 class="text-[15px] font-semibold text-text">Uso da API (req/hora)</h2>
+        </div>
+        <div class="h-[220px]">
+          <canvas id="apiChart" role="img" aria-label="Gráfico de linha com o número de requisições à API por hora nas últimas 24 horas."></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- USUÁRIOS RECENTES -->
+    <section class="mt-6 card p-6">
+      <div class="flex items-center justify-between mb-5 flex-wrap gap-3">
+        <div class="flex items-center gap-2">
+          <i data-lucide="users" class="w-[18px] h-[18px] text-primary-hover dark:text-primary" aria-hidden="true"></i>
+          <h2 class="text-[15px] font-semibold text-text">Usuários recentes</h2>
+        </div>
+        <div class="flex gap-2">
+          <label for="userSearch" class="sr-only">Buscar usuários</label>
+          <input id="userSearch" type="search" placeholder="Buscar..." class="input !py-2 !w-44 sm:!w-56" />
+          <button type="button" onclick="EcoFlux.toast('Exportando usuários...','info')" class="btn-secondary btn-sm">
+            <i data-lucide="download" class="w-4 h-4" aria-hidden="true"></i>
+            <span>CSV</span>
+          </button>
+        </div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <caption class="sr-only">Lista dos usuários mais recentes cadastrados na plataforma</caption>
+          <thead>
+            <tr class="text-text-muted border-b border-border">
+              <th scope="col" class="text-left py-3 font-semibold">Usuário</th>
+              <th scope="col" class="text-left py-3 font-semibold">Email</th>
+              <th scope="col" class="text-center py-3 font-semibold">Dispositivos</th>
+              <th scope="col" class="text-center py-3 font-semibold">Status</th>
+              <th scope="col" class="text-right py-3 font-semibold">Cadastro</th>
+              <th scope="col" class="text-right py-3 font-semibold">Ações</th>
+            </tr>
+          </thead>
+          <tbody id="usersTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- LOG DO SISTEMA -->
+    <section class="mt-6 card p-6">
+      <div class="flex items-center gap-2 mb-5">
+        <i data-lucide="terminal" class="w-[18px] h-[18px] text-primary-hover dark:text-primary" aria-hidden="true"></i>
+        <h2 class="text-[15px] font-semibold text-text">Log do sistema</h2>
+      </div>
+      <div id="systemLog" role="log" aria-label="Log de eventos do sistema" tabindex="0" class="bg-primary-contrast rounded-2xl p-4 font-mono text-xs leading-relaxed h-48 overflow-y-auto space-y-1"></div>
+    </section>
+
+  </div>
+</main>
+
+<script src="/js/ecoflux-core.js"></script>
+<script>
+EcoFlux.checkAuth();
+EcoFlux.renderNav(null);
+
+if (!EcoFlux.isAdmin()) {
+  document.getElementById('accessDenied').classList.remove('hidden');
+} else {
+  document.getElementById('adminContent').classList.remove('hidden');
+
+  // ── GRÁFICOS (cores adaptadas ao tema) ──────────────────────────────────
+  const md = EcoFlux.monthlyData();
+  const apiHours = Array.from({ length: 24 }, (_, i) => `${String(i).padStart(2, '0')}h`);
+  const apiData = EcoFlux.hourlyData(24).map(v => Math.round(v * 20000));
+
+  function buildUsersChart() {
+    const c = EcoFlux.chartColors();
+    return new Chart(document.getElementById('usersChart'), {
+      type: 'bar',
+      data: { labels: md.labels, datasets: [{ data: md.data.map(v => Math.round(v * 3)), backgroundColor: c.primary + 'b3', borderRadius: 5, borderSkipped: false }] },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { grid: { display: false }, ticks: { color: c.text, font: { family: 'Poppins', size: 10 } } },
+          y: { ticks: { color: c.text, font: { family: 'Poppins', size: 10 } }, grid: { color: c.grid } },
+        },
+      },
+    });
+  }
+
+  function buildApiChart() {
+    const c = EcoFlux.chartColors();
+    return new Chart(document.getElementById('apiChart'), {
+      type: 'line',
+      data: { labels: apiHours, datasets: [{ data: apiData, borderColor: c.info, backgroundColor: c.info + '1a', borderWidth: 2, pointRadius: 0, tension: 0.4, fill: true }] },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { grid: { display: false }, ticks: { color: c.text, font: { family: 'Poppins', size: 10 } } },
+          y: { ticks: { color: c.text, font: { family: 'Poppins', size: 10 } }, grid: { color: c.grid } },
+        },
+      },
+    });
+  }
+
+  let usersChart = buildUsersChart();
+  let apiChart = buildApiChart();
+
+  window.addEventListener('eco-theme-change', () => {
+    const c = EcoFlux.chartColors();
+
+    usersChart.data.datasets[0].backgroundColor = c.primary + 'b3';
+    usersChart.options.scales.x.ticks.color = c.text;
+    usersChart.options.scales.y.ticks.color = c.text;
+    usersChart.options.scales.y.grid.color = c.grid;
+    usersChart.update();
+
+    apiChart.data.datasets[0].borderColor = c.info;
+    apiChart.data.datasets[0].backgroundColor = c.info + '1a';
+    apiChart.options.scales.x.ticks.color = c.text;
+    apiChart.options.scales.y.ticks.color = c.text;
+    apiChart.options.scales.y.grid.color = c.grid;
+    apiChart.update();
+  });
+
+  // ── USUÁRIOS RECENTES ────────────────────────────────────────────────────
+  const USERS = [
+    { nome: 'João Silva',    email: 'joao.silva@email.com',    devs: 4, status: 'ativo',   data: '15/01/2026' },
+    { nome: 'Maria Santos',  email: 'maria.santos@email.com',  devs: 7, status: 'ativo',   data: '10/01/2026' },
+    { nome: 'Pedro Costa',   email: 'pedro.costa@email.com',   devs: 2, status: 'inativo', data: '05/01/2026' },
+    { nome: 'Ana Ferreira',  email: 'ana.ferreira@email.com',  devs: 5, status: 'ativo',   data: '20/12/2025' },
+    { nome: 'Carlos Lima',   email: 'carlos.lima@email.com',   devs: 3, status: 'ativo',   data: '18/12/2025' },
+  ];
+
+  function renderUsers(filter = '') {
+    const term = filter.trim().toLowerCase();
+    const list = USERS.filter(u => !term || u.nome.toLowerCase().includes(term) || u.email.toLowerCase().includes(term));
+    document.getElementById('usersTable').innerHTML = list.map(u => `
+      <tr class="border-b border-border last:border-0 hover:bg-surface-alt transition-colors">
+        <td class="py-3 font-medium text-text">${u.nome}</td>
+        <td class="py-3 text-text-muted">${u.email}</td>
+        <td class="py-3 text-center text-text">${u.devs}</td>
+        <td class="py-3 text-center">
+          <span class="${u.status === 'ativo' ? 'badge-success' : 'badge-neutral'}">${u.status === 'ativo' ? 'Ativo' : 'Inativo'}</span>
+        </td>
+        <td class="py-3 text-right text-text-muted">${u.data}</td>
+        <td class="py-3 text-right">
+          <button type="button" onclick="EcoFlux.toast('Ação aplicada a ${u.nome}','success')" aria-label="Gerenciar usuário ${u.nome}" class="text-sm font-medium text-primary-hover dark:text-primary hover:underline">
+            Gerenciar
+          </button>
+        </td>
+      </tr>`).join('');
+  }
+  renderUsers();
+  document.getElementById('userSearch').addEventListener('input', e => renderUsers(e.target.value));
+
+  // ── LOG DO SISTEMA ───────────────────────────────────────────────────────
+  const LOG_ENTRIES = [
+    { t: 'info',    msg: '[2026-05-27 14:32:01] INFO Server iniciado na porta 3000' },
+    { t: 'info',    msg: '[2026-05-27 14:32:15] INFO Supabase conectado com sucesso' },
+    { t: 'info',    msg: '[2026-05-27 14:35:00] INFO Cron de sincronização Tuya executado' },
+    { t: 'success', msg: '[2026-05-27 14:35:02] OK 12 dispositivos sincronizados' },
+    { t: 'warn',    msg: '[2026-05-27 14:41:20] WARN Dispositivo tuya_sw789 offline há 6h' },
+    { t: 'info',    msg: '[2026-05-27 15:00:00] INFO Cron de sincronização Tuya executado' },
+    { t: 'success', msg: '[2026-05-27 15:00:01] OK Sincronização concluída em 1.2s' },
+    { t: 'error',   msg: '[2026-05-27 15:12:45] ERROR Limite de requisições excedido: IP 192.168.0.45' },
+    { t: 'info',    msg: '[2026-05-27 15:32:01] INFO Chatbot: 3 requisições processadas' },
+  ];
+  const LOG_COLORS = { info: '#b9a99c', success: '#5dbb63', warn: '#f2b400', error: '#ef5350' };
+  document.getElementById('systemLog').innerHTML = LOG_ENTRIES
+    .map(e => `<div style="color:${LOG_COLORS[e.t]}">${e.msg}</div>`)
+    .join('');
+}
+</script>
+</body>
+</html>

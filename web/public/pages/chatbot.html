@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#1a130f" media="(prefers-color-scheme: dark)" />
+  <meta name="description" content="Converse com o EcoBot, o assistente virtual da EcoFlux, para tirar dúvidas sobre energia, dispositivos e sua conta." />
+  <title>Assistente IA - EcoFlux</title>
+  <script>(function(){const t=localStorage.getItem('eco_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(t==='dark')document.documentElement.classList.add('dark');})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/app.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    #chatMessages { scrollbar-width: thin; scrollbar-color: rgb(var(--color-border)) transparent; }
+    #chatMessages::-webkit-scrollbar { width: 6px; }
+    #chatMessages::-webkit-scrollbar-track { background: transparent; }
+    #chatMessages::-webkit-scrollbar-thumb { background: rgb(var(--color-border)); border-radius: 999px; }
+
+    .typing-dot { width: 8px; height: 8px; border-radius: 50%; animation: bounce 1.2s infinite; }
+    .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes bounce { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-6px); } }
+  </style>
+</head>
+<body class="bg-bg text-text">
+<a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+<div id="navbar"></div>
+
+<main id="main-content" tabindex="-1" class="page-shell">
+
+  <!-- TOPO -->
+  <section>
+    <h1 class="text-[clamp(1.875rem,1.5rem+1.5vw,2.875rem)] leading-tight font-extrabold tracking-tight text-text">Assistente IA</h1>
+    <p class="mt-2 text-base sm:text-[17px] text-text-muted">Tire dúvidas sobre energia, dispositivos e sua conta com o EcoBot</p>
+  </section>
+
+  <!-- LAYOUT PRINCIPAL -->
+  <section class="mt-8 grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-6 items-start">
+
+    <!-- CHAT -->
+    <div class="card flex flex-col h-[640px]">
+
+      <!-- HEADER DO CHAT -->
+      <div class="px-6 py-5 border-b border-border flex items-center gap-4">
+        <div class="w-11 h-11 rounded-xl bg-primary/15 text-primary-hover dark:text-primary flex items-center justify-center shrink-0">
+          <i data-lucide="bot" class="w-5 h-5" aria-hidden="true"></i>
+        </div>
+        <div>
+          <p class="text-base font-semibold text-text">EcoBot</p>
+          <p class="text-xs text-text-muted">Assistente virtual da EcoFlux</p>
+        </div>
+        <div class="ml-auto flex items-center gap-2 text-sm text-text-muted">
+          <span class="w-2 h-2 rounded-full bg-success animate-pulse-soft" aria-hidden="true"></span>
+          <span>Online</span>
+        </div>
+      </div>
+
+      <!-- MENSAGENS -->
+      <div id="chatMessages" role="log" aria-live="polite" aria-label="Histórico de conversa com o EcoBot" class="flex-1 overflow-y-auto px-6 py-5 space-y-5">
+
+        <!-- Mensagem inicial do bot -->
+        <div class="flex items-end gap-3">
+          <div class="w-8 h-8 rounded-xl bg-primary/15 text-primary-hover dark:text-primary flex items-center justify-center text-sm shrink-0" aria-hidden="true">
+            <i data-lucide="bot" class="w-4 h-4"></i>
+          </div>
+          <div class="bg-surface-alt text-text rounded-[20px_20px_20px_4px] px-4 py-3 max-w-[80%]">
+            <p class="text-[15px] leading-relaxed">
+              Olá! Sou o <strong>EcoBot</strong>, assistente virtual da EcoFlux.<br><br>
+              Posso ajudar com dúvidas sobre seu consumo de energia, dispositivos conectados, recomendações de economia e muito mais.<br><br>
+              Como posso te ajudar hoje?
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- INDICADOR DE DIGITAÇÃO (oculto por padrão) -->
+      <div id="typingIndicator" class="hidden px-6 pb-2" role="status" aria-live="polite">
+        <div class="flex items-end gap-3">
+          <div class="w-8 h-8 rounded-xl bg-primary/15 text-primary-hover dark:text-primary flex items-center justify-center text-sm shrink-0" aria-hidden="true">
+            <i data-lucide="bot" class="w-4 h-4"></i>
+          </div>
+          <div class="bg-surface-alt rounded-[20px_20px_20px_4px] px-4 py-3">
+            <div class="flex gap-1 items-center h-5">
+              <div class="typing-dot bg-text-muted"></div>
+              <div class="typing-dot bg-text-muted"></div>
+              <div class="typing-dot bg-text-muted"></div>
+            </div>
+            <span class="sr-only">EcoBot está digitando uma resposta...</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- INPUT -->
+      <div class="px-6 py-5 border-t border-border">
+        <div class="flex items-center gap-3">
+          <label for="chatInput" class="sr-only">Mensagem para o EcoBot</label>
+          <input id="chatInput" type="text" placeholder="Digite sua mensagem..." maxlength="1000" class="input flex-1" />
+          <button id="sendBtn" type="button" aria-label="Enviar mensagem" class="w-[46px] h-[46px] rounded-2xl bg-primary text-primary-contrast flex items-center justify-center hover:bg-primary-hover transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed flex-shrink-0">
+            <i data-lucide="send" class="w-5 h-5" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAINEL LATERAL -->
+    <div class="space-y-5">
+
+      <!-- SUGESTÕES -->
+      <div class="card p-5">
+        <div class="flex items-center gap-2 mb-4">
+          <i data-lucide="lightbulb" class="w-[18px] h-[18px] text-primary-hover dark:text-primary" aria-hidden="true"></i>
+          <h3 class="text-[15px] font-semibold text-text">Perguntas sugeridas</h3>
+        </div>
+        <div class="space-y-2">
+          <button type="button" class="suggestion-chip w-full text-left px-4 py-2.5 rounded-xl border border-border bg-surface-alt text-sm text-text transition-colors hover:bg-primary hover:text-primary-contrast hover:border-primary">
+            Como reduzir meu consumo de energia?
+          </button>
+          <button type="button" class="suggestion-chip w-full text-left px-4 py-2.5 rounded-xl border border-border bg-surface-alt text-sm text-text transition-colors hover:bg-primary hover:text-primary-contrast hover:border-primary">
+            Qual aparelho consome mais energia?
+          </button>
+          <button type="button" class="suggestion-chip w-full text-left px-4 py-2.5 rounded-xl border border-border bg-surface-alt text-sm text-text transition-colors hover:bg-primary hover:text-primary-contrast hover:border-primary">
+            Como interpretar o gráfico do dashboard?
+          </button>
+          <button type="button" class="suggestion-chip w-full text-left px-4 py-2.5 rounded-xl border border-border bg-surface-alt text-sm text-text transition-colors hover:bg-primary hover:text-primary-contrast hover:border-primary">
+            Qual a tarifa de energia usada no cálculo?
+          </button>
+          <button type="button" class="suggestion-chip w-full text-left px-4 py-2.5 rounded-xl border border-border bg-surface-alt text-sm text-text transition-colors hover:bg-primary hover:text-primary-contrast hover:border-primary">
+            Como adicionar um novo dispositivo?
+          </button>
+          <button type="button" class="suggestion-chip w-full text-left px-4 py-2.5 rounded-xl border border-border bg-surface-alt text-sm text-text transition-colors hover:bg-primary hover:text-primary-contrast hover:border-primary">
+            Quero agendar uma visita técnica
+          </button>
+        </div>
+      </div>
+
+      <!-- SOBRE O ECOBOT -->
+      <div class="card p-5">
+        <div class="flex items-center gap-2 mb-4">
+          <i data-lucide="bot" class="w-[18px] h-[18px] text-primary-hover dark:text-primary" aria-hidden="true"></i>
+          <h3 class="text-[15px] font-semibold text-text">Sobre o EcoBot</h3>
+        </div>
+        <div class="space-y-3 text-sm text-text-muted leading-relaxed">
+          <p>O EcoBot é especializado em energia elétrica residencial e na plataforma EcoFlux.</p>
+          <p>Ele pode ajudar com dúvidas técnicas, interpretar dados do seu consumo e dar dicas de economia.</p>
+        </div>
+      </div>
+
+      <!-- TÓPICOS -->
+      <div class="card p-5">
+        <div class="flex items-center gap-2 mb-4">
+          <i data-lucide="clipboard-list" class="w-[18px] h-[18px] text-primary-hover dark:text-primary" aria-hidden="true"></i>
+          <h3 class="text-[15px] font-semibold text-text">Tópicos disponíveis</h3>
+        </div>
+        <ul class="space-y-2 text-sm text-text-muted">
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-success" aria-hidden="true"></i> Consumo e economia</li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-success" aria-hidden="true"></i> Dispositivos IoT</li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-success" aria-hidden="true"></i> Tarifas e custos</li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-success" aria-hidden="true"></i> Dashboard e gráficos</li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-success" aria-hidden="true"></i> Recomendações</li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-success" aria-hidden="true"></i> Suporte técnico</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<script src="/js/ecoflux-core.js"></script>
+<script>
+EcoFlux.checkAuth();
+EcoFlux.renderNav('chatbot');
+
+const chatMessages = document.getElementById('chatMessages');
+const chatInput = document.getElementById('chatInput');
+const sendBtn = document.getElementById('sendBtn');
+const typingIndicator = document.getElementById('typingIndicator');
+const suggestionChips = document.querySelectorAll('.suggestion-chip');
+
+let conversationHistory = [];
+let isWaiting = false;
+
+function scrollToBottom() {
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+function appendMessage(role, text) {
+  const isUser = role === 'user';
+
+  const wrapper = document.createElement('div');
+  wrapper.className = isUser ? 'flex items-end gap-3 justify-end' : 'flex items-end gap-3';
+
+  if (!isUser) {
+    const avatar = document.createElement('div');
+    avatar.className = 'w-8 h-8 rounded-xl bg-primary/15 text-primary-hover dark:text-primary flex items-center justify-center text-sm shrink-0';
+    avatar.setAttribute('aria-hidden', 'true');
+    avatar.innerHTML = '<i data-lucide="bot" class="w-4 h-4"></i>';
+    wrapper.appendChild(avatar);
+  }
+
+  const bubble = document.createElement('div');
+  bubble.className = isUser
+    ? 'bg-primary text-primary-contrast rounded-[20px_20px_4px_20px] px-4 py-3 max-w-[80%]'
+    : 'bg-surface-alt text-text rounded-[20px_20px_20px_4px] px-4 py-3 max-w-[80%]';
+
+  const p = document.createElement('p');
+  p.className = 'text-[15px] leading-relaxed whitespace-pre-wrap';
+  p.textContent = text;
+  bubble.appendChild(p);
+  wrapper.appendChild(bubble);
+
+  chatMessages.appendChild(wrapper);
+  EcoFlux.icons();
+  scrollToBottom();
+}
+
+function showTyping() {
+  typingIndicator.classList.remove('hidden');
+  scrollToBottom();
+}
+
+function hideTyping() {
+  typingIndicator.classList.add('hidden');
+}
+
+function setInputDisabled(disabled) {
+  chatInput.disabled = disabled;
+  sendBtn.disabled = disabled;
+  isWaiting = disabled;
+}
+
+async function sendMessage(text) {
+  if (!text || isWaiting) return;
+
+  const userMessage = text.trim();
+  chatInput.value = '';
+  setInputDisabled(true);
+
+  appendMessage('user', userMessage);
+  showTyping();
+
+  conversationHistory.push({ role: 'user', content: userMessage });
+
+  try {
+    const response = await fetch(`${EcoFlux.API_BASE}/api/chatbot/message`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        message: userMessage,
+        history: conversationHistory.slice(0, -1),
+      }),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || 'Erro ao comunicar com o servidor.');
+    }
+
+    hideTyping();
+    appendMessage('assistant', data.reply);
+    conversationHistory.push({ role: 'assistant', content: data.reply });
+
+    if (conversationHistory.length > 20) {
+      conversationHistory = conversationHistory.slice(-20);
+    }
+  } catch (err) {
+    hideTyping();
+    appendMessage('assistant', 'Desculpe, tive um problema ao processar sua mensagem. Tente novamente em instantes.');
+    console.error('[Chatbot]', err);
+  } finally {
+    setInputDisabled(false);
+    chatInput.focus();
+  }
+}
+
+sendBtn.addEventListener('click', () => {
+  sendMessage(chatInput.value);
+});
+
+chatInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    sendMessage(chatInput.value);
+  }
+});
+
+suggestionChips.forEach(chip => {
+  chip.addEventListener('click', () => {
+    sendMessage(chip.textContent.trim());
+  });
+});
+</script>
+</body>
+</html>

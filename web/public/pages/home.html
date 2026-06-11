@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#1a130f" media="(prefers-color-scheme: dark)" />
+  <title>EcoFlux — Economia inteligente de energia</title>
+  <meta name="description" content="Monitore, otimize e reduza o consumo elétrico da sua casa em tempo real com o EcoFlux. Alertas inteligentes, recomendações personalizadas e integração com dispositivos IoT." />
+
+  <script>(function(){const t=localStorage.getItem('eco_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(t==='dark')document.documentElement.classList.add('dark');})();</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/app.css">
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="bg-bg text-text">
+  <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-40 bg-surface/90 backdrop-blur border-b border-border">
+    <div class="page-container py-4 flex items-center justify-between gap-4">
+
+      <!-- LOGO -->
+      <a href="#" class="flex items-center gap-3" aria-label="EcoFlux — início da página">
+        <div class="w-11 h-11 rounded-2xl bg-primary flex items-center justify-center text-primary-contrast">
+          <i data-lucide="zap" class="w-5 h-5" aria-hidden="true"></i>
+        </div>
+        <span class="text-xl font-bold text-text">EcoFlux</span>
+      </a>
+
+      <!-- MENU -->
+      <nav aria-label="Principal" class="hidden md:flex items-center gap-10 text-[15px] font-medium">
+        <a href="#" class="nav-link" aria-current="page">Início</a>
+        <a href="#funcionalidades" class="nav-link">Funcionalidades</a>
+        <a href="#sobre" class="nav-link">Sobre</a>
+        <a href="#contato" class="nav-link">Contato</a>
+      </nav>
+
+      <!-- AÇÕES -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button type="button" data-theme-toggle class="icon-btn" aria-label="Alternar tema claro/escuro" aria-pressed="false">
+          <i data-lucide="sun" class="w-5 h-5 dark:hidden" aria-hidden="true"></i>
+          <i data-lucide="moon" class="w-5 h-5 hidden dark:block" aria-hidden="true"></i>
+        </button>
+
+        <a href="login.html" class="hidden sm:inline-flex nav-link">Entrar</a>
+
+        <a href="login.html" class="btn-primary !px-5 !py-2.5 !text-sm sm:!text-[15px] sm:!px-6 sm:!py-3">
+          Começar agora
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+
+    <!-- HERO -->
+    <section class="bg-[linear-gradient(90deg,rgb(var(--color-bg))_0%,rgb(var(--color-bg))_45%,rgb(var(--color-surface-alt))_100%)]">
+      <div class="page-container py-14 sm:py-20 lg:py-24 flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-16">
+
+        <!-- TEXTO -->
+        <div class="max-w-[560px] text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 bg-primary/15 text-primary-hover dark:text-primary px-5 py-2 rounded-full text-sm font-medium">
+            <i data-lucide="zap" class="w-4 h-4" aria-hidden="true"></i>
+            <span>Plataforma inteligente de energia</span>
+          </div>
+
+          <h1 class="mt-8 text-[clamp(2.25rem,1.55rem+3vw,4.5rem)] leading-[1.08] font-extrabold tracking-tight text-text">
+            Economia inteligente de energia para sua casa
+          </h1>
+
+          <p class="mt-6 sm:mt-8 text-base sm:text-lg leading-8 sm:leading-9 text-text-muted max-w-[540px] mx-auto lg:mx-0">
+            Monitore, otimize e reduza seu consumo elétrico com tecnologia
+            de ponta. Torne sua casa mais sustentável e economize até 30%
+            na conta de luz.
+          </p>
+
+          <div class="mt-8 sm:mt-10 flex flex-wrap items-center justify-center lg:justify-start gap-4">
+            <a href="login.html" class="btn-primary btn-lg">
+              Começar agora
+            </a>
+
+            <a href="#funcionalidades" class="btn-secondary btn-lg">
+              Ver demonstração
+            </a>
+          </div>
+        </div>
+
+        <!-- IMAGEM -->
+        <div class="flex-shrink-0 w-full lg:w-auto">
+          <img
+            src="/imagens/inicio.jpg"
+            alt="Casa moderna com dispositivos inteligentes conectados"
+            class="w-full lg:w-[720px] h-[260px] sm:h-[380px] lg:h-[470px] object-cover rounded-[28px] shadow-soft dark:shadow-soft-dark"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- COMO FUNCIONA -->
+    <section class="bg-surface-alt py-16 sm:py-20 lg:py-24">
+      <div class="page-container text-center">
+        <h2 class="text-[clamp(1.875rem,1.4rem+2vw,3.75rem)] leading-tight font-extrabold tracking-tight text-text">
+          Como funciona o EcoFlux
+        </h2>
+
+        <p class="mt-4 text-base sm:text-lg leading-8 text-text-muted max-w-[760px] mx-auto">
+          Uma solução completa em três passos simples para transformar sua
+          relação com energia
+        </p>
+
+        <div class="mt-12 sm:mt-16 grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+          <div class="bg-bg border border-border rounded-[28px] p-8 sm:p-9 text-left">
+            <div class="w-16 h-16 rounded-2xl bg-primary flex items-center justify-center text-primary-contrast mb-8">
+              <i data-lucide="smartphone" class="w-7 h-7" aria-hidden="true"></i>
+            </div>
+            <h3 class="text-lg sm:text-xl font-semibold text-text">
+              1. Conecte seus dispositivos
+            </h3>
+            <p class="mt-4 text-base sm:text-[17px] leading-8 text-text-muted">
+              Instale nossos sensores inteligentes em seus aparelhos e comece
+              a monitorar instantaneamente.
+            </p>
+          </div>
+
+          <div class="bg-bg border border-border rounded-[28px] p-8 sm:p-9 text-left">
+            <div class="w-16 h-16 rounded-2xl bg-primary flex items-center justify-center text-primary-contrast mb-8">
+              <i data-lucide="bar-chart-3" class="w-7 h-7" aria-hidden="true"></i>
+            </div>
+            <h3 class="text-lg sm:text-xl font-semibold text-text">
+              2. Analise o consumo
+            </h3>
+            <p class="mt-4 text-base sm:text-[17px] leading-8 text-text-muted">
+              Visualize gráficos detalhados e entenda onde sua energia está
+              sendo consumida.
+            </p>
+          </div>
+
+          <div class="bg-bg border border-border rounded-[28px] p-8 sm:p-9 text-left">
+            <div class="w-16 h-16 rounded-2xl bg-primary flex items-center justify-center text-primary-contrast mb-8">
+              <i data-lucide="trending-down" class="w-7 h-7" aria-hidden="true"></i>
+            </div>
+            <h3 class="text-lg sm:text-xl font-semibold text-text">
+              3. Economize energia
+            </h3>
+            <p class="mt-4 text-base sm:text-[17px] leading-8 text-text-muted">
+              Receba recomendações personalizadas e reduza seus gastos com
+              energia elétrica.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENEFÍCIOS -->
+    <section id="funcionalidades" class="bg-bg py-16 sm:py-20 lg:py-24">
+      <div class="page-container flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-14">
+
+        <div class="flex-shrink-0 w-full lg:w-auto order-2 lg:order-1">
+          <img
+            src="/imagens/lampada.jpg"
+            alt="Lâmpada de LED econômica acesa"
+            loading="lazy"
+            class="w-full lg:w-[620px] h-[260px] sm:h-[360px] lg:h-[430px] object-cover rounded-[28px] shadow-soft dark:shadow-soft-dark"
+          />
+        </div>
+
+        <div class="max-w-[520px] order-1 lg:order-2">
+          <h2 class="text-[clamp(1.875rem,1.4rem+2vw,3.75rem)] leading-[1.08] font-extrabold tracking-tight text-text">
+            Benefícios da economia de energia
+          </h2>
+
+          <div class="mt-10 space-y-8">
+            <div class="flex items-start gap-5">
+              <div class="w-14 h-14 shrink-0 rounded-2xl bg-primary/15 text-primary-hover dark:text-primary flex items-center justify-center">
+                <i data-lucide="trending-down" class="w-6 h-6" aria-hidden="true"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-semibold text-text">Reduza seus custos</h3>
+                <p class="mt-1 text-base sm:text-[17px] leading-8 text-text-muted">
+                  Economize até 30% na sua conta de luz com otimização inteligente.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-5">
+              <div class="w-14 h-14 shrink-0 rounded-2xl bg-primary/15 text-primary-hover dark:text-primary flex items-center justify-center">
+                <i data-lucide="shield" class="w-6 h-6" aria-hidden="true"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-semibold text-text">Sustentabilidade</h3>
+                <p class="mt-1 text-base sm:text-[17px] leading-8 text-text-muted">
+                  Contribua para um planeta mais verde reduzindo sua pegada de carbono.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-5">
+              <div class="w-14 h-14 shrink-0 rounded-2xl bg-primary/15 text-primary-hover dark:text-primary flex items-center justify-center">
+                <i data-lucide="lightbulb" class="w-6 h-6" aria-hidden="true"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-semibold text-text">Controle total</h3>
+                <p class="mt-1 text-base sm:text-[17px] leading-8 text-text-muted">
+                  Tenha visibilidade completa do consumo de cada aparelho da sua casa.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-5">
+              <div class="w-14 h-14 shrink-0 rounded-2xl bg-primary/15 text-primary-hover dark:text-primary flex items-center justify-center">
+                <i data-lucide="alert-triangle" class="w-6 h-6" aria-hidden="true"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-semibold text-text">Alertas inteligentes</h3>
+                <p class="mt-1 text-base sm:text-[17px] leading-8 text-text-muted">
+                  Receba notificações sobre picos de consumo e possíveis problemas.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FUNCIONALIDADES COMPLETAS -->
+    <section class="bg-surface-alt py-16 sm:py-20 lg:py-24">
+      <div class="page-container text-center">
+        <h2 class="text-[clamp(1.875rem,1.4rem+2vw,3.75rem)] leading-tight font-extrabold tracking-tight text-text">
+          Funcionalidades completas
+        </h2>
+
+        <p class="mt-4 text-base sm:text-lg leading-8 text-text-muted">
+          Tudo que você precisa para uma gestão inteligente de energia
+        </p>
+
+        <div class="mt-12 sm:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 text-left">
+          <div class="bg-bg border border-border rounded-[28px] p-8">
+            <div class="w-14 h-14 rounded-2xl bg-primary flex items-center justify-center text-primary-contrast mb-6">
+              <i data-lucide="bar-chart-3" class="w-6 h-6" aria-hidden="true"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-text">Monitoramento em tempo real</h3>
+            <p class="mt-3 text-[15px] sm:text-base leading-7 text-text-muted">
+              Acompanhe o consumo de energia ao vivo de todos os seus aparelhos
+            </p>
+          </div>
+
+          <div class="bg-bg border border-border rounded-[28px] p-8">
+            <div class="w-14 h-14 rounded-2xl bg-primary flex items-center justify-center text-primary-contrast mb-6">
+              <i data-lucide="alert-triangle" class="w-6 h-6" aria-hidden="true"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-text">Alertas de alto gasto</h3>
+            <p class="mt-3 text-[15px] sm:text-base leading-7 text-text-muted">
+              Seja notificado quando o consumo ultrapassar limites definidos
+            </p>
+          </div>
+
+          <div class="bg-bg border border-border rounded-[28px] p-8">
+            <div class="w-14 h-14 rounded-2xl bg-primary flex items-center justify-center text-primary-contrast mb-6">
+              <i data-lucide="lightbulb" class="w-6 h-6" aria-hidden="true"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-text">Recomendações inteligentes</h3>
+            <p class="mt-3 text-[15px] sm:text-base leading-7 text-text-muted">
+              Sugestões personalizadas de aparelhos mais eficientes
+            </p>
+          </div>
+
+          <div class="bg-bg border border-border rounded-[28px] p-8">
+            <div class="w-14 h-14 rounded-2xl bg-primary flex items-center justify-center text-primary-contrast mb-6">
+              <i data-lucide="wrench" class="w-6 h-6" aria-hidden="true"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-text">Detecção de problemas</h3>
+            <p class="mt-3 text-[15px] sm:text-base leading-7 text-text-muted">
+              Identifique possíveis falhas técnicas antes que se tornem graves
+            </p>
+          </div>
+
+          <div class="bg-bg border border-border rounded-[28px] p-8">
+            <div class="w-14 h-14 rounded-2xl bg-primary flex items-center justify-center text-primary-contrast mb-6">
+              <i data-lucide="headphones" class="w-6 h-6" aria-hidden="true"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-text">Suporte técnico</h3>
+            <p class="mt-3 text-[15px] sm:text-base leading-7 text-text-muted">
+              Contato direto com especialistas para qualquer dúvida
+            </p>
+          </div>
+
+          <div class="bg-bg border border-border rounded-[28px] p-8">
+            <div class="w-14 h-14 rounded-2xl bg-primary flex items-center justify-center text-primary-contrast mb-6">
+              <i data-lucide="home" class="w-6 h-6" aria-hidden="true"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-text">Visitas técnicas</h3>
+            <p class="mt-3 text-[15px] sm:text-base leading-7 text-text-muted">
+              Agende visitas presenciais para manutenção e instalação
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="sobre" class="bg-[linear-gradient(90deg,rgb(var(--color-bg))_0%,rgb(var(--color-bg))_45%,rgb(var(--color-surface-alt))_100%)] py-16 sm:py-20 lg:py-24">
+      <div class="page-container flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-14">
+
+        <div class="max-w-[560px] text-center lg:text-left">
+          <h2 class="text-[clamp(1.875rem,1.4rem+2vw,3.75rem)] leading-tight font-extrabold tracking-tight text-text">
+            Sobre o EcoFlux
+          </h2>
+
+          <p class="mt-6 sm:mt-8 text-base sm:text-lg leading-8 sm:leading-9 text-text-muted">
+            O EcoFlux nasceu da missão de tornar a energia doméstica mais
+            inteligente, econômica e sustentável. Nossa plataforma combina
+            tecnologia de ponta com simplicidade de uso.
+          </p>
+
+          <p class="mt-6 sm:mt-8 text-base sm:text-lg leading-8 sm:leading-9 text-text-muted">
+            Ajudamos milhares de famílias a reduzirem seus gastos com energia
+            e contribuírem para um futuro mais sustentável. Com análises em
+            tempo real e recomendações personalizadas, transformamos a forma
+            como você se relaciona com a energia da sua casa.
+          </p>
+
+          <div class="mt-10 sm:mt-12 flex flex-wrap items-center justify-center lg:justify-start gap-8 sm:gap-16">
+            <div>
+              <p class="text-4xl sm:text-5xl font-extrabold text-primary leading-none">30%</p>
+              <p class="mt-2 text-sm text-text-muted">Economia média</p>
+            </div>
+
+            <div>
+              <p class="text-4xl sm:text-5xl font-extrabold text-primary leading-none">10k+</p>
+              <p class="mt-2 text-sm text-text-muted">Usuários ativos</p>
+            </div>
+
+            <div>
+              <p class="text-4xl sm:text-5xl font-extrabold text-primary leading-none">24/7</p>
+              <p class="mt-2 text-sm text-text-muted">Monitoramento</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex-shrink-0 w-full lg:w-auto">
+          <img
+            src="/imagens/painel.jpg"
+            alt="Painel solar instalado no telhado de uma residência"
+            loading="lazy"
+            class="w-full lg:w-[620px] h-[260px] sm:h-[360px] lg:h-[430px] object-cover rounded-[28px] shadow-soft dark:shadow-soft-dark"
+          />
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- CONTATO / RODAPÉ -->
+  <footer id="contato" class="bg-surface-alt border-t border-border py-8">
+    <div class="page-container flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <p class="text-sm text-text-muted">© 2026 EcoFlux. Todos os direitos reservados.</p>
+      <a href="login.html" class="text-sm font-medium text-primary-hover dark:text-primary hover:underline">
+        Entrar na conta
+      </a>
+    </div>
+  </footer>
+
+  <script src="/js/ecoflux-core.js"></script>
+  <script>
+    EcoFlux.initTheme();
+    EcoFlux.icons();
+  </script>
+</body>
+</html>

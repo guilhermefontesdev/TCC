@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#1a130f" media="(prefers-color-scheme: dark)" />
+  <meta name="description" content="Relatórios detalhados do seu consumo de energia: totais, economia, impacto ambiental e detalhamento por aparelho." />
+  <title>Relatórios - EcoFlux</title>
+  <script>(function(){const t=localStorage.getItem('eco_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(t==='dark')document.documentElement.classList.add('dark');})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/app.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-bg text-text">
+<a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+<div id="navbar"></div>
+
+<main id="main-content" tabindex="-1" class="page-shell">
+
+  <!-- TOPO -->
+  <section class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+    <div>
+      <h1 class="text-[clamp(1.875rem,1.5rem+1.5vw,2.875rem)] leading-tight font-extrabold tracking-tight text-text">Relatórios de Consumo</h1>
+      <p class="mt-2 text-base sm:text-[17px] text-text-muted">Análise detalhada do seu histórico energético</p>
+    </div>
+    <div class="flex items-center gap-3 flex-wrap">
+      <div>
+        <label for="periodSelect" class="sr-only">Selecionar período do relatório</label>
+        <select id="periodSelect" onchange="loadReport()" class="h-11 rounded-xl border border-border bg-surface px-4 text-sm text-text outline-none focus:border-primary">
+          <option value="month">Este mês</option>
+          <option value="quarter">Últimos 3 meses</option>
+          <option value="year">Este ano</option>
+        </select>
+      </div>
+      <button type="button" onclick="exportReport()" class="btn-primary">
+        <i data-lucide="download" class="w-[18px] h-[18px]" aria-hidden="true"></i>
+        <span>Exportar PDF</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- CARDS RESUMO -->
+  <section class="mt-8 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+    <div class="card p-6 border-l-4 border-primary">
+      <div class="flex items-start justify-between">
+        <p class="kpi-label">Consumo Total</p>
+        <div class="w-10 h-10 rounded-xl bg-primary/15 text-primary-hover dark:text-primary flex items-center justify-center shrink-0">
+          <i data-lucide="zap" class="w-5 h-5" aria-hidden="true"></i>
+        </div>
+      </div>
+      <h2 id="rConsumo" class="mt-5 text-[26px] font-bold text-text">240 kWh</h2>
+      <p class="text-xs text-text-muted mt-1">No período selecionado</p>
+    </div>
+    <div class="card p-6 border-l-4 border-info">
+      <div class="flex items-start justify-between">
+        <p class="kpi-label">Custo Total</p>
+        <div class="w-10 h-10 rounded-xl bg-info-bg text-info flex items-center justify-center shrink-0">
+          <i data-lucide="dollar-sign" class="w-5 h-5" aria-hidden="true"></i>
+        </div>
+      </div>
+      <h2 id="rCusto" class="mt-5 text-[26px] font-bold text-text">R$ 180,00</h2>
+      <p class="text-xs text-text-muted mt-1">Tarifa R$ 0,75/kWh</p>
+    </div>
+    <div class="card p-6 border-l-4 border-success">
+      <div class="flex items-start justify-between">
+        <p class="kpi-label">Economia</p>
+        <div class="w-10 h-10 rounded-xl bg-success-bg text-success flex items-center justify-center shrink-0">
+          <i data-lucide="trending-down" class="w-5 h-5" aria-hidden="true"></i>
+        </div>
+      </div>
+      <h2 id="rEconomia" class="mt-5 text-[26px] font-bold text-success">-20%</h2>
+      <p class="text-xs text-text-muted mt-1">vs. período anterior</p>
+    </div>
+    <div class="card p-6 border-l-4 border-info">
+      <div class="flex items-start justify-between">
+        <p class="kpi-label">CO₂ evitado</p>
+        <div class="w-10 h-10 rounded-xl bg-info-bg text-info flex items-center justify-center shrink-0">
+          <i data-lucide="leaf" class="w-5 h-5" aria-hidden="true"></i>
+        </div>
+      </div>
+      <h2 id="rCo2" class="mt-5 text-[26px] font-bold text-text">48 kg</h2>
+      <p class="text-xs text-text-muted mt-1">Impacto ambiental</p>
+    </div>
+  </section>
+
+  <!-- GRÁFICOS -->
+  <section class="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-5">
+    <div class="card p-6">
+      <div class="flex items-center gap-2 mb-5">
+        <i data-lucide="trending-up" class="w-[18px] h-[18px] text-primary-hover dark:text-primary" aria-hidden="true"></i>
+        <h3 class="text-base font-semibold text-text">Consumo por Mês (kWh)</h3>
+      </div>
+      <div class="h-[260px]">
+        <canvas id="monthlyChart" role="img" aria-label="Gráfico de barras mostrando o consumo de energia em kWh por mês, com uma linha de meta de 290 kWh."></canvas>
+      </div>
+    </div>
+    <div class="card p-6">
+      <div class="flex items-center gap-2 mb-5">
+        <i data-lucide="pie-chart" class="w-[18px] h-[18px] text-primary-hover dark:text-primary" aria-hidden="true"></i>
+        <h3 class="text-base font-semibold text-text">Consumo por Categoria</h3>
+      </div>
+      <div class="h-[260px]">
+        <canvas id="categoryChart" role="img" aria-label="Gráfico de rosca mostrando o percentual de consumo por categoria de aparelho: Ar-condicionado 33%, Chuveiro 22%, Geladeira 18%, TV 7%, Máquina de lavar 6% e Outros 14%."></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- TABELA DETALHADA -->
+  <section class="mt-6 card p-6">
+    <div class="flex items-center justify-between mb-5 flex-wrap gap-2">
+      <div class="flex items-center gap-2">
+        <i data-lucide="clipboard-list" class="w-[18px] h-[18px] text-primary-hover dark:text-primary" aria-hidden="true"></i>
+        <h3 class="text-base font-semibold text-text">Detalhamento por Aparelho</h3>
+      </div>
+      <span class="text-xs text-text-muted">Ordenado por maior consumo</span>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm">
+        <caption class="sr-only">Detalhamento do consumo de energia por aparelho, incluindo custo mensal, percentual do total e variação em relação ao período anterior</caption>
+        <thead>
+          <tr class="text-xs text-text-muted border-b border-border">
+            <th scope="col" class="text-left py-3 font-semibold">Aparelho</th>
+            <th scope="col" class="text-right py-3 font-semibold">kWh/mês</th>
+            <th scope="col" class="text-right py-3 font-semibold">Custo/mês</th>
+            <th scope="col" class="text-right py-3 font-semibold">% total</th>
+            <th scope="col" class="text-right py-3 font-semibold">vs. anterior</th>
+          </tr>
+        </thead>
+        <tbody id="reportTable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- COMPARATIVO -->
+  <section class="mt-6 card p-6">
+    <div class="flex items-center gap-2 mb-5">
+      <i data-lucide="bar-chart-3" class="w-[18px] h-[18px] text-primary-hover dark:text-primary" aria-hidden="true"></i>
+      <h3 class="text-base font-semibold text-text">Comparativo Semanal (kWh)</h3>
+    </div>
+    <div class="h-[220px]">
+      <canvas id="weeklyCompChart" role="img" aria-label="Gráfico de linha comparando o consumo de energia em kWh desta semana com a semana anterior, dia a dia."></canvas>
+    </div>
+  </section>
+
+</main>
+
+<script src="/js/ecoflux-core.js"></script>
+<script src="/js/appliances-db.js"></script>
+<script>
+EcoFlux.checkAuth();
+EcoFlux.renderNav('relatorios');
+
+const TABLE_DATA = [
+  { nome:'Ar-condicionado Sala', icon:'snowflake',    kwh:79.2, pct:33, trend:-5 },
+  { nome:'Chuveiro Elétrico',    icon:'droplets',     kwh:52.8, pct:22, trend:+3 },
+  { nome:'Geladeira Cozinha',    icon:'refrigerator', kwh:43.2, pct:18, trend:-2 },
+  { nome:'TV Quarto',            icon:'tv',           kwh:17.4, pct:7,  trend:-8 },
+  { nome:'Máquina de Lavar',     icon:'shirt',        kwh:14.4, pct:6,  trend:0 },
+  { nome:'Microondas',           icon:'microwave',    kwh:9.6,  pct:4,  trend:+1 },
+  { nome:'Outros',               icon:'plug',         kwh:23.4, pct:10, trend:+2 },
+];
+
+function renderTable() {
+  document.getElementById('reportTable').innerHTML = TABLE_DATA.map(r => {
+    const trendClass = r.trend < 0 ? 'text-success' : r.trend > 0 ? 'text-danger' : 'text-text-muted';
+    return `
+    <tr class="border-b border-border last:border-0 transition-colors hover:bg-surface-alt">
+      <td class="py-3 flex items-center gap-2.5">
+        <i data-lucide="${r.icon}" class="w-4 h-4 text-text-muted flex-shrink-0" aria-hidden="true"></i>
+        <span class="text-text">${r.nome}</span>
+      </td>
+      <td class="py-3 text-right font-medium text-text">${EcoFlux.jitter(r.kwh,.04).toFixed(1)} kWh</td>
+      <td class="py-3 text-right font-medium text-text">R$ ${(r.kwh*.75).toLocaleString('pt-BR',{minimumFractionDigits:2})}</td>
+      <td class="py-3 text-right">
+        <div class="flex items-center justify-end gap-2">
+          <div class="w-16 h-2 rounded-full bg-border overflow-hidden" role="progressbar" aria-valuenow="${r.pct}" aria-valuemin="0" aria-valuemax="100" aria-label="${r.pct}% do consumo total">
+            <div class="h-full rounded-full bg-primary" style="width:${r.pct}%"></div>
+          </div>
+          <span class="text-sm text-text-muted">${r.pct}%</span>
+        </div>
+      </td>
+      <td class="py-3 text-right font-medium ${trendClass}">${r.trend > 0 ? '+' : ''}${r.trend}%</td>
+    </tr>`;
+  }).join('');
+  EcoFlux.icons();
+}
+
+// ── GRÁFICOS ──────────────────────────────────────────────────────────────
+let monthlyChart, categoryChart, weeklyCompChart;
+
+function buildCharts() {
+  const c = EcoFlux.chartColors();
+
+  // Mensal
+  const md = EcoFlux.monthlyData();
+  monthlyChart = new Chart(document.getElementById('monthlyChart'), {
+    type:'bar',
+    data:{ labels:md.labels, datasets:[
+      { label:'Consumo', data:md.data, backgroundColor:c.primary+'b3', borderRadius:6, borderSkipped:false },
+      { label:'Meta', data:Array(12).fill(290), type:'line', borderColor:c.success, borderWidth:1.5, pointRadius:0, borderDash:[5,5] },
+    ]},
+    options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'bottom',labels:{font:{family:'Poppins',size:12},color:c.text}}}, scales:{ x:{grid:{display:false},ticks:{color:c.text,font:{family:'Poppins',size:11}}}, y:{ticks:{color:c.text,font:{family:'Poppins',size:11}},grid:{color:c.grid}} } },
+  });
+
+  // Categoria (donut)
+  categoryChart = new Chart(document.getElementById('categoryChart'), {
+    type:'doughnut',
+    data:{ labels:['Ar-cond.','Chuveiro','Geladeira','TV','Lavar','Outros'], datasets:[{data:[33,22,18,7,6,14], backgroundColor:['#f2b400','#f97316','#3b82f6','#8b5cf6','#10b981','#94a3b8'], borderWidth:0, hoverOffset:8}] },
+    options:{ responsive:true, maintainAspectRatio:false, cutout:'65%', plugins:{legend:{position:'right',labels:{font:{family:'Poppins',size:12},color:c.text,padding:12}}} },
+  });
+
+  // Comparativo semanal
+  const wk = EcoFlux.weeklyData();
+  weeklyCompChart = new Chart(document.getElementById('weeklyCompChart'), {
+    type:'line',
+    data:{ labels:wk.labels, datasets:[
+      { label:'Esta semana', data:wk.data, borderColor:c.primary, backgroundColor:c.primary+'1a', borderWidth:2.5, pointRadius:4, tension:.3, fill:true },
+      { label:'Semana anterior', data:wk.data.map(v => EcoFlux.jitter(v+1,.15)), borderColor:'#94a3b8', backgroundColor:'transparent', borderWidth:1.5, pointRadius:3, borderDash:[4,4], tension:.3 },
+    ]},
+    options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'bottom',labels:{font:{family:'Poppins',size:12},color:c.text}}}, scales:{ x:{grid:{display:false},ticks:{color:c.text,font:{family:'Poppins',size:12}}}, y:{ticks:{color:c.text,font:{family:'Poppins',size:12}},grid:{color:c.grid}} } },
+  });
+}
+
+function recolorCharts() {
+  const c = EcoFlux.chartColors();
+
+  monthlyChart.data.datasets[0].backgroundColor = c.primary+'b3';
+  monthlyChart.data.datasets[1].borderColor = c.success;
+  monthlyChart.options.plugins.legend.labels.color = c.text;
+  monthlyChart.options.scales.x.ticks.color = c.text;
+  monthlyChart.options.scales.y.ticks.color = c.text;
+  monthlyChart.options.scales.y.grid.color = c.grid;
+  monthlyChart.update();
+
+  categoryChart.options.plugins.legend.labels.color = c.text;
+  categoryChart.update();
+
+  weeklyCompChart.data.datasets[0].borderColor = c.primary;
+  weeklyCompChart.data.datasets[0].backgroundColor = c.primary+'1a';
+  weeklyCompChart.options.plugins.legend.labels.color = c.text;
+  weeklyCompChart.options.scales.x.ticks.color = c.text;
+  weeklyCompChart.options.scales.y.ticks.color = c.text;
+  weeklyCompChart.options.scales.y.grid.color = c.grid;
+  weeklyCompChart.update();
+}
+
+window.addEventListener('eco-theme-change', recolorCharts);
+
+function exportReport() { EcoFlux.toast('Gerando PDF... Disponível em breve!', 'info'); }
+function loadReport() { EcoFlux.toast('Relatório atualizado!', 'success', 2000); }
+
+renderTable();
+buildCharts();
+</script>
+</body>
+</html>

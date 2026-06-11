@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#1a130f" media="(prefers-color-scheme: dark)" />
+  <meta name="description" content="Manual de uso completo da EcoFlux: primeiros passos, dashboard, equipamentos, monitoramento, relatórios, alertas, assistente IA e integração IoT." />
+  <title>Manual de Uso - EcoFlux</title>
+  <script>(function(){const t=localStorage.getItem('eco_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(t==='dark')document.documentElement.classList.add('dark');})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/app.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-bg text-text">
+<a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+<div id="navbar"></div>
+
+<main id="main-content" tabindex="-1" class="page-shell">
+
+  <!-- TOPO -->
+  <section>
+    <h1 class="text-[clamp(1.875rem,1.5rem+1.5vw,2.875rem)] leading-tight font-extrabold tracking-tight text-text">Manual de Uso</h1>
+    <p class="mt-2 text-base sm:text-[17px] text-text-muted">Guia completo para aproveitar ao máximo o EcoFlux</p>
+  </section>
+
+  <div class="mt-8 grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-6 lg:gap-8 items-start">
+
+    <!-- ÍNDICE -->
+    <nav aria-label="Sumário da página" class="card p-4 lg:sticky lg:top-24">
+      <p class="px-3.5 text-xs font-bold text-text-muted uppercase tracking-wide mb-2">Nesta página</p>
+      <ul class="space-y-0.5">
+        <li><a href="#inicio" data-toc-link class="dd-item"><i data-lucide="rocket" class="w-4 h-4" aria-hidden="true"></i> Primeiros passos</a></li>
+        <li><a href="#dashboard" data-toc-link class="dd-item"><i data-lucide="layout-dashboard" class="w-4 h-4" aria-hidden="true"></i> Dashboard</a></li>
+        <li><a href="#aparelhos" data-toc-link class="dd-item"><i data-lucide="plug-zap" class="w-4 h-4" aria-hidden="true"></i> Equipamentos</a></li>
+        <li><a href="#monitoramento" data-toc-link class="dd-item"><i data-lucide="radio-tower" class="w-4 h-4" aria-hidden="true"></i> Monitoramento</a></li>
+        <li><a href="#relatorios" data-toc-link class="dd-item"><i data-lucide="file-bar-chart-2" class="w-4 h-4" aria-hidden="true"></i> Relatórios</a></li>
+        <li><a href="#alertas" data-toc-link class="dd-item"><i data-lucide="bell" class="w-4 h-4" aria-hidden="true"></i> Alertas</a></li>
+        <li><a href="#chatbot" data-toc-link class="dd-item"><i data-lucide="bot" class="w-4 h-4" aria-hidden="true"></i> Assistente IA</a></li>
+        <li><a href="#iot" data-toc-link class="dd-item"><i data-lucide="globe" class="w-4 h-4" aria-hidden="true"></i> Integração IoT</a></li>
+        <li><a href="#faq" data-toc-link class="dd-item"><i data-lucide="circle-help" class="w-4 h-4" aria-hidden="true"></i> FAQ</a></li>
+      </ul>
+    </nav>
+
+    <!-- CONTEÚDO -->
+    <div class="space-y-6">
+
+      <!-- PRIMEIROS PASSOS -->
+      <section id="inicio" class="card p-6 sm:p-7 scroll-mt-24">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-xl bg-primary/15 text-primary-hover dark:text-primary flex items-center justify-center shrink-0">
+            <i data-lucide="rocket" class="w-5 h-5" aria-hidden="true"></i>
+          </div>
+          <h2 class="text-xl font-bold text-text">Primeiros passos</h2>
+        </div>
+        <ol class="space-y-4">
+          <li class="flex items-start gap-4">
+            <span class="w-8 h-8 rounded-full bg-primary text-primary-contrast font-bold text-sm flex items-center justify-center shrink-0">1</span>
+            <div>
+              <p class="font-semibold text-[15px] text-text">Crie sua conta</p>
+              <p class="mt-1 text-sm text-text-muted">Acesse a <a href="login.html" class="font-medium text-primary-hover dark:text-primary underline hover:no-underline">página de login</a> e clique em "Criar conta". Preencha seus dados e confirme o cadastro.</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-4">
+            <span class="w-8 h-8 rounded-full bg-primary text-primary-contrast font-bold text-sm flex items-center justify-center shrink-0">2</span>
+            <div>
+              <p class="font-semibold text-[15px] text-text">Cadastre seus aparelhos</p>
+              <p class="mt-1 text-sm text-text-muted">Vá em <a href="equipamentos.html" class="font-medium text-primary-hover dark:text-primary underline hover:no-underline">Equipamentos</a> e clique em "Adicionar aparelho". Digite o modelo e o sistema preencherá automaticamente os dados técnicos.</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-4">
+            <span class="w-8 h-8 rounded-full bg-primary text-primary-contrast font-bold text-sm flex items-center justify-center shrink-0">3</span>
+            <div>
+              <p class="font-semibold text-[15px] text-text">Acesse o Dashboard</p>
+              <p class="mt-1 text-sm text-text-muted">O <a href="dashboard.html" class="font-medium text-primary-hover dark:text-primary underline hover:no-underline">Dashboard</a> mostra em tempo real seu consumo, custos e insights inteligentes gerados pelo sistema.</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-4">
+            <span class="w-8 h-8 rounded-full bg-primary text-primary-contrast font-bold text-sm flex items-center justify-center shrink-0">4</span>
+            <div>
+              <p class="font-semibold text-[15px] text-text">Configure sua tarifa</p>
+              <p class="mt-1 text-sm text-text-muted">Em <a href="configuracoes.html" class="font-medium text-primary-hover dark:text-primary underline hover:no-underline">Configurações</a>, informe a tarifa da sua distribuidora para cálculos de custo precisos.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- DASHBOARD -->
+      <section id="dashboard" class="card p-6 sm:p-7 scroll-mt-24">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-xl bg-primary/15 text-primary-hover dark:text-primary flex items-center justify-center shrink-0">
+            <i data-lucide="layout-dashboard" class="w-5 h-5" aria-hidden="true"></i>
+          </div>
+          <h2 class="text-xl font-bold text-text">Dashboard</h2>
+        </div>
+        <p class="text-sm text-text-muted mb-4">O Dashboard é a tela principal do EcoFlux. Ele exibe:</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="rounded-2xl bg-surface-alt p-4">
+            <div class="flex items-center gap-2 mb-1">
+              <i data-lucide="bar-chart-3" class="w-4 h-4 text-primary-hover dark:text-primary" aria-hidden="true"></i>
+              <p class="font-semibold text-sm text-text">Cards de métricas</p>
+            </div>
+            <p class="text-xs text-text-muted leading-relaxed">Consumo atual, economia, custo estimado e alertas ativos. Atualizados automaticamente a cada 30 segundos.</p>
+          </div>
+          <div class="rounded-2xl bg-surface-alt p-4">
+            <div class="flex items-center gap-2 mb-1">
+              <i data-lucide="trending-up" class="w-4 h-4 text-primary-hover dark:text-primary" aria-hidden="true"></i>
+              <p class="font-semibold text-sm text-text">Gráficos dinâmicos</p>
+            </div>
+            <p class="text-xs text-text-muted leading-relaxed">Consumo mensal (linha) e consumo de hoje por hora (barras). A barra da hora atual é destacada.</p>
+          </div>
+          <div class="rounded-2xl bg-surface-alt p-4">
+            <div class="flex items-center gap-2 mb-1">
+              <i data-lucide="brain" class="w-4 h-4 text-primary-hover dark:text-primary" aria-hidden="true"></i>
+              <p class="font-semibold text-sm text-text">Insights inteligentes</p>
+            </div>
+            <p class="text-xs text-text-muted leading-relaxed">O sistema analisa seus padrões e gera insights automáticos sobre consumo irregular, picos e oportunidades de economia.</p>
+          </div>
+          <div class="rounded-2xl bg-surface-alt p-4">
+            <div class="flex items-center gap-2 mb-1">
+              <i data-lucide="plug" class="w-4 h-4 text-primary-hover dark:text-primary" aria-hidden="true"></i>
+              <p class="font-semibold text-sm text-text">Top consumidores</p>
+            </div>
+            <p class="text-xs text-text-muted leading-relaxed">Lista os aparelhos que mais consomem no período, com barra de progresso e tendência em relação ao período anterior.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- APARELHOS -->
+      <section id="aparelhos" class="card p-6 sm:p-7 scroll-mt-24">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-xl bg-primary/15 text-primary-hover dark:text-primary flex items-center justify-center shrink-0">
+            <i data-lucide="plug-zap" class="w-5 h-5" aria-hidden="true"></i>
+          </div>
+          <h2 class="text-xl font-bold text-text">Gerenciamento de equipamentos</h2>
+        </div>
+        <p class="text-sm text-text-muted mb-4">Para adicionar um aparelho, você pode utilizar a <strong class="text-text">busca inteligente por modelo</strong>:</p>
+        <div class="rounded-2xl bg-primary/10 p-4 mb-4">
+          <div class="flex items-center gap-2 mb-2">
+            <i data-lucide="lightbulb" class="w-4 h-4 text-primary-hover dark:text-primary" aria-hidden="true"></i>
+            <p class="font-semibold text-sm text-text">Como funciona a busca automática</p>
+          </div>
+          <ol class="space-y-1 text-sm text-text-muted list-decimal list-inside">
+            <li>Clique em "Adicionar aparelho"</li>
+            <li>Digite a marca, modelo ou tipo (ex.: "LG 12000", "geladeira consul", "chuveiro lorenzetti")</li>
+            <li>O sistema busca no banco INMETRO/PROCEL com 80+ modelos</li>
+            <li>Selecione o resultado — os dados técnicos são preenchidos automaticamente</li>
+            <li>Se não encontrar, preencha manualmente e salve</li>
+          </ol>
+        </div>
+        <p class="text-sm text-text-muted">Cada aparelho exibe potência (W), estimativa de consumo mensal (kWh), custo estimado, eficiência energética e selo PROCEL quando aplicável.</p>
+      </section>
+
+      <!-- MONITORAMENTO -->
+      <section id="monitoramento" class="card p-6 sm:p-7 scroll-mt-24">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-xl bg-primary/15 text-primary-hover dark:text-primary flex items-center justify-center shrink-0">
+            <i data-lucide="radio-tower" class="w-5 h-5" aria-hidden="true"></i>
+          </div>
+          <h2 class="text-xl font-bold text-text">Sistema de monitoramento em 3 níveis</h2>
+        </div>
+        <div class="space-y-3">
+          <div class="flex items-start gap-4 rounded-2xl border border-primary/30 bg-primary/10 p-4">
+            <div class="w-9 h-9 rounded-xl bg-primary/15 text-primary-hover dark:text-primary flex items-center justify-center shrink-0">
+              <i data-lucide="radio-tower" class="w-[18px] h-[18px]" aria-hidden="true"></i>
+            </div>
+            <div>
+              <p class="font-bold text-[15px] text-text">Nível 1 — API Tuya (99% de precisão)</p>
+              <p class="mt-1 text-sm text-text-muted">Para aparelhos com conectividade (ar-condicionados smart, lâmpadas, tomadas). Requer credenciais Tuya no <code class="rounded bg-surface px-1.5 py-0.5 text-xs">.env</code>. Monitoramento em tempo real.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4 rounded-2xl border border-violet-500/30 bg-violet-100 dark:bg-violet-500/10 p-4">
+            <div class="w-9 h-9 rounded-xl bg-violet-100 dark:bg-violet-500/20 text-violet-600 dark:text-violet-300 flex items-center justify-center shrink-0">
+              <i data-lucide="plug-zap" class="w-[18px] h-[18px]" aria-hidden="true"></i>
+            </div>
+            <div>
+              <p class="font-bold text-[15px] text-text">Nível 2 — Tomada inteligente (95% de precisão)</p>
+              <p class="mt-1 text-sm text-text-muted">Uma tomada smart é instalada entre a tomada da parede e o aparelho. Mede o consumo real sem precisar que o aparelho seja "smart".</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4 rounded-2xl border border-success/30 bg-success-bg p-4">
+            <div class="w-9 h-9 rounded-xl bg-success-bg text-success flex items-center justify-center shrink-0">
+              <i data-lucide="bar-chart-3" class="w-[18px] h-[18px]" aria-hidden="true"></i>
+            </div>
+            <div>
+              <p class="font-bold text-[15px] text-text">Nível 3 — Base INMETRO (85% de precisão)</p>
+              <p class="mt-1 text-sm text-text-muted">Usa dados técnicos certificados pelo INMETRO + perfil de uso (horas/dia) para estimar o consumo. Não requer hardware adicional.</p>
+            </div>
+          </div>
+        </div>
+        <a href="iot-integracao.html" class="inline-flex items-center gap-1.5 mt-4 text-sm font-medium text-primary-hover dark:text-primary hover:underline">
+          Ver comparativo completo <i data-lucide="arrow-right" class="w-3.5 h-3.5" aria-hidden="true"></i>
+        </a>
+      </section>
+
+      <!-- RELATÓRIOS -->
+      <section id="relatorios" class="card p-6 sm:p-7 scroll-mt-24">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-xl bg-primary/15 text-primary-hover dark:text-primary flex items-center justify-center shrink-0">
+            <i data-lucide="file-bar-chart-2" class="w-5 h-5" aria-hidden="true"></i>
+          </div>
+          <h2 class="text-xl font-bold text-text">Relatórios</h2>
+        </div>
+        <p class="text-sm text-text-muted mb-4">A página de <a href="relatorios.html" class="font-medium text-primary-hover dark:text-primary underline hover:no-underline">Relatórios</a> permite analisar seu consumo em diferentes períodos:</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="rounded-2xl bg-surface-alt p-4">
+            <div class="flex items-center gap-2 mb-1">
+              <i data-lucide="calendar-range" class="w-4 h-4 text-primary-hover dark:text-primary" aria-hidden="true"></i>
+              <p class="font-semibold text-sm text-text">Filtros de período</p>
+            </div>
+            <p class="text-xs text-text-muted leading-relaxed">Escolha entre semana, mês ou ano para visualizar tendências de consumo.</p>
+          </div>
+          <div class="rounded-2xl bg-surface-alt p-4">
+            <div class="flex items-center gap-2 mb-1">
+              <i data-lucide="bar-chart-3" class="w-4 h-4 text-primary-hover dark:text-primary" aria-hidden="true"></i>
+              <p class="font-semibold text-sm text-text">Gráficos comparativos</p>
+            </div>
+            <p class="text-xs text-text-muted leading-relaxed">Compare o consumo atual com períodos anteriores e identifique variações.</p>
+          </div>
+          <div class="rounded-2xl bg-surface-alt p-4">
+            <div class="flex items-center gap-2 mb-1">
+              <i data-lucide="dollar-sign" class="w-4 h-4 text-primary-hover dark:text-primary" aria-hidden="true"></i>
+              <p class="font-semibold text-sm text-text">Resumo de custos</p>
+            </div>
+            <p class="text-xs text-text-muted leading-relaxed">Veja o custo estimado em reais com base na tarifa configurada.</p>
+          </div>
+          <div class="rounded-2xl bg-surface-alt p-4">
+            <div class="flex items-center gap-2 mb-1">
+              <i data-lucide="download" class="w-4 h-4 text-primary-hover dark:text-primary" aria-hidden="true"></i>
+              <p class="font-semibold text-sm text-text">Exportação</p>
+            </div>
+            <p class="text-xs text-text-muted leading-relaxed">Exporte os dados do período selecionado para análise externa.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ALERTAS -->
+      <section id="alertas" class="card p-6 sm:p-7 scroll-mt-24">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-xl bg-primary/15 text-primary-hover dark:text-primary flex items-center justify-center shrink-0">
+            <i data-lucide="bell" class="w-5 h-5" aria-hidden="true"></i>
+          </div>
+          <h2 class="text-xl font-bold text-text">Alertas</h2>
+        </div>
+        <p class="text-sm text-text-muted mb-4">A IA do EcoFlux monitora continuamente seus dados e gera <a href="alertas.html" class="font-medium text-primary-hover dark:text-primary underline hover:no-underline">alertas</a> em três níveis de severidade:</p>
+        <ul class="space-y-3 text-sm">
+          <li class="flex items-start gap-3">
+            <span class="badge-danger shrink-0"><i data-lucide="alert-circle" class="w-3 h-3" aria-hidden="true"></i> Crítico</span>
+            <span class="text-text-muted">Exige atenção imediata — ex.: consumo muito acima da média ou possível falha em um equipamento.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="badge-warning shrink-0"><i data-lucide="alert-triangle" class="w-3 h-3" aria-hidden="true"></i> Aviso</span>
+            <span class="text-text-muted">Padrões fora do habitual que vale a pena verificar em breve.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="badge-info shrink-0"><i data-lucide="info" class="w-3 h-3" aria-hidden="true"></i> Informativo</span>
+            <span class="text-text-muted">Insights e relatórios disponíveis, sem necessidade de ação.</span>
+          </li>
+        </ul>
+        <p class="mt-4 text-sm text-text-muted">Você pode filtrar alertas por tipo, marcar como lidos individualmente ou todos de uma vez.</p>
+      </section>
+
+      <!-- ASSISTENTE IA -->
+      <section id="chatbot" class="card p-6 sm:p-7 scroll-mt-24">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-xl bg-primary/15 text-primary-hover dark:text-primary flex items-center justify-center shrink-0">
+            <i data-lucide="bot" class="w-5 h-5" aria-hidden="true"></i>
+          </div>
+          <h2 class="text-xl font-bold text-text">Assistente IA</h2>
+        </div>
+        <p class="text-sm text-text-muted mb-4">O <a href="chatbot.html" class="font-medium text-primary-hover dark:text-primary underline hover:no-underline">EcoBot</a> é o assistente virtual da EcoFlux e pode ajudar com:</p>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
+          <li class="flex items-center gap-2 text-text"><i data-lucide="check" class="w-4 h-4 text-success shrink-0" aria-hidden="true"></i> Consumo e economia</li>
+          <li class="flex items-center gap-2 text-text"><i data-lucide="check" class="w-4 h-4 text-success shrink-0" aria-hidden="true"></i> Dispositivos IoT</li>
+          <li class="flex items-center gap-2 text-text"><i data-lucide="check" class="w-4 h-4 text-success shrink-0" aria-hidden="true"></i> Tarifas e custos</li>
+          <li class="flex items-center gap-2 text-text"><i data-lucide="check" class="w-4 h-4 text-success shrink-0" aria-hidden="true"></i> Dashboard e gráficos</li>
+          <li class="flex items-center gap-2 text-text"><i data-lucide="check" class="w-4 h-4 text-success shrink-0" aria-hidden="true"></i> Recomendações</li>
+          <li class="flex items-center gap-2 text-text"><i data-lucide="check" class="w-4 h-4 text-success shrink-0" aria-hidden="true"></i> Suporte técnico</li>
+        </ul>
+      </section>
+
+      <!-- INTEGRAÇÃO IOT -->
+      <section id="iot" class="card p-6 sm:p-7 scroll-mt-24">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-xl bg-primary/15 text-primary-hover dark:text-primary flex items-center justify-center shrink-0">
+            <i data-lucide="globe" class="w-5 h-5" aria-hidden="true"></i>
+          </div>
+          <h2 class="text-xl font-bold text-text">Integração IoT</h2>
+        </div>
+        <p class="text-sm text-text-muted">A página <a href="iot-integracao.html" class="font-medium text-primary-hover dark:text-primary underline hover:no-underline">Integração IoT</a> mostra o status atual da conexão com a API Tuya e permite conectar novos dispositivos do Nível 1.</p>
+        <p class="mt-3 text-sm text-text-muted">Para ativar a integração com dispositivos reais, defina <code class="rounded bg-surface px-1.5 py-0.5 text-xs">TUYA_CLIENT_ID</code>, <code class="rounded bg-surface px-1.5 py-0.5 text-xs">TUYA_CLIENT_SECRET</code> e <code class="rounded bg-surface px-1.5 py-0.5 text-xs">TUYA_API_ENDPOINT</code> no arquivo <code class="rounded bg-surface px-1.5 py-0.5 text-xs">.env</code> do servidor e reinicie a aplicação. Sem essas credenciais, o sistema opera em modo de demonstração e os Níveis 2 e 3 continuam funcionando normalmente.</p>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="card p-6 sm:p-7 scroll-mt-24">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-xl bg-primary/15 text-primary-hover dark:text-primary flex items-center justify-center shrink-0">
+            <i data-lucide="circle-help" class="w-5 h-5" aria-hidden="true"></i>
+          </div>
+          <h2 class="text-xl font-bold text-text">Perguntas frequentes</h2>
+        </div>
+        <div class="divide-y divide-border">
+          <details class="group py-4 first:pt-0 last:pb-0">
+            <summary class="flex items-start gap-3 cursor-pointer list-none text-[15px] font-medium text-text">
+              <span class="flex-1">Como o EcoFlux calcula o custo de energia?</span>
+              <i data-lucide="chevron-down" class="w-[18px] h-[18px] text-text-muted transition-transform duration-150 group-open:rotate-180 shrink-0" aria-hidden="true"></i>
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-text-muted">Multiplicamos o consumo mensal (kWh) pela tarifa configurada (padrão R$ 0,75/kWh, ajustável em Configurações). A fórmula é: <code class="rounded bg-surface-alt px-1.5 py-0.5 text-xs">Potência (kW) × Horas/dia × 30 dias × Tarifa</code>.</p>
+          </details>
+          <details class="group py-4 first:pt-0 last:pb-0">
+            <summary class="flex items-start gap-3 cursor-pointer list-none text-[15px] font-medium text-text">
+              <span class="flex-1">Preciso ter aparelhos smart para usar o EcoFlux?</span>
+              <i data-lucide="chevron-down" class="w-[18px] h-[18px] text-text-muted transition-transform duration-150 group-open:rotate-180 shrink-0" aria-hidden="true"></i>
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-text-muted">Não! O Nível 3 de monitoramento (base INMETRO) funciona com qualquer aparelho sem instalação adicional. Basta informar o modelo e o sistema estima o consumo com cerca de 85% de precisão.</p>
+          </details>
+          <details class="group py-4 first:pt-0 last:pb-0">
+            <summary class="flex items-start gap-3 cursor-pointer list-none text-[15px] font-medium text-text">
+              <span class="flex-1">Como funciona a integração com a API Tuya?</span>
+              <i data-lucide="chevron-down" class="w-[18px] h-[18px] text-text-muted transition-transform duration-150 group-open:rotate-180 shrink-0" aria-hidden="true"></i>
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-text-muted">Configure <code class="rounded bg-surface-alt px-1.5 py-0.5 text-xs">TUYA_CLIENT_ID</code> e <code class="rounded bg-surface-alt px-1.5 py-0.5 text-xs">TUYA_CLIENT_SECRET</code> no arquivo <code class="rounded bg-surface-alt px-1.5 py-0.5 text-xs">.env</code> do servidor. O EcoFlux sincroniza automaticamente em intervalos regulares e atualiza o consumo em tempo real no dashboard.</p>
+          </details>
+          <details class="group py-4 first:pt-0 last:pb-0">
+            <summary class="flex items-start gap-3 cursor-pointer list-none text-[15px] font-medium text-text">
+              <span class="flex-1">O Assistente IA requer créditos pagos?</span>
+              <i data-lucide="chevron-down" class="w-[18px] h-[18px] text-text-muted transition-transform duration-150 group-open:rotate-180 shrink-0" aria-hidden="true"></i>
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-text-muted">O chatbot usa a API Anthropic Claude. Se não houver créditos, ele opera em modo fallback com respostas pré-definidas sobre energia e EcoFlux. Para respostas completas de IA, adicione créditos em <a href="https://console.anthropic.com" target="_blank" rel="noopener" class="font-medium text-primary-hover dark:text-primary underline hover:no-underline">console.anthropic.com</a>.</p>
+          </details>
+          <details class="group py-4 first:pt-0 last:pb-0">
+            <summary class="flex items-start gap-3 cursor-pointer list-none text-[15px] font-medium text-text">
+              <span class="flex-1">Meus dados são salvos no servidor ou localmente?</span>
+              <i data-lucide="chevron-down" class="w-[18px] h-[18px] text-text-muted transition-transform duration-150 group-open:rotate-180 shrink-0" aria-hidden="true"></i>
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-text-muted">Os equipamentos cadastrados são salvos localmente (localStorage) nesta versão demo. Em produção, o backend Express + Supabase armazena todos os dados de forma segura com autenticação JWT.</p>
+          </details>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<script src="/js/ecoflux-core.js"></script>
+<script>
+EcoFlux.checkAuth();
+EcoFlux.renderNav('manual');
+
+// ── SCROLL-SPY DO SUMÁRIO ──────────────────────────────────────────────────
+const sections = document.querySelectorAll('main section[id]');
+const tocLinks = document.querySelectorAll('[data-toc-link]');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    tocLinks.forEach(link => {
+      if (link.getAttribute('href') === `#${entry.target.id}`) {
+        link.setAttribute('aria-current', 'page');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+  });
+}, { rootMargin: '-100px 0px -70% 0px', threshold: 0 });
+
+sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>

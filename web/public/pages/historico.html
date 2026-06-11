@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#1a130f" media="(prefers-color-scheme: dark)" />
+  <meta name="description" content="Veja o histórico completo do seu consumo de energia: evolução ao longo do tempo, estatísticas mensais e leituras diárias detalhadas." />
+  <title>Histórico - EcoFlux</title>
+  <script>(function(){const t=localStorage.getItem('eco_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(t==='dark')document.documentElement.classList.add('dark');})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/app.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-bg text-text">
+<a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+<div id="navbar"></div>
+
+<main id="main-content" tabindex="-1" class="page-shell">
+
+  <!-- TOPO -->
+  <section class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+    <div>
+      <h1 class="text-[clamp(1.875rem,1.5rem+1.5vw,2.875rem)] leading-tight font-extrabold tracking-tight text-text">Histórico Energético</h1>
+      <p class="mt-2 text-base sm:text-[17px] text-text-muted">Registro completo do seu consumo de energia ao longo do tempo</p>
+    </div>
+    <div role="tablist" id="periodTabs" aria-label="Selecionar período do histórico" class="flex items-center gap-2 flex-wrap">
+      <button type="button" role="tab" id="tab-7" aria-selected="false" aria-controls="histPanel" tabindex="-1" class="tab-btn" data-days="7">7 dias</button>
+      <button type="button" role="tab" id="tab-30" aria-selected="true" aria-controls="histPanel" tabindex="0" class="tab-btn" data-days="30">30 dias</button>
+      <button type="button" role="tab" id="tab-90" aria-selected="false" aria-controls="histPanel" tabindex="-1" class="tab-btn" data-days="90">90 dias</button>
+      <button type="button" role="tab" id="tab-365" aria-selected="false" aria-controls="histPanel" tabindex="-1" class="tab-btn" data-days="365">Este ano</button>
+    </div>
+  </section>
+
+  <div id="histPanel" role="tabpanel" aria-labelledby="tab-30" tabindex="0">
+
+    <!-- GRÁFICO PRINCIPAL -->
+    <section class="mt-8 card p-6">
+      <div class="flex items-center justify-between mb-5 flex-wrap gap-3">
+        <div class="flex items-center gap-2">
+          <i data-lucide="trending-up" class="w-[18px] h-[18px] text-primary-hover dark:text-primary" aria-hidden="true"></i>
+          <h3 class="text-base font-semibold text-text">Evolução do Consumo</h3>
+        </div>
+        <div role="group" aria-label="Tipo de gráfico" class="flex items-center gap-2">
+          <button type="button" onclick="setChartType('line')" id="btnLine" aria-pressed="true" class="btn-primary btn-sm">
+            <i data-lucide="trending-up" class="w-4 h-4" aria-hidden="true"></i> Linha
+          </button>
+          <button type="button" onclick="setChartType('bar')" id="btnBar" aria-pressed="false" class="btn-secondary btn-sm">
+            <i data-lucide="bar-chart-3" class="w-4 h-4" aria-hidden="true"></i> Barras
+          </button>
+        </div>
+      </div>
+      <div class="h-[280px]">
+        <canvas id="histChart" role="img" aria-label="Gráfico mostrando a evolução do consumo diário de energia em kWh ao longo do período selecionado."></canvas>
+      </div>
+    </section>
+
+    <!-- MINI CARDS -->
+    <section class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="card p-5 text-center">
+        <div class="flex items-center justify-center gap-1.5 text-xs text-text-muted">
+          <i data-lucide="trending-up" class="w-3.5 h-3.5" aria-hidden="true"></i><span>Maior consumo</span>
+        </div>
+        <p class="text-xl font-bold mt-1.5 text-text">390 kWh</p>
+        <p class="text-[11px] text-text-muted">Janeiro/2025</p>
+      </div>
+      <div class="card p-5 text-center">
+        <div class="flex items-center justify-center gap-1.5 text-xs text-text-muted">
+          <i data-lucide="trending-down" class="w-3.5 h-3.5" aria-hidden="true"></i><span>Menor consumo</span>
+        </div>
+        <p class="text-xl font-bold mt-1.5 text-success">240 kWh</p>
+        <p class="text-[11px] text-text-muted">Mês atual</p>
+      </div>
+      <div class="card p-5 text-center">
+        <div class="flex items-center justify-center gap-1.5 text-xs text-text-muted">
+          <i data-lucide="activity" class="w-3.5 h-3.5" aria-hidden="true"></i><span>Média mensal</span>
+        </div>
+        <p class="text-xl font-bold mt-1.5 text-text">298 kWh</p>
+        <p class="text-[11px] text-text-muted">Últimos 12 meses</p>
+      </div>
+      <div class="card p-5 text-center">
+        <div class="flex items-center justify-center gap-1.5 text-xs text-text-muted">
+          <i data-lucide="calendar" class="w-3.5 h-3.5" aria-hidden="true"></i><span>Total este ano</span>
+        </div>
+        <p class="text-xl font-bold mt-1.5 text-text">2.950 kWh</p>
+        <p class="text-[11px] text-primary-hover dark:text-primary font-medium">R$ 2.212,50</p>
+      </div>
+    </section>
+
+    <!-- TABELA DE LEITURAS -->
+    <section class="mt-5 card p-6">
+      <div class="flex items-center justify-between mb-5 flex-wrap gap-3">
+        <div class="flex items-center gap-2">
+          <i data-lucide="clipboard-list" class="w-[18px] h-[18px] text-primary-hover dark:text-primary" aria-hidden="true"></i>
+          <h3 class="text-base font-semibold text-text">Leituras Diárias</h3>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <label for="hSearch" class="sr-only">Buscar leitura por data</label>
+          <input id="hSearch" type="text" placeholder="Buscar por data..." oninput="filterHistory()" class="h-10 rounded-xl border border-border bg-surface px-3.5 text-sm text-text placeholder:text-text-muted/70 outline-none focus:border-primary" />
+          <button type="button" onclick="EcoFlux.toast('Exportando relatório em CSV...','info')" class="btn-secondary btn-sm">
+            <i data-lucide="download" class="w-4 h-4" aria-hidden="true"></i> CSV
+          </button>
+        </div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <caption class="sr-only">Leituras diárias de consumo de energia, custo, variação em relação à média, pico de potência e status</caption>
+          <thead>
+            <tr class="text-text-muted border-b border-border text-left text-xs">
+              <th scope="col" class="py-3 font-semibold">Data</th>
+              <th scope="col" class="py-3 font-semibold text-right">Consumo (kWh)</th>
+              <th scope="col" class="py-3 font-semibold text-right">Custo (R$)</th>
+              <th scope="col" class="py-3 font-semibold text-right">vs. média</th>
+              <th scope="col" class="py-3 font-semibold text-right">Pico (W)</th>
+              <th scope="col" class="py-3 font-semibold text-right">Status</th>
+            </tr>
+          </thead>
+          <tbody id="histTable"></tbody>
+        </table>
+      </div>
+      <div class="mt-4 flex items-center justify-between flex-wrap gap-3 text-sm text-text-muted">
+        <span id="histCount" aria-live="polite">Carregando...</span>
+        <div class="flex gap-2">
+          <button type="button" id="btnPrev" onclick="changePage(-1)" class="btn-secondary btn-sm" aria-label="Página anterior">
+            <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i> Anterior
+          </button>
+          <button type="button" id="btnNext" onclick="changePage(1)" class="btn-secondary btn-sm" aria-label="Próxima página">
+            Próxima <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+</main>
+
+<script src="/js/ecoflux-core.js"></script>
+<script>
+EcoFlux.checkAuth();
+EcoFlux.renderNav('historico');
+
+const PAGE_SIZE = 20;
+let currentPage = 1;
+let currentChartType = 'line';
+let allRows = [];
+let filteredRows = [];
+let histChart;
+
+// Gera leituras diárias simuladas
+function genRows(days) {
+  const rows = [];
+  const avg = 8.0;
+  const today = new Date();
+  for (let i = days; i >= 0; i--) {
+    const d = new Date(today); d.setDate(d.getDate() - i);
+    const kwh = EcoFlux.jitter(avg, 0.25);
+    const custo = kwh * 0.75;
+    const diff = ((kwh - avg) / avg * 100).toFixed(1);
+    const pico = Math.round(EcoFlux.jitter(1400, 0.3));
+    rows.push({ date: d, kwh, custo, diff: parseFloat(diff), pico });
+  }
+  return rows.reverse();
+}
+
+function renderChart(rows) {
+  const labels = rows.map(r => r.date.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}));
+  const data   = rows.map(r => r.kwh.toFixed(2));
+  const c = EcoFlux.chartColors();
+
+  if (histChart) histChart.destroy();
+  histChart = new Chart(document.getElementById('histChart'), {
+    type: currentChartType,
+    data:{ labels, datasets:[{
+      label:'Consumo diário (kWh)',
+      data,
+      borderColor: c.primary,
+      backgroundColor: currentChartType === 'line' ? c.primary + '1f' : c.primary + 'a6',
+      borderWidth:2, borderRadius: currentChartType==='bar'?5:0, pointRadius: currentChartType==='line'?3:0, tension:.35, fill: currentChartType==='line',
+    }]},
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      plugins:{legend:{display:false}},
+      scales:{
+        x:{grid:{display:false},ticks:{color:c.text,font:{family:'Poppins',size:10},maxTicksLimit:15}},
+        y:{ticks:{color:c.text,font:{family:'Poppins',size:11}},grid:{color:c.grid}},
+      },
+    },
+  });
+}
+
+function renderTable(rows) {
+  filteredRows = rows;
+  const total = rows.length;
+  const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  if (currentPage > totalPages) currentPage = totalPages;
+  const start = (currentPage - 1) * PAGE_SIZE;
+  const pageRows = rows.slice(start, start + PAGE_SIZE);
+
+  document.getElementById('histTable').innerHTML = pageRows.map(r => {
+    const statusBadge = r.kwh < 7 ? 'badge-success' : r.kwh > 10 ? 'badge-danger' : 'badge-warning';
+    const statusLabel = r.kwh < 7 ? 'Abaixo' : r.kwh > 10 ? 'Acima' : 'Normal';
+    const diffClass = r.diff > 10 ? 'text-danger' : r.diff < -10 ? 'text-success' : 'text-text-muted';
+    return `
+    <tr class="border-b border-border last:border-0 transition-colors hover:bg-surface-alt">
+      <td class="py-2.5">${r.date.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'})}</td>
+      <td class="py-2.5 text-right font-medium text-text">${r.kwh.toFixed(2)}</td>
+      <td class="py-2.5 text-right">R$ ${r.custo.toFixed(2)}</td>
+      <td class="py-2.5 text-right font-medium ${diffClass}">${r.diff > 0 ? '+' : ''}${r.diff}%</td>
+      <td class="py-2.5 text-right">${r.pico.toLocaleString('pt-BR')} W</td>
+      <td class="py-2.5 text-right"><span class="${statusBadge}">${statusLabel}</span></td>
+    </tr>`;
+  }).join('');
+
+  document.getElementById('histCount').textContent = total === 0
+    ? 'Nenhuma leitura encontrada'
+    : `Mostrando ${start + 1}–${Math.min(start + PAGE_SIZE, total)} de ${total} leituras`;
+  document.getElementById('btnPrev').disabled = currentPage <= 1;
+  document.getElementById('btnNext').disabled = currentPage >= totalPages;
+  EcoFlux.icons();
+}
+
+function changePage(delta) {
+  currentPage += delta;
+  renderTable(filteredRows);
+}
+
+function loadHistory(days) {
+  currentPage = 1;
+  allRows = genRows(days);
+  renderChart(allRows);
+  renderTable(allRows);
+}
+
+function filterHistory() {
+  const q = document.getElementById('hSearch').value;
+  currentPage = 1;
+  const filtered = q ? allRows.filter(r => r.date.toLocaleDateString('pt-BR').includes(q)) : allRows;
+  renderTable(filtered);
+}
+
+function setChartType(type) {
+  currentChartType = type;
+  document.getElementById('btnLine').className = type === 'line' ? 'btn-primary btn-sm' : 'btn-secondary btn-sm';
+  document.getElementById('btnLine').setAttribute('aria-pressed', String(type === 'line'));
+  document.getElementById('btnBar').className = type === 'bar' ? 'btn-primary btn-sm' : 'btn-secondary btn-sm';
+  document.getElementById('btnBar').setAttribute('aria-pressed', String(type === 'bar'));
+  renderChart(allRows);
+  EcoFlux.icons();
+}
+
+window.addEventListener('eco-theme-change', () => renderChart(allRows));
+
+// ── ABAS DE PERÍODO ───────────────────────────────────────────────────────
+const periodTabs = Array.from(document.querySelectorAll('#periodTabs [role="tab"]'));
+periodTabs.forEach(tab => {
+  tab.addEventListener('click', () => selectPeriodTab(tab));
+  tab.addEventListener('keydown', e => {
+    let idx = periodTabs.indexOf(tab);
+    if (e.key === 'ArrowRight') { idx = (idx + 1) % periodTabs.length; }
+    else if (e.key === 'ArrowLeft') { idx = (idx - 1 + periodTabs.length) % periodTabs.length; }
+    else if (e.key === 'Home') { idx = 0; }
+    else if (e.key === 'End') { idx = periodTabs.length - 1; }
+    else { return; }
+    e.preventDefault();
+    periodTabs[idx].focus();
+    selectPeriodTab(periodTabs[idx]);
+  });
+});
+
+function selectPeriodTab(tab) {
+  periodTabs.forEach(t => { t.setAttribute('aria-selected','false'); t.tabIndex = -1; });
+  tab.setAttribute('aria-selected','true'); tab.tabIndex = 0;
+  document.getElementById('histPanel').setAttribute('aria-labelledby', tab.id);
+  loadHistory(parseInt(tab.dataset.days, 10));
+}
+
+loadHistory(30);
+</script>
+</body>
+</html>

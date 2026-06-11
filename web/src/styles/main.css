@@ -1,0 +1,197 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =====================================================
+   EcoFlux Design Tokens — temas claro / escuro
+   ===================================================== */
+@layer base {
+  :root {
+    color-scheme: light;
+    --color-bg: 247 243 236;
+    --color-surface: 255 255 255;
+    --color-surface-alt: 248 248 248;
+    --color-border: 230 221 211;
+    --color-text: 59 36 29;
+    --color-text-muted: 122 93 80;
+
+    --color-primary: 242 180 0;
+    --color-primary-hover: 224 169 0;
+    --color-primary-contrast: 47 33 26;
+
+    --color-success: 22 101 52;
+    --color-success-bg: 240 253 244;
+    --color-warning: 146 64 14;
+    --color-warning-bg: 255 251 235;
+    --color-danger: 153 27 27;
+    --color-danger-bg: 254 242 242;
+    --color-info: 12 74 110;
+    --color-info-bg: 240 249 255;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --color-bg: 26 19 15;
+    --color-surface: 37 27 22;
+    --color-surface-alt: 44 33 27;
+    --color-border: 61 47 39;
+    --color-text: 245 237 228;
+    --color-text-muted: 185 169 156;
+
+    --color-primary: 247 191 26;
+    --color-primary-hover: 255 201 51;
+    --color-primary-contrast: 38 26 20;
+
+    --color-success: 134 239 172;
+    --color-success-bg: 20 50 34;
+    --color-warning: 252 211 77;
+    --color-warning-bg: 69 48 11;
+    --color-danger: 252 165 165;
+    --color-danger-bg: 69 23 23;
+    --color-info: 125 211 252;
+    --color-info-bg: 8 38 56;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-bg text-text font-sans antialiased transition-colors duration-200;
+  }
+
+  ::selection {
+    @apply bg-primary/30 text-text;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-bg;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* =====================================================
+   Componentes reutilizáveis
+   ===================================================== */
+@layer components {
+  /* Acessibilidade */
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[1000]
+           focus:px-4 focus:py-3 focus:rounded-xl focus:bg-primary focus:text-primary-contrast
+           focus:font-semibold focus:shadow-card;
+  }
+
+  /* Layout */
+  .page-container {
+    @apply max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  .page-shell {
+    @apply page-container py-8 sm:py-10;
+  }
+
+  /* Superfícies */
+  .card {
+    @apply bg-surface border border-border rounded-3xl shadow-card;
+  }
+
+  /* Botões */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl px-6 py-3 text-[15px] font-medium
+           transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary  { @apply btn bg-primary text-primary-contrast hover:bg-primary-hover; }
+  .btn-secondary{ @apply btn bg-surface-alt text-text border border-border hover:bg-border/50; }
+  .btn-ghost    { @apply btn bg-transparent text-text hover:bg-surface-alt; }
+  .btn-danger   { @apply btn bg-danger-bg text-danger hover:bg-danger/20; }
+  .btn-sm       { @apply px-4 py-2 text-sm rounded-xl; }
+  .btn-lg       { @apply !px-8 !py-4 !text-base sm:!text-[17px]; }
+
+  .icon-btn {
+    @apply inline-flex items-center justify-center w-10 h-10 rounded-xl text-text-muted
+           hover:text-text hover:bg-surface-alt transition-colors duration-150;
+  }
+
+  /* Formulários */
+  .label {
+    @apply block text-sm font-medium text-text mb-2;
+  }
+  .input {
+    @apply w-full rounded-2xl border border-border bg-surface px-4 py-3 text-[15px] text-text
+           placeholder:text-text-muted/70 transition-colors duration-150 focus:border-primary;
+  }
+  .field-error {
+    @apply mt-1.5 text-sm text-danger;
+  }
+
+  /* Badges / status */
+  .badge          { @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium; }
+  .badge-success  { @apply badge bg-success-bg text-success; }
+  .badge-warning  { @apply badge bg-warning-bg text-warning; }
+  .badge-danger   { @apply badge bg-danger-bg text-danger; }
+  .badge-info     { @apply badge bg-info-bg text-info; }
+  .badge-neutral  { @apply badge bg-surface-alt text-text-muted border border-border; }
+  .badge-primary  { @apply badge bg-primary/15 text-primary-hover dark:text-primary; }
+
+  /* Navegação */
+  .nav-link {
+    @apply text-[15px] font-medium text-text/80 hover:text-primary-hover dark:hover:text-primary
+           transition-colors duration-150;
+  }
+  .nav-link[aria-current="page"] {
+    @apply text-primary-hover dark:text-primary;
+  }
+  .dd-item {
+    @apply flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-text
+           hover:bg-surface-alt transition-colors duration-150;
+  }
+  .dd-item[aria-current="page"] {
+    @apply bg-primary/10 text-primary-hover dark:text-primary;
+  }
+
+  /* Abas */
+  .tab-btn {
+    @apply px-5 py-2.5 rounded-xl text-sm font-medium text-text-muted hover:text-text
+           transition-colors duration-150;
+  }
+  .tab-btn[aria-selected="true"] {
+    @apply bg-primary text-primary-contrast hover:text-primary-contrast;
+  }
+
+  /* KPIs */
+  .kpi-value { @apply text-[32px] font-extrabold tracking-tight text-text; }
+  .kpi-label { @apply text-sm font-medium text-text-muted; }
+
+  .section-title { @apply text-3xl md:text-4xl font-extrabold tracking-tight text-text; }
+  .section-subtitle { @apply mt-3 text-base text-text-muted; }
+
+  /* Toggle / switch acessível */
+  .switch {
+    @apply relative inline-flex h-7 w-12 flex-shrink-0 cursor-pointer rounded-full border
+           border-border bg-surface-alt transition-colors duration-200;
+  }
+  .switch[aria-checked="true"] {
+    @apply bg-primary border-primary;
+  }
+  .switch-thumb {
+    @apply pointer-events-none inline-block h-5 w-5 translate-x-1 translate-y-[3px] transform
+           rounded-full bg-surface shadow transition-transform duration-200;
+  }
+  .switch[aria-checked="true"] .switch-thumb {
+    @apply translate-x-6 bg-primary-contrast;
+  }
+
+  /* Loading */
+  .skeleton {
+    @apply animate-pulse-soft bg-border/60 rounded-lg;
+  }
+
+  .divider { @apply h-px bg-border; }
+}

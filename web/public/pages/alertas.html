@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#1a130f" media="(prefers-color-scheme: dark)" />
+  <meta name="description" content="Acompanhe alertas inteligentes sobre anomalias e padrões de consumo de energia, gerados automaticamente pela IA do EcoFlux." />
+  <title>Alertas - EcoFlux</title>
+  <script>(function(){const t=localStorage.getItem('eco_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(t==='dark')document.documentElement.classList.add('dark');})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/app.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-bg text-text">
+<a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+<div id="navbar"></div>
+
+<main id="main-content" tabindex="-1" class="page-shell">
+
+  <!-- TOPO -->
+  <section class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+    <div>
+      <h1 class="text-[clamp(1.875rem,1.5rem+1.5vw,2.875rem)] leading-tight font-extrabold tracking-tight text-text">Alertas Inteligentes</h1>
+      <p class="mt-2 text-base sm:text-[17px] text-text-muted">Monitoramento automático de anomalias e padrões de consumo</p>
+    </div>
+    <button type="button" onclick="clearAll()" class="btn-secondary btn-sm shrink-0">
+      <i data-lucide="check-check" class="w-4 h-4" aria-hidden="true"></i>
+      <span>Marcar todos como lidos</span>
+    </button>
+  </section>
+
+  <!-- CARDS RESUMO -->
+  <section class="mt-8 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+    <div class="card p-5 border-l-4 border-danger">
+      <div class="flex items-start justify-between">
+        <p class="kpi-label">Críticos</p>
+        <div class="w-10 h-10 rounded-xl bg-danger-bg text-danger flex items-center justify-center shrink-0">
+          <i data-lucide="alert-circle" class="w-5 h-5" aria-hidden="true"></i>
+        </div>
+      </div>
+      <h2 id="countCrit" class="mt-3 text-[26px] font-bold text-danger">1</h2>
+      <p class="text-xs text-text-muted">Atenção imediata</p>
+    </div>
+    <div class="card p-5 border-l-4 border-warning">
+      <div class="flex items-start justify-between">
+        <p class="kpi-label">Avisos</p>
+        <div class="w-10 h-10 rounded-xl bg-warning-bg text-warning flex items-center justify-center shrink-0">
+          <i data-lucide="alert-triangle" class="w-5 h-5" aria-hidden="true"></i>
+        </div>
+      </div>
+      <h2 id="countWarn" class="mt-3 text-[26px] font-bold text-warning">3</h2>
+      <p class="text-xs text-text-muted">Verificar em breve</p>
+    </div>
+    <div class="card p-5 border-l-4 border-info">
+      <div class="flex items-start justify-between">
+        <p class="kpi-label">Informativos</p>
+        <div class="w-10 h-10 rounded-xl bg-info-bg text-info flex items-center justify-center shrink-0">
+          <i data-lucide="info" class="w-5 h-5" aria-hidden="true"></i>
+        </div>
+      </div>
+      <h2 id="countInfo" class="mt-3 text-[26px] font-bold text-info">2</h2>
+      <p class="text-xs text-text-muted">Insights do sistema</p>
+    </div>
+    <div class="card p-5 border-l-4 border-success">
+      <div class="flex items-start justify-between">
+        <p class="kpi-label">Resolvidos</p>
+        <div class="w-10 h-10 rounded-xl bg-success-bg text-success flex items-center justify-center shrink-0">
+          <i data-lucide="check-circle-2" class="w-5 h-5" aria-hidden="true"></i>
+        </div>
+      </div>
+      <h2 id="countResolved" class="mt-3 text-[26px] font-bold text-success">8</h2>
+      <p class="text-xs text-text-muted">Últimos 30 dias</p>
+    </div>
+  </section>
+
+  <!-- FILTROS -->
+  <section class="mt-8 flex items-center gap-2 flex-wrap">
+    <div role="tablist" aria-label="Filtrar alertas por tipo" class="flex items-center gap-2 flex-wrap">
+      <button type="button" role="tab" id="fAll" aria-selected="true" aria-controls="alertsList" tabindex="0" class="tab-btn" data-filter="all">Todos</button>
+      <button type="button" role="tab" id="fCrit" aria-selected="false" aria-controls="alertsList" tabindex="-1" class="tab-btn" data-filter="critical">
+        <i data-lucide="alert-circle" class="w-3.5 h-3.5" aria-hidden="true"></i> Críticos
+      </button>
+      <button type="button" role="tab" id="fWarn" aria-selected="false" aria-controls="alertsList" tabindex="-1" class="tab-btn" data-filter="warning">
+        <i data-lucide="alert-triangle" class="w-3.5 h-3.5" aria-hidden="true"></i> Avisos
+      </button>
+      <button type="button" role="tab" id="fInfo" aria-selected="false" aria-controls="alertsList" tabindex="-1" class="tab-btn" data-filter="info">
+        <i data-lucide="info" class="w-3.5 h-3.5" aria-hidden="true"></i> Informativos
+      </button>
+    </div>
+    <div role="status" aria-live="polite" class="ml-auto flex items-center gap-2 text-sm text-text-muted">
+      <i data-lucide="brain" class="w-4 h-4 text-primary-hover dark:text-primary" aria-hidden="true"></i>
+      <span>IA monitorando</span>
+      <span class="w-2 h-2 rounded-full bg-success animate-pulse-soft inline-block" aria-hidden="true"></span>
+    </div>
+  </section>
+
+  <p id="alertsStatus" class="sr-only" aria-live="polite"></p>
+
+  <!-- LISTA DE ALERTAS -->
+  <section class="mt-5 space-y-3" id="alertsList"></section>
+
+</main>
+
+<script src="/js/ecoflux-core.js"></script>
+<script>
+EcoFlux.checkAuth();
+EcoFlux.renderNav('alertas');
+
+const ALERTS = [
+  { id:'a1', type:'critical', icon:'thermometer',   device:'Ar-condicionado Sala', title:'Consumo crítico detectado', desc:'O ar-condicionado da sala está consumindo 42% acima da média histórica há mais de 4 horas. Possível problema no compressor ou temperatura muito baixa configurada.', time:'Há 23 min', read:false, action:'Ver aparelho' },
+  { id:'a2', type:'warning',  icon:'droplets',      device:'Chuveiro Banheiro', title:'Uso acima do padrão', desc:'O chuveiro foi usado por 45 minutos hoje às 06:30, 20 minutos a mais que o habitual. Consumo estimado: +1.5 kWh.', time:'Há 2 horas', read:false, action:'Ver histórico' },
+  { id:'a3', type:'warning',  icon:'refrigerator',  device:'Geladeira Cozinha', title:'Ciclo de degelo irregular', desc:'A geladeira apresentou ciclos de degelo com duração 35% maior que o esperado. Pode indicar excesso de gelo interno ou falha na vedação.', time:'Há 5 horas', read:false, action:'Ver detalhes' },
+  { id:'a4', type:'warning',  icon:'zap',           device:'Geral', title:'Pico de consumo às 20h', desc:'Seu consumo atingiu 1.8 kWh entre 19h e 21h — 40% acima da meta noturna. Considere deslocar tarefas de alta potência para outros horários.', time:'Ontem 20:15', read:false, action:'Ver dicas' },
+  { id:'a5', type:'info',     icon:'lightbulb',     device:'Sistema', title:'Meta mensal em risco', desc:'Com o consumo atual, você deve atingir 295 kWh este mês — 5 kWh acima da meta de 290 kWh. Pequenas ações agora podem evitar o estouro da meta.', time:'Há 1 dia', read:true, action:'Ver recomendações' },
+  { id:'a6', type:'info',     icon:'bar-chart-3',   device:'Sistema', title:'Relatório semanal disponível', desc:'Seu relatório de consumo da semana passada está pronto. Você economizou 12% comparado à semana anterior — um ótimo resultado!', time:'Há 2 dias', read:true, action:'Ver relatório' },
+];
+
+const SEVERITY = {
+  critical: { badge:'badge-danger', icon:'alert-circle',   label:'Crítico', cardBg:'bg-danger-bg',  cardBorder:'border-danger/30',  iconColor:'text-danger' },
+  warning:  { badge:'badge-warning', icon:'alert-triangle', label:'Aviso',   cardBg:'bg-warning-bg', cardBorder:'border-warning/30', iconColor:'text-warning' },
+  info:     { badge:'badge-info',    icon:'info',           label:'Info',    cardBg:'bg-info-bg',    cardBorder:'border-info/30',    iconColor:'text-info' },
+};
+
+const FILTER_LABELS = { all:'Todos', critical:'críticos', warning:'avisos', info:'informativos' };
+
+let currentFilter = 'all';
+let alertsState = [...ALERTS];
+
+// ── ABAS DE FILTRO ────────────────────────────────────────────────────────
+const filterTabs = Array.from(document.querySelectorAll('[role="tablist"] [role="tab"]'));
+filterTabs.forEach(tab => {
+  tab.addEventListener('click', () => selectFilterTab(tab));
+  tab.addEventListener('keydown', e => {
+    let idx = filterTabs.indexOf(tab);
+    if (e.key === 'ArrowRight') { idx = (idx + 1) % filterTabs.length; }
+    else if (e.key === 'ArrowLeft') { idx = (idx - 1 + filterTabs.length) % filterTabs.length; }
+    else if (e.key === 'Home') { idx = 0; }
+    else if (e.key === 'End') { idx = filterTabs.length - 1; }
+    else { return; }
+    e.preventDefault();
+    filterTabs[idx].focus();
+    selectFilterTab(filterTabs[idx]);
+  });
+});
+
+function selectFilterTab(tab) {
+  filterTabs.forEach(t => { t.setAttribute('aria-selected','false'); t.tabIndex = -1; });
+  tab.setAttribute('aria-selected','true'); tab.tabIndex = 0;
+  currentFilter = tab.dataset.filter;
+  renderAlerts();
+}
+
+function renderAlerts() {
+  const list = alertsState.filter(a => currentFilter === 'all' || a.type === currentFilter);
+  const el = document.getElementById('alertsList');
+
+  document.getElementById('alertsStatus').textContent = list.length === 0
+    ? `Nenhum alerta ${currentFilter === 'all' ? '' : FILTER_LABELS[currentFilter] + ' '}encontrado.`
+    : `${list.length} ${list.length === 1 ? 'alerta' : 'alertas'} ${currentFilter === 'all' ? '' : FILTER_LABELS[currentFilter] + ' '}exibido${list.length === 1 ? '' : 's'}.`;
+
+  if (!list.length) {
+    el.innerHTML = `<div class="text-center py-12 text-text-muted">
+      <div class="w-14 h-14 rounded-full bg-success-bg text-success flex items-center justify-center mx-auto mb-3">
+        <i data-lucide="check-circle-2" class="w-7 h-7" aria-hidden="true"></i>
+      </div>
+      <p class="font-semibold text-base text-text">Nenhum alerta nesta categoria</p>
+    </div>`;
+    EcoFlux.icons();
+    return;
+  }
+
+  el.innerHTML = list.map(a => {
+    const s = SEVERITY[a.type] || SEVERITY.info;
+    return `<div class="animate-fade-in card !rounded-2xl ${s.cardBg} ${s.cardBorder} px-5 py-4 flex items-start gap-4 ${a.read ? 'opacity-60' : ''}" id="alert-${a.id}">
+      <div class="w-11 h-11 rounded-xl bg-surface flex items-center justify-center flex-shrink-0 shadow-sm ${s.iconColor}">
+        <i data-lucide="${a.icon}" class="w-5 h-5" aria-hidden="true"></i>
+      </div>
+      <div class="flex-1 min-w-0">
+        <div class="flex items-start justify-between gap-3 flex-wrap">
+          <div>
+            <div class="flex items-center gap-2 mb-1 flex-wrap">
+              <span class="${s.badge}">
+                <i data-lucide="${s.icon}" class="w-3 h-3" aria-hidden="true"></i> ${s.label}
+              </span>
+              <span class="text-xs text-text-muted">${a.device}</span>
+              ${!a.read ? '<span class="w-2 h-2 rounded-full bg-danger inline-block" aria-hidden="true"></span><span class="sr-only">Não lido</span>' : ''}
+            </div>
+            <h3 class="text-[15px] font-semibold text-text">${a.title}</h3>
+            <p class="mt-1 text-sm text-text-muted leading-relaxed">${a.desc}</p>
+          </div>
+          <span class="text-xs text-text-muted flex-shrink-0">${a.time}</span>
+        </div>
+        <div class="mt-3 flex items-center gap-4">
+          <button type="button" class="inline-flex items-center gap-1 text-sm font-medium text-primary-hover dark:text-primary hover:underline">
+            ${a.action} <i data-lucide="arrow-right" class="w-3.5 h-3.5" aria-hidden="true"></i>
+          </button>
+          <button type="button" onclick="dismissAlert('${a.id}')" class="text-xs text-text-muted hover:text-text">Dispensar</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  EcoFlux.icons();
+}
+
+function dismissAlert(id) {
+  alertsState = alertsState.map(a => a.id === id ? {...a, read:true} : a);
+  renderAlerts();
+  EcoFlux.toast('Alerta marcado como lido.', 'info', 2000);
+}
+
+function clearAll() {
+  alertsState = alertsState.map(a => ({...a, read:true}));
+  renderAlerts();
+  EcoFlux.toast('Todos os alertas marcados como lidos!', 'success');
+}
+
+renderAlerts();
+</script>
+</body>
+</html>
