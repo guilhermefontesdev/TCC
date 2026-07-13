@@ -9,7 +9,14 @@
     "build:css": "tailwindcss -i ./web/src/styles/main.css -o ./web/public/css/app.css --minify",
     "watch:css": "tailwindcss -i ./web/src/styles/main.css -o ./web/public/css/app.css --watch",
     "postinstall": "npm run build:css",
-    "test": "echo \"Sem testes configurados\""
+    "test": "jest --verbose",
+    "test:unit": "jest --verbose --testPathPattern=tests/unit",
+    "test:integration": "jest --verbose --testPathPattern=tests/integration",
+    "e2e": "playwright test --headed",
+    "e2e:ui": "playwright test --ui",
+    "e2e:headless": "playwright test",
+    "cypress:open": "cypress open",
+    "cypress:run": "cypress run"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.39.0",
@@ -26,10 +33,16 @@
     "yamljs": "^0.3.0"
   },
   "devDependencies": {
+    "@jest/globals": "^30.4.1",
+    "@playwright/test": "^1.61.0",
     "autoprefixer": "^10.5.0",
     "concurrently": "^10.0.3",
+    "cypress": "^15.18.0",
+    "jest": "^30.4.2",
+    "jest-html-reporters": "^3.1.7",
     "nodemon": "^3.0.2",
     "postcss": "^8.5.15",
+    "supertest": "^7.2.2",
     "tailwindcss": "^3.4.19"
   },
   "engines": {

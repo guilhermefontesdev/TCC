@@ -1,0 +1,22 @@
+{
+  "cookies": [],
+  "origins": [
+    {
+      "origin": "https://ecoflux-tcc.vercel.app",
+      "localStorage": [
+        {
+          "name": "eco_token",
+          "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjUwOWUwNzVmLTljMzktNGUyNC1iZGUyLTFlOWZiYzgwODRmZCIsImVtYWlsIjoiYWx1bm8udGNjLmF2MkBlY29mbHV4LnRlc3QiLCJpYXQiOjE3ODIyNDM4MjgsImV4cCI6MTc4Mjg0ODYyOH0.mh8XXKU6B1-_cvX9Lu-fdAetbv7RYqwHuUwHD9Wmf3I"
+        },
+        {
+          "name": "eco_user",
+          "value": "{\"id\":\"509e075f-9c39-4e24-bde2-1e9fbc8084fd\",\"nome\":\"Aluno EcoFlux\",\"email\":\"aluno.tcc.av2@ecoflux.test\",\"criado_em\":\"2026-06-23T18:38:56.174499+00:00\",\"atualizado_em\":\"2026-06-23T18:38:56.174499+00:00\"}"
+        },
+        {
+          "name": "eco_theme",
+          "value": "light"
+        }
+      ]
+    }
+  ]
+}

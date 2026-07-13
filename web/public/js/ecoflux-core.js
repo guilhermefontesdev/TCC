@@ -4,7 +4,9 @@
  */
 
 const EcoFlux = (function () {
-  const API_BASE = 'http://localhost:3000';
+  const API_BASE = window.location.hostname === 'localhost'
+    ? 'http://localhost:3000'
+    : window.location.origin;
   const ADMIN_EMAILS = ['admin@ecoflux.com', 'guilherme.fontes.dev@gmail.com'];
   const THEME_KEY = 'eco_theme';
 
