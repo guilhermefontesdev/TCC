@@ -8,7 +8,9 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Poppins', 'system-ui', 'sans-serif'],
+        // a mesma dupla da página inicial: Figtree no texto, Gabarito nos títulos
+        sans: ['Figtree', 'system-ui', 'sans-serif'],
+        display: ['Gabarito', 'Figtree', 'system-ui', 'sans-serif'],
       },
       colors: {
         bg: 'rgb(var(--color-bg) / <alpha-value>)',
@@ -20,6 +22,9 @@ module.exports = {
         primary: 'rgb(var(--color-primary) / <alpha-value>)',
         'primary-hover': 'rgb(var(--color-primary-hover) / <alpha-value>)',
         'primary-contrast': 'rgb(var(--color-primary-contrast) / <alpha-value>)',
+        action: 'rgb(var(--color-action) / <alpha-value>)',
+        'action-hover': 'rgb(var(--color-action-hover) / <alpha-value>)',
+        'action-contrast': 'rgb(var(--color-action-contrast) / <alpha-value>)',
         success: 'rgb(var(--color-success) / <alpha-value>)',
         'success-bg': 'rgb(var(--color-success-bg) / <alpha-value>)',
         warning: 'rgb(var(--color-warning) / <alpha-value>)',
@@ -31,12 +36,12 @@ module.exports = {
       },
       borderRadius: {
         '2xl': '1rem',
-        '3xl': '1.5rem',
+        '3xl': '1.25rem',
         '4xl': '2rem',
       },
       boxShadow: {
-        card: '0 1px 2px 0 rgb(0 0 0 / 0.03), 0 8px 24px -12px rgb(80 55 30 / 0.18)',
-        soft: '0 18px 35px rgb(80 55 30 / 0.12)',
+        card: '0 8px 24px -12px rgb(59 36 29 / 0.14)',
+        soft: '0 12px 28px -8px rgb(59 36 29 / 0.12)',
         'soft-dark': '0 18px 35px rgb(0 0 0 / 0.35)',
       },
       keyframes: {

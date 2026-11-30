@@ -11,7 +11,7 @@
   <script>(function(){const t=localStorage.getItem('eco_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(t==='dark')document.documentElement.classList.add('dark');})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..700&family=Figtree:wght@400..600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/app.css">
   <script src="https://unpkg.com/lucide@latest"></script>
 </head>
@@ -23,40 +23,40 @@
 
   <!-- TOPO -->
   <section>
-    <h1 class="text-[clamp(1.875rem,1.5rem+1.5vw,2.875rem)] leading-tight font-extrabold tracking-tight text-text">Recomendações de Economia</h1>
+    <h1 class="text-[clamp(1.875rem,1.5rem+1.5vw,2.875rem)] leading-tight font-medium tracking-tight text-text">Recomendações de Economia</h1>
     <p class="mt-2 text-base sm:text-[17px] text-text-muted">Sugestões personalizadas para reduzir seu consumo e economizar energia</p>
   </section>
 
   <!-- RESUMO -->
   <section class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-5">
-    <div class="card p-6 border-l-4 border-primary">
+    <div class="card p-6">
       <div class="flex items-start justify-between">
         <p class="kpi-label">Economia Potencial</p>
         <div class="w-10 h-10 rounded-xl bg-primary/15 text-primary-hover dark:text-primary flex items-center justify-center shrink-0">
           <i data-lucide="zap" class="w-5 h-5" aria-hidden="true"></i>
         </div>
       </div>
-      <h2 class="mt-5 text-[26px] font-bold text-text">R$ 775</h2>
+      <h2 class="mt-5 text-[26px] font-semibold text-text">R$ 775</h2>
       <p class="text-xs text-text-muted mt-1">Por ano</p>
     </div>
-    <div class="card p-6 border-l-4 border-success">
+    <div class="card p-6">
       <div class="flex items-start justify-between">
         <p class="kpi-label">Recomendações Ativas</p>
         <div class="w-10 h-10 rounded-xl bg-success-bg text-success flex items-center justify-center shrink-0">
           <i data-lucide="lightbulb" class="w-5 h-5" aria-hidden="true"></i>
         </div>
       </div>
-      <h2 id="countActive" class="mt-5 text-[26px] font-bold text-text">3</h2>
+      <h2 id="countActive" class="mt-5 text-[26px] font-semibold text-text">3</h2>
       <p class="text-xs text-text-muted mt-1">Aguardando ação</p>
     </div>
-    <div class="card p-6 border-l-4 border-info">
+    <div class="card p-6">
       <div class="flex items-start justify-between">
         <p class="kpi-label">Impacto Ambiental</p>
         <div class="w-10 h-10 rounded-xl bg-info-bg text-info flex items-center justify-center shrink-0">
           <i data-lucide="leaf" class="w-5 h-5" aria-hidden="true"></i>
         </div>
       </div>
-      <h2 class="mt-5 text-[26px] font-bold text-text">-320 kg</h2>
+      <h2 class="mt-5 text-[26px] font-semibold text-text">-320 kg</h2>
       <p class="text-xs text-text-muted mt-1">CO₂ por ano</p>
     </div>
   </section>
@@ -202,7 +202,7 @@ function renderRecommendations() {
           </div>
         </div>
         <div class="text-left md:text-right shrink-0">
-          <p class="text-xl sm:text-2xl font-bold text-success">${r.annualSaving}</p>
+          <p class="text-xl sm:text-2xl font-semibold text-success">${r.annualSaving}</p>
           <p class="text-xs text-text-muted">Economia anual</p>
         </div>
       </div>
@@ -239,17 +239,17 @@ function renderRecommendations() {
         <div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div class="rounded-2xl bg-success-bg p-5 text-center">
             <i data-lucide="dollar-sign" class="w-5 h-5 text-success mx-auto" aria-hidden="true"></i>
-            <p class="mt-2 text-xl font-bold text-success">${r.impact.money}</p>
+            <p class="mt-2 text-xl font-semibold text-success">${r.impact.money}</p>
             <p class="mt-1 text-xs text-text-muted">Economia anual</p>
           </div>
           <div class="rounded-2xl bg-primary/10 p-5 text-center">
             <i data-lucide="zap" class="w-5 h-5 text-primary-hover dark:text-primary mx-auto" aria-hidden="true"></i>
-            <p class="mt-2 text-xl font-bold text-text">${r.impact.kwh}</p>
+            <p class="mt-2 text-xl font-semibold text-text">${r.impact.kwh}</p>
             <p class="mt-1 text-xs text-text-muted">Redução mensal</p>
           </div>
           <div class="rounded-2xl bg-info-bg p-5 text-center">
             <i data-lucide="leaf" class="w-5 h-5 text-info mx-auto" aria-hidden="true"></i>
-            <p class="mt-2 text-xl font-bold text-text">${r.impact.co2}</p>
+            <p class="mt-2 text-xl font-semibold text-text">${r.impact.co2}</p>
             <p class="mt-1 text-xs text-text-muted">Menos CO₂/mês</p>
           </div>
         </div>
@@ -258,7 +258,7 @@ function renderRecommendations() {
         <div class="mt-4 space-y-3">
           ${r.steps.map((s, i) => `
           <div class="flex items-start gap-4 rounded-2xl bg-surface-alt p-4">
-            <div class="w-8 h-8 rounded-full bg-primary text-primary-contrast text-sm font-bold flex items-center justify-center shrink-0">${i + 1}</div>
+            <div class="w-8 h-8 rounded-full bg-primary text-primary-contrast text-sm font-semibold flex items-center justify-center shrink-0">${i + 1}</div>
             <div>
               <p class="text-[15px] font-medium text-text">${s.title}</p>
               <p class="mt-1 text-sm text-text-muted">${s.description}</p>

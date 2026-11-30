@@ -180,7 +180,7 @@ const EcoFlux = (function () {
       <div class="eco-modal-box card w-full ${width} p-6 sm:p-8 animate-slide-up shadow-soft dark:shadow-soft-dark"
            role="dialog" aria-modal="true" aria-labelledby="eco-modal-title">
         <div class="flex items-start justify-between gap-4 mb-4">
-          <h3 id="eco-modal-title" class="text-xl font-bold text-text">${title}</h3>
+          <h3 id="eco-modal-title" class="text-xl font-semibold text-text">${title}</h3>
           <button type="button" class="eco-modal-close icon-btn" aria-label="Fechar">${icon('x', 'w-5 h-5')}</button>
         </div>
         <div class="text-[15px] leading-relaxed text-text-muted">${content}</div>
@@ -269,13 +269,11 @@ const EcoFlux = (function () {
       : '';
 
     container.innerHTML = `
-      <header class="sticky top-0 z-40 bg-surface/90 backdrop-blur border-b border-border">
+      <header class="sticky top-0 z-40 bg-bg border-b border-border">
         <div class="page-container h-[72px] flex items-center justify-between gap-4">
-          <a href="dashboard.html" class="flex items-center gap-3 shrink-0" aria-label="EcoFlux — ir para o Dashboard">
-            <div class="w-11 h-11 rounded-2xl bg-primary flex items-center justify-center text-primary-contrast shrink-0">
-              ${icon('zap', 'w-5 h-5')}
-            </div>
-            <span class="text-xl font-bold text-text hidden sm:inline">EcoFlux</span>
+          <a href="dashboard.html" class="flex items-center gap-2.5 shrink-0" aria-label="EcoFlux — ir para o Dashboard">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span class="brand-name">EcoFlux</span>
           </a>
 
           <nav aria-label="Navegação principal" class="hidden lg:flex items-center gap-7 flex-1 justify-center">
@@ -297,8 +295,8 @@ const EcoFlux = (function () {
             </button>
 
             <div class="relative hidden sm:block">
-              <button id="eco-user-btn" class="flex items-center gap-2 border border-border rounded-2xl py-1.5 pl-1.5 pr-3 hover:bg-surface-alt transition-colors" aria-haspopup="true" aria-expanded="false" aria-controls="eco-user-menu">
-                <span class="w-8 h-8 rounded-xl bg-primary/15 text-primary-hover dark:text-primary flex items-center justify-center text-sm font-bold" aria-hidden="true">${initial}</span>
+              <button id="eco-user-btn" class="flex items-center gap-2 border border-border rounded-full py-1.5 pl-1.5 pr-3 hover:bg-surface-alt transition-colors" aria-haspopup="true" aria-expanded="false" aria-controls="eco-user-menu">
+                <span class="w-8 h-8 rounded-full bg-primary/20 text-text flex items-center justify-center text-sm font-semibold" aria-hidden="true">${initial}</span>
                 <span class="text-sm font-medium text-text max-w-[100px] truncate">${firstName}</span>
                 ${icon('chevron-down', 'w-4 h-4 text-text-muted')}
               </button>

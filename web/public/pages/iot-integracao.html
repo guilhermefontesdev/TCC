@@ -11,7 +11,7 @@
   <script>(function(){const t=localStorage.getItem('eco_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(t==='dark')document.documentElement.classList.add('dark');})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..700&family=Figtree:wght@400..600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/app.css">
   <script src="https://unpkg.com/lucide@latest"></script>
 </head>
@@ -23,7 +23,7 @@
 
   <!-- TOPO -->
   <section>
-    <h1 class="text-[clamp(1.875rem,1.5rem+1.5vw,2.875rem)] leading-tight font-extrabold tracking-tight text-text">Integração IoT</h1>
+    <h1 class="text-[clamp(1.875rem,1.5rem+1.5vw,2.875rem)] leading-tight font-medium tracking-tight text-text">Integração IoT</h1>
     <p class="mt-2 text-base sm:text-[17px] text-text-muted">Arquitetura de monitoramento em 3 níveis de precisão</p>
   </section>
 
@@ -43,7 +43,7 @@
         </div>
         <span class="badge-primary">Nível 1</span>
       </div>
-      <h3 class="text-lg font-bold text-text">API Tuya</h3>
+      <h3 class="text-lg font-semibold text-text">API Tuya</h3>
       <p class="mt-2 text-sm leading-relaxed text-text-muted">Integração direta com aparelhos smart (ar-condicionado, lâmpadas, tomadas inteligentes) via protocolo Tuya IoT.</p>
       <ul class="mt-4 space-y-2 text-sm">
         <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-success shrink-0" aria-hidden="true"></i><span class="text-text">Leitura de potência em tempo real</span></li>
@@ -53,7 +53,7 @@
       </ul>
       <div class="mt-4 rounded-xl bg-primary/10 px-3 py-2 text-center">
         <p class="text-xs text-text-muted">Precisão</p>
-        <p class="text-xl font-extrabold text-primary-hover dark:text-primary">99%</p>
+        <p class="text-xl font-medium text-primary-hover dark:text-primary">99%</p>
       </div>
       <button type="button" onclick="openTuyaConnect()" class="btn-primary w-full justify-center mt-4">
         <i data-lucide="plug" class="w-[18px] h-[18px]" aria-hidden="true"></i>
@@ -62,26 +62,26 @@
     </div>
 
     <!-- NÍVEL 2 -->
-    <div class="card p-6 border-t-4 border-violet-500">
+    <div class="card p-6 border-t-4 border-rose-500">
       <div class="flex items-center justify-between mb-4">
-        <div class="w-14 h-14 rounded-2xl bg-violet-100 dark:bg-violet-500/20 text-violet-600 dark:text-violet-300 flex items-center justify-center">
+        <div class="w-14 h-14 rounded-2xl bg-rose-100 dark:bg-rose-500/20 text-rose-600 dark:text-rose-300 flex items-center justify-center">
           <i data-lucide="plug-zap" class="w-6 h-6" aria-hidden="true"></i>
         </div>
-        <span class="rounded-full bg-violet-500 text-white text-xs font-bold px-2.5 py-1">Nível 2</span>
+        <span class="rounded-full bg-rose-500 text-white text-xs font-semibold px-2.5 py-1">Nível 2</span>
       </div>
-      <h3 class="text-lg font-bold text-text">Tomada Inteligente</h3>
+      <h3 class="text-lg font-semibold text-text">Tomada Inteligente</h3>
       <p class="mt-2 text-sm leading-relaxed text-text-muted">Para aparelhos comuns (geladeira, chuveiro, TV), uma tomada smart é instalada para medir o consumo real individualmente.</p>
       <ul class="mt-4 space-y-2 text-sm">
         <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-success shrink-0" aria-hidden="true"></i><span class="text-text">Medição de potência individual</span></li>
         <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-success shrink-0" aria-hidden="true"></i><span class="text-text">Detecção de uso por tempo</span></li>
         <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-success shrink-0" aria-hidden="true"></i><span class="text-text">Funciona com qualquer aparelho</span></li>
-        <li class="flex items-center gap-2"><i data-lucide="info" class="w-4 h-4 text-violet-500 shrink-0" aria-hidden="true"></i><span class="text-text-muted">Instalação física necessária</span></li>
+        <li class="flex items-center gap-2"><i data-lucide="info" class="w-4 h-4 text-rose-500 shrink-0" aria-hidden="true"></i><span class="text-text-muted">Instalação física necessária</span></li>
       </ul>
-      <div class="mt-4 rounded-xl bg-violet-100 dark:bg-violet-500/10 px-3 py-2 text-center">
+      <div class="mt-4 rounded-xl bg-rose-100 dark:bg-rose-500/10 px-3 py-2 text-center">
         <p class="text-xs text-text-muted">Precisão</p>
-        <p class="text-xl font-extrabold text-violet-600 dark:text-violet-300">95%</p>
+        <p class="text-xl font-medium text-rose-600 dark:text-rose-300">95%</p>
       </div>
-      <button type="button" onclick="EcoFlux.toast('Associe uma tomada smart ao seu aparelho via QR code no aplicativo.','info',5000)" class="btn w-full justify-center mt-4 border border-violet-500 text-violet-600 dark:text-violet-300 hover:bg-violet-100 dark:hover:bg-violet-500/10">
+      <button type="button" onclick="EcoFlux.toast('Associe uma tomada smart ao seu aparelho via QR code no aplicativo.','info',5000)" class="btn w-full justify-center mt-4 border border-rose-500 text-rose-600 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-500/10">
         <i data-lucide="qr-code" class="w-[18px] h-[18px]" aria-hidden="true"></i>
         <span>Adicionar tomada smart</span>
       </button>
@@ -95,7 +95,7 @@
         </div>
         <span class="badge-success">Nível 3</span>
       </div>
-      <h3 class="text-lg font-bold text-text">Base INMETRO / Estimado</h3>
+      <h3 class="text-lg font-semibold text-text">Base INMETRO / Estimado</h3>
       <p class="mt-2 text-sm leading-relaxed text-text-muted">Usa os dados técnicos certificados pelo INMETRO/PROCEL para estimar o consumo com base no perfil de uso do aparelho.</p>
       <ul class="mt-4 space-y-2 text-sm">
         <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-success shrink-0" aria-hidden="true"></i><span class="text-text">Zero instalação necessária</span></li>
@@ -105,7 +105,7 @@
       </ul>
       <div class="mt-4 rounded-xl bg-success-bg px-3 py-2 text-center">
         <p class="text-xs text-text-muted">Precisão</p>
-        <p class="text-xl font-extrabold text-success">85%</p>
+        <p class="text-xl font-medium text-success">85%</p>
       </div>
       <a href="equipamentos.html" class="btn-secondary w-full justify-center mt-4">
         <i data-lucide="plus" class="w-[18px] h-[18px]" aria-hidden="true"></i>
@@ -166,7 +166,7 @@
       </div>
       <div class="rounded-2xl border border-border bg-surface-alt p-4 opacity-60">
         <div class="flex items-center gap-3 mb-3">
-          <div class="w-9 h-9 rounded-xl bg-violet-100 dark:bg-violet-500/20 text-violet-600 dark:text-violet-300 flex items-center justify-center shrink-0">
+          <div class="w-9 h-9 rounded-xl bg-rose-100 dark:bg-rose-500/20 text-rose-600 dark:text-rose-300 flex items-center justify-center shrink-0">
             <i data-lucide="plug" class="w-[18px] h-[18px]" aria-hidden="true"></i>
           </div>
           <div class="min-w-0">
@@ -179,7 +179,7 @@
             <span class="w-2 h-2 rounded-full bg-text-muted" aria-hidden="true"></span>
             <span class="text-xs text-text-muted">Offline</span>
           </div>
-          <span class="rounded-full bg-violet-500 text-white text-xs font-medium px-2.5 py-0.5">Nível 2</span>
+          <span class="rounded-full bg-rose-500 text-white text-xs font-medium px-2.5 py-0.5">Nível 2</span>
         </div>
       </div>
     </div>
@@ -198,7 +198,7 @@
           <tr class="text-text-muted border-b border-border">
             <th scope="col" class="text-left py-3 font-semibold">Característica</th>
             <th scope="col" class="text-center py-3 font-semibold text-primary-hover dark:text-primary">Nível 1 — Tuya</th>
-            <th scope="col" class="text-center py-3 font-semibold text-violet-600 dark:text-violet-300">Nível 2 — Tomada</th>
+            <th scope="col" class="text-center py-3 font-semibold text-rose-600 dark:text-rose-300">Nível 2 — Tomada</th>
             <th scope="col" class="text-center py-3 font-semibold text-success">Nível 3 — INMETRO</th>
           </tr>
         </thead>
@@ -206,7 +206,7 @@
           <tr class="border-b border-border">
             <th scope="row" class="text-left py-3 font-normal">Precisão</th>
             <td class="py-3 text-center font-medium text-primary-hover dark:text-primary">99%</td>
-            <td class="py-3 text-center font-medium text-violet-600 dark:text-violet-300">95%</td>
+            <td class="py-3 text-center font-medium text-rose-600 dark:text-rose-300">95%</td>
             <td class="py-3 text-center font-medium text-success">85%</td>
           </tr>
           <tr class="border-b border-border">

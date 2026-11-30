@@ -1,29 +1,24 @@
 const { supabaseAdmin, isDemoMode } = require('../config/supabase');
 const bcrypt = require('bcryptjs');
 const crypto = require('crypto');
+const { TEST_ACCOUNTS, testAccountsEnabled } = require('../data/testAccounts');
 
 // ─── DEMO / IN-MEMORY STORE ─────────────────────────────────────────────────
 // Usado quando Supabase não está configurado (desenvolvimento / TCC demo)
 // Os dados vivem enquanto o servidor estiver rodando.
 
 const _demoStore = {
-  // Usuários pré-criados sincronamente para estarem disponíveis imediatamente
-  usuarios: [
-    {
-      id: 'demo-admin-001',
-      nome: 'Admin EcoFlux',
-      email: 'admin@ecoflux.com',
-      senha_hash: bcrypt.hashSync('admin123', 10),
-      criado_em: '2026-01-01T00:00:00.000Z',
-    },
-    {
-      id: 'demo-user-001',
-      nome: 'Usuário Demo',
-      email: 'demo@ecoflux.com',
-      senha_hash: bcrypt.hashSync('demo123', 10),
-      criado_em: '2026-01-01T00:00:00.000Z',
-    },
-  ],
+  // Contas de teste pré-criadas sincronamente para estarem disponíveis imediatamente
+  // (lista em src/data/testAccounts.js)
+  usuarios: testAccountsEnabled()
+    ? TEST_ACCOUNTS.map(({ id, nome, email, senha }) => ({
+        id,
+        nome,
+        email,
+        senha_hash: bcrypt.hashSync(senha, 10),
+        criado_em: '2026-01-01T00:00:00.000Z',
+      }))
+    : [],
 
   findByEmail(email) {
     return this.usuarios.find(u => u.email.toLowerCase() === email.toLowerCase()) || null;
@@ -58,8 +53,8 @@ const _demoStore = {
   },
 };
 
-if (isDemoMode) {
-  console.log('[Demo] Usuários pré-criados: admin@ecoflux.com / admin123  |  demo@ecoflux.com / demo123');
+if (isDemoMode && _demoStore.usuarios.length) {
+  console.log('[Demo] Contas de teste: ' + TEST_ACCOUNTS.map(a => `${a.email} / ${a.senha}`).join('  |  '));
 }
 
 // ─── HELPERS SUPABASE ────────────────────────────────────────────────────────

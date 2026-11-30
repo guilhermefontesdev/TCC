@@ -9,7 +9,7 @@
   <meta name="description" content="Veja o histórico completo do seu consumo de energia: evolução ao longo do tempo, estatísticas mensais e leituras diárias detalhadas." />
   <title>Histórico - EcoFlux</title>
   <script>(function(){const t=localStorage.getItem('eco_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(t==='dark')document.documentElement.classList.add('dark');})();</script>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..700&family=Figtree:wght@400..600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/app.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -23,7 +23,7 @@
   <!-- TOPO -->
   <section class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
     <div>
-      <h1 class="text-[clamp(1.875rem,1.5rem+1.5vw,2.875rem)] leading-tight font-extrabold tracking-tight text-text">Histórico Energético</h1>
+      <h1 class="text-[clamp(1.875rem,1.5rem+1.5vw,2.875rem)] leading-tight font-medium tracking-tight text-text">Histórico Energético</h1>
       <p class="mt-2 text-base sm:text-[17px] text-text-muted">Registro completo do seu consumo de energia ao longo do tempo</p>
     </div>
     <div role="tablist" id="periodTabs" aria-label="Selecionar período do histórico" class="flex items-center gap-2 flex-wrap">
@@ -63,28 +63,28 @@
         <div class="flex items-center justify-center gap-1.5 text-xs text-text-muted">
           <i data-lucide="trending-up" class="w-3.5 h-3.5" aria-hidden="true"></i><span>Maior consumo</span>
         </div>
-        <p class="text-xl font-bold mt-1.5 text-text">390 kWh</p>
+        <p class="text-xl font-semibold mt-1.5 text-text">390 kWh</p>
         <p class="text-[11px] text-text-muted">Janeiro/2025</p>
       </div>
       <div class="card p-5 text-center">
         <div class="flex items-center justify-center gap-1.5 text-xs text-text-muted">
           <i data-lucide="trending-down" class="w-3.5 h-3.5" aria-hidden="true"></i><span>Menor consumo</span>
         </div>
-        <p class="text-xl font-bold mt-1.5 text-success">240 kWh</p>
+        <p class="text-xl font-semibold mt-1.5 text-success">240 kWh</p>
         <p class="text-[11px] text-text-muted">Mês atual</p>
       </div>
       <div class="card p-5 text-center">
         <div class="flex items-center justify-center gap-1.5 text-xs text-text-muted">
           <i data-lucide="activity" class="w-3.5 h-3.5" aria-hidden="true"></i><span>Média mensal</span>
         </div>
-        <p class="text-xl font-bold mt-1.5 text-text">298 kWh</p>
+        <p class="text-xl font-semibold mt-1.5 text-text">298 kWh</p>
         <p class="text-[11px] text-text-muted">Últimos 12 meses</p>
       </div>
       <div class="card p-5 text-center">
         <div class="flex items-center justify-center gap-1.5 text-xs text-text-muted">
           <i data-lucide="calendar" class="w-3.5 h-3.5" aria-hidden="true"></i><span>Total este ano</span>
         </div>
-        <p class="text-xl font-bold mt-1.5 text-text">2.950 kWh</p>
+        <p class="text-xl font-semibold mt-1.5 text-text">2.950 kWh</p>
         <p class="text-[11px] text-primary-hover dark:text-primary font-medium">R$ 2.212,50</p>
       </div>
     </section>
@@ -184,8 +184,8 @@ function renderChart(rows) {
       responsive:true, maintainAspectRatio:false,
       plugins:{legend:{display:false}},
       scales:{
-        x:{grid:{display:false},ticks:{color:c.text,font:{family:'Poppins',size:10},maxTicksLimit:15}},
-        y:{ticks:{color:c.text,font:{family:'Poppins',size:11}},grid:{color:c.grid}},
+        x:{grid:{display:false},ticks:{color:c.text,font:{family:'Figtree',size:10},maxTicksLimit:15}},
+        y:{ticks:{color:c.text,font:{family:'Figtree',size:11}},grid:{color:c.grid}},
       },
     },
   });

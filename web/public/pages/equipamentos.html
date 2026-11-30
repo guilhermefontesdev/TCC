@@ -9,7 +9,7 @@
   <meta name="description" content="Gerencie seus eletrodomésticos, acompanhe o consumo individual e configure o tipo de monitoramento de cada equipamento." />
   <title>Equipamentos - EcoFlux</title>
   <script>(function(){const t=localStorage.getItem('eco_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(t==='dark')document.documentElement.classList.add('dark');})();</script>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..700&family=Figtree:wght@400..600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/app.css">
   <script src="https://unpkg.com/lucide@latest"></script>
 </head>
@@ -22,7 +22,7 @@
   <!-- TOPO -->
   <section class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
     <div>
-      <h1 class="text-[clamp(1.875rem,1.5rem+1.5vw,2.875rem)] leading-tight font-extrabold tracking-tight text-text">Meus Equipamentos</h1>
+      <h1 class="text-[clamp(1.875rem,1.5rem+1.5vw,2.875rem)] leading-tight font-medium tracking-tight text-text">Meus Equipamentos</h1>
       <p class="mt-2 text-base sm:text-[17px] text-text-muted">Gerencie e monitore todos os seus eletrodomésticos</p>
     </div>
     <button type="button" onclick="openAddModal()" class="btn-primary shrink-0">
@@ -53,7 +53,7 @@
           <i data-lucide="zap" class="w-5 h-5" aria-hidden="true"></i>
         </div>
       </div>
-      <h2 id="totalDevices" class="mt-5 text-[28px] font-bold text-text" aria-live="polite">0</h2>
+      <h2 id="totalDevices" class="mt-5 text-[28px] font-semibold text-text" aria-live="polite">0</h2>
       <p class="text-xs text-text-muted">Equipamentos cadastrados</p>
     </div>
     <div class="card p-6">
@@ -63,7 +63,7 @@
           <i data-lucide="wifi" class="w-5 h-5" aria-hidden="true"></i>
         </div>
       </div>
-      <h2 id="onlineDevices" class="mt-5 text-[28px] font-bold text-success" aria-live="polite">0</h2>
+      <h2 id="onlineDevices" class="mt-5 text-[28px] font-semibold text-success" aria-live="polite">0</h2>
       <p class="text-xs text-text-muted">Conectados agora</p>
     </div>
     <div class="card p-6">
@@ -73,7 +73,7 @@
           <i data-lucide="alert-triangle" class="w-5 h-5" aria-hidden="true"></i>
         </div>
       </div>
-      <h2 id="highDevices" class="mt-5 text-[28px] font-bold text-danger" aria-live="polite">0</h2>
+      <h2 id="highDevices" class="mt-5 text-[28px] font-semibold text-danger" aria-live="polite">0</h2>
       <p class="text-xs text-text-muted">Acima da média</p>
     </div>
     <div class="card p-6">
@@ -83,7 +83,7 @@
           <i data-lucide="activity" class="w-5 h-5" aria-hidden="true"></i>
         </div>
       </div>
-      <h2 id="totalKwh" class="mt-5 text-[28px] font-bold text-text" aria-live="polite">-- kWh</h2>
+      <h2 id="totalKwh" class="mt-5 text-[28px] font-semibold text-text" aria-live="polite">-- kWh</h2>
       <p class="text-xs text-text-muted">Este mês (estimado)</p>
     </div>
   </section>
@@ -126,7 +126,7 @@
     <div class="w-20 h-20 rounded-3xl bg-primary/15 text-primary-hover dark:text-primary flex items-center justify-center mx-auto mb-5">
       <i data-lucide="zap" class="w-9 h-9" aria-hidden="true"></i>
     </div>
-    <h3 class="text-xl font-bold text-text">Nenhum equipamento cadastrado</h3>
+    <h3 class="text-xl font-semibold text-text">Nenhum equipamento cadastrado</h3>
     <p class="mt-2 text-[15px] text-text-muted max-w-sm mx-auto">Adicione seus eletrodomésticos para começar a monitorar o consumo de energia.</p>
     <button type="button" onclick="openAddModal()" class="btn-primary mt-6 mx-auto">
       <i data-lucide="plus" class="w-[18px] h-[18px]" aria-hidden="true"></i>
@@ -141,7 +141,7 @@
   <div class="min-h-screen flex items-center justify-center p-4" onclick="if(event.target===this) closeAddModal()">
     <div class="card w-full max-w-[600px] p-6 sm:p-8 max-h-[90vh] overflow-y-auto animate-slide-up shadow-soft dark:shadow-soft-dark">
       <div class="flex items-center justify-between mb-6">
-        <h2 id="addModalTitle" class="text-xl font-bold text-text">Adicionar Equipamento</h2>
+        <h2 id="addModalTitle" class="text-xl font-semibold text-text">Adicionar Equipamento</h2>
         <button type="button" onclick="closeAddModal()" class="icon-btn" aria-label="Fechar modal">
           <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
         </button>
@@ -231,9 +231,9 @@
               Estimativa de consumo:
             </p>
             <div class="grid grid-cols-3 gap-3 text-center">
-              <div><p class="text-[11px] text-text-muted">Por dia</p><p id="estDay" class="text-[15px] font-bold text-text">-- kWh</p></div>
-              <div><p class="text-[11px] text-text-muted">Por mês</p><p id="estMonth" class="text-[15px] font-bold text-text">-- kWh</p></div>
-              <div><p class="text-[11px] text-text-muted">Custo/mês</p><p id="estCost" class="text-[15px] font-bold text-primary-hover dark:text-primary">R$ --</p></div>
+              <div><p class="text-[11px] text-text-muted">Por dia</p><p id="estDay" class="text-[15px] font-semibold text-text">-- kWh</p></div>
+              <div><p class="text-[11px] text-text-muted">Por mês</p><p id="estMonth" class="text-[15px] font-semibold text-text">-- kWh</p></div>
+              <div><p class="text-[11px] text-text-muted">Custo/mês</p><p id="estCost" class="text-[15px] font-semibold text-primary-hover dark:text-primary">R$ --</p></div>
             </div>
           </div>
         </div>
@@ -279,6 +279,9 @@
 EcoFlux.checkAuth();
 EcoFlux.renderNav('equipamentos');
 
+// Ícone por categoria (declarado antes do primeiro saveDevices(), que já renderiza a lista)
+const CAT_ICONS = { 'ar-condicionado':'snowflake','geladeira':'refrigerator','maquina-lavar':'shirt','chuveiro':'droplets','televisao':'tv','microondas':'microwave','computador':'laptop','lampada':'lightbulb','outros':'plug' };
+
 // ── AVISO TUYA ────────────────────────────────────────────────────────────
 const tuyaBanner = document.getElementById('tuyaBanner');
 if (localStorage.getItem('eco_hide_tuya_banner') !== '1') tuyaBanner.classList.remove('hidden');
@@ -304,7 +307,6 @@ if (devices.length === 0) {
 function saveDevices() { localStorage.setItem('eco_devices', JSON.stringify(devices)); updateSummary(); renderDevices(); }
 
 // ── ÍCONES POR CATEGORIA ──────────────────────────────────────────────────
-const CAT_ICONS = { 'ar-condicionado':'snowflake','geladeira':'refrigerator','maquina-lavar':'shirt','chuveiro':'droplets','televisao':'tv','microondas':'microwave','computador':'laptop','lampada':'lightbulb','outros':'plug' };
 const CAT_LABELS = { 'ar-condicionado':'Ar-condicionado','geladeira':'Geladeira','maquina-lavar':'Máq. Lavar','chuveiro':'Chuveiro','televisao':'Televisão','microondas':'Microondas','computador':'Computador','lampada':'Lâmpada','outros':'Outros' };
 const EFF_BADGE = { A:'badge-success', B:'badge-warning', C:'badge-warning', D:'badge-danger' };
 
@@ -366,15 +368,15 @@ function deviceCardHTML(d) {
     <div class="mt-4 grid grid-cols-3 gap-3">
       <div class="bg-surface-alt rounded-xl px-3 py-2.5 text-center">
         <p class="text-[11px] text-text-muted">Potência</p>
-        <p class="text-sm font-bold text-text">${d.potencia}W</p>
+        <p class="text-sm font-semibold text-text">${d.potencia}W</p>
       </div>
       <div class="bg-surface-alt rounded-xl px-3 py-2.5 text-center">
         <p class="text-[11px] text-text-muted">kWh/mês</p>
-        <p class="text-sm font-bold text-text">${kwh}</p>
+        <p class="text-sm font-semibold text-text">${kwh}</p>
       </div>
       <div class="bg-surface-alt rounded-xl px-3 py-2.5 text-center">
         <p class="text-[11px] text-text-muted">Custo/mês</p>
-        <p class="text-sm font-bold text-primary-hover dark:text-primary">R$ ${Number(custo).toLocaleString('pt-BR',{minimumFractionDigits:2})}</p>
+        <p class="text-sm font-semibold text-primary-hover dark:text-primary">R$ ${Number(custo).toLocaleString('pt-BR',{minimumFractionDigits:2})}</p>
       </div>
     </div>
 

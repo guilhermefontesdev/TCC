@@ -1,6 +1,7 @@
 const { validationResult } = require('express-validator');
 const authService = require('../services/authService');
 const userModel = require('../models/userModel');
+const { testAccountsEnabled, publicTestAccounts } = require('../data/testAccounts');
 
 /**
  * POST /api/auth/register
@@ -61,4 +62,15 @@ async function me(req, res, next) {
   }
 }
 
-module.exports = { register, login, me };
+/**
+ * GET /api/auth/test-accounts
+ * Lista as contas de teste para o seletor da tela de login (404 quando desligadas)
+ */
+function testAccounts(req, res) {
+  if (!testAccountsEnabled()) {
+    return res.status(404).json({ error: 'Contas de teste desativadas' });
+  }
+  res.json({ accounts: publicTestAccounts() });
+}
+
+module.exports = { register, login, me, testAccounts };

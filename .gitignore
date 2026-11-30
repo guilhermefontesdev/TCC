@@ -6,3 +6,6 @@ node_modules/
 dist/
 
 .vercel
+
+# design-taste-frontend: estado do gate, capturas e perfis do Chrome
+.taste-skill/

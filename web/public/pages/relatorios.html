@@ -9,7 +9,7 @@
   <meta name="description" content="Relatórios detalhados do seu consumo de energia: totais, economia, impacto ambiental e detalhamento por aparelho." />
   <title>Relatórios - EcoFlux</title>
   <script>(function(){const t=localStorage.getItem('eco_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(t==='dark')document.documentElement.classList.add('dark');})();</script>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..700&family=Figtree:wght@400..600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/app.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -23,7 +23,7 @@
   <!-- TOPO -->
   <section class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
     <div>
-      <h1 class="text-[clamp(1.875rem,1.5rem+1.5vw,2.875rem)] leading-tight font-extrabold tracking-tight text-text">Relatórios de Consumo</h1>
+      <h1 class="text-[clamp(1.875rem,1.5rem+1.5vw,2.875rem)] leading-tight font-medium tracking-tight text-text">Relatórios de Consumo</h1>
       <p class="mt-2 text-base sm:text-[17px] text-text-muted">Análise detalhada do seu histórico energético</p>
     </div>
     <div class="flex items-center gap-3 flex-wrap">
@@ -44,44 +44,44 @@
 
   <!-- CARDS RESUMO -->
   <section class="mt-8 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
-    <div class="card p-6 border-l-4 border-primary">
+    <div class="card p-6">
       <div class="flex items-start justify-between">
         <p class="kpi-label">Consumo Total</p>
         <div class="w-10 h-10 rounded-xl bg-primary/15 text-primary-hover dark:text-primary flex items-center justify-center shrink-0">
           <i data-lucide="zap" class="w-5 h-5" aria-hidden="true"></i>
         </div>
       </div>
-      <h2 id="rConsumo" class="mt-5 text-[26px] font-bold text-text">240 kWh</h2>
+      <h2 id="rConsumo" class="mt-5 text-[26px] font-semibold text-text">240 kWh</h2>
       <p class="text-xs text-text-muted mt-1">No período selecionado</p>
     </div>
-    <div class="card p-6 border-l-4 border-info">
+    <div class="card p-6">
       <div class="flex items-start justify-between">
         <p class="kpi-label">Custo Total</p>
         <div class="w-10 h-10 rounded-xl bg-info-bg text-info flex items-center justify-center shrink-0">
           <i data-lucide="dollar-sign" class="w-5 h-5" aria-hidden="true"></i>
         </div>
       </div>
-      <h2 id="rCusto" class="mt-5 text-[26px] font-bold text-text">R$ 180,00</h2>
+      <h2 id="rCusto" class="mt-5 text-[26px] font-semibold text-text">R$ 180,00</h2>
       <p class="text-xs text-text-muted mt-1">Tarifa R$ 0,75/kWh</p>
     </div>
-    <div class="card p-6 border-l-4 border-success">
+    <div class="card p-6">
       <div class="flex items-start justify-between">
         <p class="kpi-label">Economia</p>
         <div class="w-10 h-10 rounded-xl bg-success-bg text-success flex items-center justify-center shrink-0">
           <i data-lucide="trending-down" class="w-5 h-5" aria-hidden="true"></i>
         </div>
       </div>
-      <h2 id="rEconomia" class="mt-5 text-[26px] font-bold text-success">-20%</h2>
+      <h2 id="rEconomia" class="mt-5 text-[26px] font-semibold text-success">-20%</h2>
       <p class="text-xs text-text-muted mt-1">vs. período anterior</p>
     </div>
-    <div class="card p-6 border-l-4 border-info">
+    <div class="card p-6">
       <div class="flex items-start justify-between">
         <p class="kpi-label">CO₂ evitado</p>
         <div class="w-10 h-10 rounded-xl bg-info-bg text-info flex items-center justify-center shrink-0">
           <i data-lucide="leaf" class="w-5 h-5" aria-hidden="true"></i>
         </div>
       </div>
-      <h2 id="rCo2" class="mt-5 text-[26px] font-bold text-text">48 kg</h2>
+      <h2 id="rCo2" class="mt-5 text-[26px] font-semibold text-text">48 kg</h2>
       <p class="text-xs text-text-muted mt-1">Impacto ambiental</p>
     </div>
   </section>
@@ -202,14 +202,14 @@ function buildCharts() {
       { label:'Consumo', data:md.data, backgroundColor:c.primary+'b3', borderRadius:6, borderSkipped:false },
       { label:'Meta', data:Array(12).fill(290), type:'line', borderColor:c.success, borderWidth:1.5, pointRadius:0, borderDash:[5,5] },
     ]},
-    options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'bottom',labels:{font:{family:'Poppins',size:12},color:c.text}}}, scales:{ x:{grid:{display:false},ticks:{color:c.text,font:{family:'Poppins',size:11}}}, y:{ticks:{color:c.text,font:{family:'Poppins',size:11}},grid:{color:c.grid}} } },
+    options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'bottom',labels:{font:{family:'Figtree',size:12},color:c.text}}}, scales:{ x:{grid:{display:false},ticks:{color:c.text,font:{family:'Figtree',size:11}}}, y:{ticks:{color:c.text,font:{family:'Figtree',size:11}},grid:{color:c.grid}} } },
   });
 
   // Categoria (donut)
   categoryChart = new Chart(document.getElementById('categoryChart'), {
     type:'doughnut',
-    data:{ labels:['Ar-cond.','Chuveiro','Geladeira','TV','Lavar','Outros'], datasets:[{data:[33,22,18,7,6,14], backgroundColor:['#f2b400','#f97316','#3b82f6','#8b5cf6','#10b981','#94a3b8'], borderWidth:0, hoverOffset:8}] },
-    options:{ responsive:true, maintainAspectRatio:false, cutout:'65%', plugins:{legend:{position:'right',labels:{font:{family:'Poppins',size:12},color:c.text,padding:12}}} },
+    data:{ labels:['Ar-cond.','Chuveiro','Geladeira','TV','Lavar','Outros'], datasets:[{data:[33,22,18,7,6,14], backgroundColor:['#f2b400','#f97316','#3b82f6','#e11d48','#10b981','#94a3b8'], borderWidth:0, hoverOffset:8}] },
+    options:{ responsive:true, maintainAspectRatio:false, cutout:'65%', plugins:{legend:{position:'right',labels:{font:{family:'Figtree',size:12},color:c.text,padding:12}}} },
   });
 
   // Comparativo semanal
@@ -220,7 +220,7 @@ function buildCharts() {
       { label:'Esta semana', data:wk.data, borderColor:c.primary, backgroundColor:c.primary+'1a', borderWidth:2.5, pointRadius:4, tension:.3, fill:true },
       { label:'Semana anterior', data:wk.data.map(v => EcoFlux.jitter(v+1,.15)), borderColor:'#94a3b8', backgroundColor:'transparent', borderWidth:1.5, pointRadius:3, borderDash:[4,4], tension:.3 },
     ]},
-    options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'bottom',labels:{font:{family:'Poppins',size:12},color:c.text}}}, scales:{ x:{grid:{display:false},ticks:{color:c.text,font:{family:'Poppins',size:12}}}, y:{ticks:{color:c.text,font:{family:'Poppins',size:12}},grid:{color:c.grid}} } },
+    options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'bottom',labels:{font:{family:'Figtree',size:12},color:c.text}}}, scales:{ x:{grid:{display:false},ticks:{color:c.text,font:{family:'Figtree',size:12}}}, y:{ticks:{color:c.text,font:{family:'Figtree',size:12}},grid:{color:c.grid}} } },
   });
 }
 

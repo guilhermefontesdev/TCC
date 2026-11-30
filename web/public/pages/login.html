@@ -13,7 +13,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..700&family=Figtree:wght@400..600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/app.css">
 
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -27,11 +27,9 @@
   <section class="bg-surface flex items-center justify-center px-6 sm:px-8 py-12">
     <div class="w-full max-w-[420px]">
 
-      <a href="home.html" class="inline-flex items-center gap-3 mb-10">
-        <div class="w-11 h-11 rounded-xl bg-primary flex items-center justify-center text-primary-contrast">
-          <i data-lucide="zap" class="w-5 h-5" aria-hidden="true"></i>
-        </div>
-        <span class="text-xl font-semibold text-text">EcoFlux</span>
+      <a href="home.html" class="inline-flex items-center gap-2.5 mb-10" aria-label="EcoFlux — página inicial">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">EcoFlux</span>
       </a>
 
       <!-- ABAS LOGIN / CADASTRO -->
@@ -42,7 +40,7 @@
 
       <!-- ── FORMULÁRIO LOGIN ── -->
       <div id="paneLogin" role="tabpanel" aria-labelledby="tabLogin" tabindex="0" class="animate-slide-up">
-        <h1 class="text-3xl sm:text-[38px] leading-tight font-extrabold tracking-tight text-text mb-2">Bem-vindo de volta</h1>
+        <h1 class="text-3xl sm:text-[38px] leading-tight font-medium tracking-tight text-text mb-2">Bem-vindo de volta</h1>
         <p class="text-base text-text-muted mb-8">Entre na sua conta para continuar</p>
 
         <form id="formLogin" novalidate class="space-y-5">
@@ -87,12 +85,22 @@
           Ainda não tem conta?
           <button type="button" onclick="showTab('cadastro')" class="text-primary-hover dark:text-primary font-semibold hover:underline">Criar conta grátis</button>
         </p>
+
+        <!-- CONTAS DE TESTE: preenchidas por GET /api/auth/test-accounts; fica oculto se a API não as oferecer -->
+        <div id="testAccounts" class="hidden mt-8 pt-6 border-t border-border">
+          <button type="button" id="btnTestAccounts" class="btn-secondary w-full !h-[50px]" aria-expanded="false" aria-controls="testAccountsList">
+            <i data-lucide="users" class="w-[18px] h-[18px]" aria-hidden="true"></i>
+            <span>Entrar com conta de teste</span>
+            <i data-lucide="chevron-down" class="w-[18px] h-[18px] transition-transform duration-150" id="testAccountsChevron" aria-hidden="true"></i>
+          </button>
+          <ul id="testAccountsList" class="hidden mt-3 space-y-2" aria-label="Contas de teste"></ul>
+        </div>
       </div>
 
       <!-- ── FORMULÁRIO CADASTRO ── -->
       <div id="paneCadastro" role="tabpanel" aria-labelledby="tabCadastro" tabindex="0" class="hidden animate-slide-up">
-        <h1 class="text-3xl sm:text-[38px] leading-tight font-extrabold tracking-tight text-text mb-2">Criar sua conta</h1>
-        <p class="text-base text-text-muted mb-8">Junte-se a 10.000+ usuários do EcoFlux</p>
+        <h1 class="text-3xl sm:text-[38px] leading-tight font-medium tracking-tight text-text mb-2">Criar sua conta</h1>
+        <p class="text-base text-text-muted mb-8">A conta é gratuita e funciona sem tomada inteligente</p>
 
         <form id="formCadastro" novalidate class="space-y-4">
           <div>
@@ -160,7 +168,7 @@
         <button type="button" onclick="showTab('login')" class="text-sm text-text-muted hover:text-text mb-6 inline-flex items-center gap-2">
           <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i> Voltar ao login
         </button>
-        <h1 class="text-2xl sm:text-3xl font-extrabold text-text mb-2">Recuperar senha</h1>
+        <h1 class="text-2xl sm:text-3xl font-medium text-text mb-2">Recuperar senha</h1>
         <p class="text-[15px] text-text-muted mb-8">Informe seu email para receber o link de recuperação.</p>
 
         <form id="formRecovery" novalidate class="space-y-5">
@@ -190,30 +198,52 @@
   <section class="hidden md:flex bg-[linear-gradient(160deg,rgb(var(--color-bg))_0%,rgb(var(--color-surface-alt))_100%)] items-center justify-center px-12">
     <div class="max-w-[500px] text-center">
       <div class="relative mb-8">
-        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop"
-             alt="Painel de controle do EcoFlux exibindo gráficos de consumo de energia" class="w-[400px] h-[260px] mx-auto object-cover rounded-3xl shadow-soft dark:shadow-soft-dark">
+        <!-- o próprio painel do EcoFlux (mesmo gráfico do herói da página inicial), em HTML -->
+        <div class="w-[400px] h-[260px] mx-auto card p-6 text-left flex flex-col" role="img" aria-label="Painel do EcoFlux: consumo da casa em novembro, 186 kWh, R$ 139,50, com uma barra por dia">
+          <p class="text-[13px] text-text-muted" aria-hidden="true">Consumo da casa · novembro</p>
+          <div class="mt-2 flex items-baseline gap-3" aria-hidden="true">
+            <span class="font-display text-[34px] font-medium tracking-tight text-text">186 kWh</span>
+            <span class="text-[13px] text-text-muted">R$ 139,50 no mês</span>
+          </div>
+          <div class="mt-auto flex items-end gap-1.5 h-[110px]" aria-hidden="true">
+            <span class="flex-1 rounded-sm bg-border" style="height:59%"></span>
+            <span class="flex-1 rounded-sm bg-border" style="height:73%"></span>
+            <span class="flex-1 rounded-sm bg-border" style="height:67%"></span>
+            <span class="flex-1 rounded-sm bg-border" style="height:81%"></span>
+            <span class="flex-1 rounded-sm bg-border" style="height:72%"></span>
+            <span class="flex-1 rounded-sm bg-border" style="height:64%"></span>
+            <span class="flex-1 rounded-sm bg-border" style="height:79%"></span>
+            <span class="flex-1 rounded-sm bg-border" style="height:71%"></span>
+            <span class="flex-1 rounded-sm bg-border" style="height:68%"></span>
+            <span class="flex-1 rounded-sm bg-border" style="height:83%"></span>
+            <span class="flex-1 rounded-sm bg-border" style="height:74%"></span>
+            <span class="flex-1 rounded-sm bg-border" style="height:66%"></span>
+            <span class="flex-1 rounded-sm bg-border" style="height:76%"></span>
+            <span class="flex-1 rounded-sm bg-primary" style="height:70%"></span>
+          </div>
+        </div>
         <!-- Cards flutuantes -->
         <div class="absolute -bottom-4 -left-4 card !rounded-2xl px-4 py-3 flex items-center gap-3">
           <span class="w-9 h-9 rounded-xl bg-success-bg text-success flex items-center justify-center" aria-hidden="true">
             <i data-lucide="zap" class="w-[18px] h-[18px]"></i>
           </span>
-          <div class="text-left"><p class="text-[11px] text-text-muted">Economia mensal</p><p class="text-base font-bold text-success">R$ 127,40</p></div>
+          <div class="text-left"><p class="text-[13px] text-text-muted">Economia no mês</p><p class="text-base font-semibold text-success">R$ 9,00</p></div>
         </div>
         <div class="absolute -top-4 -right-4 card !rounded-2xl px-4 py-3 flex items-center gap-3">
           <span class="w-9 h-9 rounded-xl bg-primary/15 text-primary-hover dark:text-primary flex items-center justify-center" aria-hidden="true">
             <i data-lucide="trending-down" class="w-[18px] h-[18px]"></i>
           </span>
-          <div class="text-left"><p class="text-[11px] text-text-muted">Consumo</p><p class="text-base font-bold text-primary-hover dark:text-primary">-23%</p></div>
+          <div class="text-left"><p class="text-[13px] text-text-muted">vs. outubro</p><p class="text-base font-semibold text-primary-hover dark:text-primary">−12 kWh</p></div>
         </div>
       </div>
-      <h2 class="text-3xl sm:text-[44px] leading-tight font-extrabold tracking-tight text-text">Monitore sua energia em tempo real</h2>
+      <h2 class="text-3xl sm:text-[44px] leading-tight font-medium tracking-tight text-text">Monitore sua energia em tempo real</h2>
       <p class="mt-4 text-base leading-8 text-text-muted">Controle total sobre o consumo da sua casa com análises detalhadas, alertas inteligentes e recomendações personalizadas.</p>
       <div class="mt-8 flex items-center justify-center gap-6">
-        <div class="text-center"><p class="text-2xl sm:text-[28px] font-bold text-text">30%</p><p class="text-[13px] text-text-muted">Economia média</p></div>
+        <div class="text-center"><p class="font-display text-2xl sm:text-[28px] font-medium text-text">15 min</p><p class="text-[13px] text-text-muted">Entre leituras Tuya</p></div>
         <div class="w-px h-10 bg-border"></div>
-        <div class="text-center"><p class="text-2xl sm:text-[28px] font-bold text-text">10k+</p><p class="text-[13px] text-text-muted">Usuários ativos</p></div>
+        <div class="text-center"><p class="font-display text-2xl sm:text-[28px] font-medium text-text">R$ 0,75</p><p class="text-[13px] text-text-muted">Tarifa por kWh</p></div>
         <div class="w-px h-10 bg-border"></div>
-        <div class="text-center"><p class="text-2xl sm:text-[28px] font-bold text-text">24/7</p><p class="text-[13px] text-text-muted">Monitoramento</p></div>
+        <div class="text-center"><p class="font-display text-2xl sm:text-[28px] font-medium text-text">INMETRO</p><p class="text-[13px] text-text-muted">Base de aparelhos</p></div>
       </div>
     </div>
   </section>
@@ -239,6 +269,9 @@ function showTab(tab) {
   EcoFlux.icons();
 }
 function showRecovery() { showTab('recovery'); }
+
+// A página inicial abre direto no cadastro com login.html#cadastro
+if (location.hash === '#cadastro') showTab('cadastro');
 
 // ── HELPERS ───────────────────────────────────────────────────────────────
 function showFormError(id, msg) {
@@ -316,10 +349,57 @@ document.getElementById('formLogin').addEventListener('submit', async function(e
     if (document.getElementById('rememberMe').checked) localStorage.setItem('eco_remember', email);
     window.location.href = 'dashboard.html';
   } catch(err) {
-    showFormError('loginError', err.message || 'Email ou senha incorretos.');
+    showFormError('loginError', err.error || err.message || 'Email ou senha incorretos.');
     EcoFlux.setLoading(btn, false);
   }
 });
+
+// ── CONTAS DE TESTE ───────────────────────────────────────────────────────
+(async function setupTestAccounts() {
+  const box = document.getElementById('testAccounts');
+  const toggle = document.getElementById('btnTestAccounts');
+  const list = document.getElementById('testAccountsList');
+  const chevron = document.getElementById('testAccountsChevron');
+
+  let accounts = [];
+  try {
+    const res = await fetch(`${API}/api/auth/test-accounts`);
+    if (!res.ok) return;                     // desativadas ou API fora do ar: o bloco continua oculto
+    accounts = (await res.json()).accounts || [];
+  } catch { return; }
+  if (!accounts.length) return;
+
+  accounts.forEach(acc => {
+    const li = document.createElement('li');
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'w-full text-left rounded-2xl border border-border bg-surface px-4 py-3 hover:bg-surface-alt hover:border-primary transition-colors duration-150';
+    const name = document.createElement('span');
+    name.className = 'block text-[15px] font-semibold text-text';
+    name.textContent = acc.nome;
+    const meta = document.createElement('span');
+    meta.className = 'block text-sm text-text-muted';
+    meta.textContent = `${acc.email} · ${acc.descricao}`;
+    b.append(name, meta);
+    b.setAttribute('aria-label', `Entrar como ${acc.nome} (${acc.email})`);
+    b.addEventListener('click', () => {
+      document.getElementById('loginEmail').value = acc.email;
+      document.getElementById('loginSenha').value = acc.senha;
+      document.getElementById('formLogin').requestSubmit();
+    });
+    li.append(b);
+    list.append(li);
+  });
+
+  toggle.addEventListener('click', () => {
+    const open = list.classList.toggle('hidden') === false;
+    toggle.setAttribute('aria-expanded', String(open));
+    chevron.classList.toggle('rotate-180', open);
+  });
+
+  box.classList.remove('hidden');
+  EcoFlux.icons();
+})();
 
 // ── CADASTRO ──────────────────────────────────────────────────────────────
 document.getElementById('formCadastro').addEventListener('submit', async function(e) {

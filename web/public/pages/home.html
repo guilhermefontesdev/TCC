@@ -1,378 +1,468 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
+<!doctype html>
+<html lang="pt-BR" data-type="software" data-radius="soft" data-ground="sky" data-buttons="pill" data-motion>
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#1a130f" media="(prefers-color-scheme: dark)" />
-  <title>EcoFlux — Economia inteligente de energia</title>
-  <meta name="description" content="Monitore, otimize e reduza o consumo elétrico da sua casa em tempo real com o EcoFlux. Alertas inteligentes, recomendações personalizadas e integração com dispositivos IoT." />
-
-  <script>(function(){const t=localStorage.getItem('eco_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(t==='dark')document.documentElement.classList.add('dark');})();</script>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/app.css">
-
-  <script src="https://unpkg.com/lucide@latest"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EcoFlux: monitor de energia para a sua casa</title>
+<meta name="description" content="Veja quanto cada aparelho gasta em kWh e em reais, com leituras de tomadas Tuya e alertas de pico no celular.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="EcoFlux: monitor de energia para a sua casa">
+<meta property="og:description" content="Quanto cada aparelho gasta, em kWh e em reais, com alertas de pico.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f7f3ec">
+<!-- <link rel="canonical" href="https://[domínio do EcoFlux]/"> : só quando o domínio existir -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..700&family=Figtree:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/system.css">
+<link rel="stylesheet" href="../assets/ui/cards.css">
+<link rel="stylesheet" href="../assets/motion/motion.css">
+<link rel="stylesheet" href="../assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="../assets/layout/layout.css">
+<link rel="stylesheet" href="../assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #f7f3ec; --p-surface: #efe8dc; --p-ink: #3b241d; --p-muted: #7a5d50;
+  --p-accent: #f2b400; --p-accent-ink: #111111; --p-action: #3b241d; --p-action-ink: #f7f3ec;
+  --p-inv-bg: #3b241d; --p-inv-surface: #473029; --p-inv-ink: #f7f3ec; --p-inv-muted: #ab9e96;
+  --p-inv-accent: #f2b400; --p-inv-accent-ink: #111111; --p-inv-action: #f2b400; --p-inv-action-ink: #111111;
+  --font-display: "Gabarito", system-ui, sans-serif;
+  --font-text: "Figtree", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+  --ly-scale: 0.98;
+}
+</style>
+<link rel="stylesheet" href="../assets/ui/base.css">
+<link rel="stylesheet" href="../assets/ui/window/fragment.css">
+<link rel="stylesheet" href="../assets/ui/stat/fragment.css">
+<link rel="stylesheet" href="../assets/ui/notify/fragment.css">
+<link rel="stylesheet" href="../assets/ui/toggles/fragment.css">
+<link rel="stylesheet" href="../assets/ui/chat/fragment.css">
+<link rel="stylesheet" href="../assets/ui/checklist/fragment.css">
+<link rel="stylesheet" href="../assets/diagrams/diagram.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="../assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="../assets/moments/moments.js">
+<link rel="modulepreload" href="../assets/moments/lib.js">
+<link rel="modulepreload" href="../assets/moments/letters-assemble/moment.js">
+<style>
+  /* the one window of the product (sections-library.md, app-frame) */
+  .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+  .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+  .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+  .app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+  .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+  @media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+  @media (max-width: 1023px) {
+    .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+    .app > .app__pane--list { max-height: 252px; }
+    .app > .app__pane--list::after { display: none; }
+    .app .ui-win__side { display: none; }
+    .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+    .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+  }
+  @media (max-width: 639px) {
+    .app.ui { grid-template-rows: minmax(0, 1fr); }
+    .app > .app__pane--list { display: none; }
+    .app > .app__pane + .app__pane { border-top: 0; }
+  }
+  /* one --p-h for the card group */
+  #recursos .panel { --p-h: 336px; }
+  @media (min-width: 640px) and (max-width: 1023px) { #recursos .panel { --p-h: calc(100svh - 580px); } }
+  @media (max-width: 639px) { #recursos .panel { --p-h: 140px; } #recursos .ui-chat__day { display: none; } }
+  /* the device list on a tablet shows its first four rows whole; the rest stay out of the window */
+  @media (max-width: 1023px) { .app .ui-win__row:nth-child(n+5) { display: none; } }
+  /* the measuring diagram's frame, as tall as the screen gives it */
+  #medicao .frame--split { --ratio: 108%; }
+  @media (min-width: 640px) and (max-width: 1023px) { #medicao .frame--split { --ratio: 82%; } }
+  @media (min-width: 640px) and (max-width: 1023px) and (min-height: 1100px) { #medicao .frame--split { --ratio: 90%; } }
+  /* the questions on a phone: the four that matter, under the heading */
+  /* the support panel beside the questions: as tall as the screen allows; a short screen shows fewer questions */
+  #perguntas .faq-visual { --p-h: 200px; }
+  @media (min-width: 1024px) and (min-height: 880px) { #perguntas .faq-visual { --p-h: 340px; } }
+  @media (min-width: 640px) and (max-width: 1023px) { #perguntas .faq-visual { --p-h: 160px; } }
+  @media (min-width: 640px) and (max-width: 1023px) and (max-height: 1099px) { #perguntas .faq__item--extra { display: none; } }
+  @media (max-width: 639px) { #perguntas .faq-visual { --p-h: 140px; } #perguntas .faq-lead, #perguntas .faq__item--extra, #perguntas .faq__item--price { display: none; } .footer__lede { display: none; } }
+  #frase .mo-la__sub { color: var(--ink); }
+  @media (max-width: 639px) { #frase .rows { margin-top: var(--s-5); } }
+  @media (min-width: 1024px) and (max-width: 1279px) { #recursos .panel { --p-h: 312px; } #medicao .frame--split { --ratio: 125%; } }
+  .menu-card .panel { --p-h: 160px; }
+  /* the statement's type: larger on a tablet so the screen holds it (the moment's own size from 1024) */
+  @media (min-width: 640px) and (max-width: 1023px) { #frase .mo-la__type { font-size: 18vw; } }
+  #frase .grid { margin-top: var(--s-6); }
+</style>
 </head>
-
-<body class="bg-bg text-text">
-  <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
-
-  <!-- NAVBAR -->
-  <header class="sticky top-0 z-40 bg-surface/90 backdrop-blur border-b border-border">
-    <div class="page-container py-4 flex items-center justify-between gap-4">
-
-      <!-- LOGO -->
-      <a href="#" class="flex items-center gap-3" aria-label="EcoFlux — início da página">
-        <div class="w-11 h-11 rounded-2xl bg-primary flex items-center justify-center text-primary-contrast">
-          <i data-lucide="zap" class="w-5 h-5" aria-hidden="true"></i>
-        </div>
-        <span class="text-xl font-bold text-text">EcoFlux</span>
-      </a>
-
-      <!-- MENU -->
-      <nav aria-label="Principal" class="hidden md:flex items-center gap-10 text-[15px] font-medium">
-        <a href="#" class="nav-link" aria-current="page">Início</a>
-        <a href="#funcionalidades" class="nav-link">Funcionalidades</a>
-        <a href="#sobre" class="nav-link">Sobre</a>
-        <a href="#contato" class="nav-link">Contato</a>
-      </nav>
-
-      <!-- AÇÕES -->
-      <div class="flex items-center gap-2 sm:gap-3">
-        <button type="button" data-theme-toggle class="icon-btn" aria-label="Alternar tema claro/escuro" aria-pressed="false">
-          <i data-lucide="sun" class="w-5 h-5 dark:hidden" aria-hidden="true"></i>
-          <i data-lucide="moon" class="w-5 h-5 hidden dark:block" aria-hidden="true"></i>
-        </button>
-
-        <a href="login.html" class="hidden sm:inline-flex nav-link">Entrar</a>
-
-        <a href="login.html" class="btn-primary !px-5 !py-2.5 !text-sm sm:!text-[15px] sm:!px-6 sm:!py-3">
-          Começar agora
-        </a>
-      </div>
-    </div>
-  </header>
-
-  <main id="main-content" tabindex="-1">
-
-    <!-- HERO -->
-    <section class="bg-[linear-gradient(90deg,rgb(var(--color-bg))_0%,rgb(var(--color-bg))_45%,rgb(var(--color-surface-alt))_100%)]">
-      <div class="page-container py-14 sm:py-20 lg:py-24 flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-16">
-
-        <!-- TEXTO -->
-        <div class="max-w-[560px] text-center lg:text-left">
-          <div class="inline-flex items-center gap-2 bg-primary/15 text-primary-hover dark:text-primary px-5 py-2 rounded-full text-sm font-medium">
-            <i data-lucide="zap" class="w-4 h-4" aria-hidden="true"></i>
-            <span>Plataforma inteligente de energia</span>
-          </div>
-
-          <h1 class="mt-8 text-[clamp(2.25rem,1.55rem+3vw,4.5rem)] leading-[1.08] font-extrabold tracking-tight text-text">
-            Economia inteligente de energia para sua casa
-          </h1>
-
-          <p class="mt-6 sm:mt-8 text-base sm:text-lg leading-8 sm:leading-9 text-text-muted max-w-[540px] mx-auto lg:mx-0">
-            Monitore, otimize e reduza seu consumo elétrico com tecnologia
-            de ponta. Torne sua casa mais sustentável e economize até 30%
-            na conta de luz.
-          </p>
-
-          <div class="mt-8 sm:mt-10 flex flex-wrap items-center justify-center lg:justify-start gap-4">
-            <a href="login.html" class="btn-primary btn-lg">
-              Começar agora
-            </a>
-
-            <a href="#funcionalidades" class="btn-secondary btn-lg">
-              Ver demonstração
+<!-- type: software (site-kind software)
+     deal: hero split (--has photo,ui), nav nav-mega (nav-cards dealt, re-dealt: one product, no product line), close close-type,
+           footer footer-dark, rhythm space, buttons pill, mark arc, ground sky,
+           palette: the client's own colours through start.mjs brand (the app's amber and warm brown), type gabarito (plex dealt first and geist second both failed hero-lines: the h1 at 45 characters took 4 lines)
+     effect: silk-folds in the hero frame; card grounds: fluted-glass (one card group, #recursos)
+     moments: letters-assemble in #frase (the statement). iris-opens was dealt second: the page has seven sections
+              (one moment) and the space rhythm gives it no ground change to carry.
+     motion: hero entrance (the name arrives, then the two actions); letters-assemble (one sentence builds itself
+             between the features and the measuring); the app window's chart loop; the alerts card loop; the
+             measuring diagram's pulses; hover on every link, button and card. -->
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Pular para o conteúdo</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>EcoFlux</a>
+    <nav class="nav__links" aria-label="Principal">
+      <div class="nav__item">
+        <a class="nav__link" href="#recursos">Recursos <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Avisos</p>
+              <a href="#alertas">Alertas de pico<span>Aparelho e hora do excesso</span></a>
+              <a href="#limites">Limites por aparelho<span>Watts que você define</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Economia</p>
+              <a href="#assistente">Assistente EcoBot<span>Dúvidas sobre a conta</span></a>
+              <a href="#dicas">Dicas de troca<span>O que tira kWh do mês</span></a>
+            </div>
+            <a class="menu-card span-3 start-10" href="#painel">
+              <div class="panel" aria-hidden="true">
+                <div class="stage stage--fade-br"><div class="at-corner" style="--ax:24px;--ay:24px">
+                  <div class="ui ui-notify" data-ui="notify" data-ui-still>
+                    <ul class="ui-notify__list" data-notify-list>
+                      <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M9 1.8 3.5 9h4L7 14.2 12.5 7h-4z"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Chuveiro acima de 6.000 W<time>agora</time></span><span class="ui-note__body">Banheiro, há 12 minutos</span></span></li>
+                    </ul>
+                  </div>
+                </div></div>
+              </div>
+              <span class="t-card">Painel por aparelho</span>
+              <span class="t-small muted">A lista da casa e o gráfico de cada um</span>
             </a>
           </div>
         </div>
-
-        <!-- IMAGEM -->
-        <div class="flex-shrink-0 w-full lg:w-auto">
-          <img
-            src="/imagens/inicio.jpg"
-            alt="Casa moderna com dispositivos inteligentes conectados"
-            class="w-full lg:w-[720px] h-[260px] sm:h-[380px] lg:h-[470px] object-cover rounded-[28px] shadow-soft dark:shadow-soft-dark"
-          />
-        </div>
       </div>
-    </section>
-
-    <!-- COMO FUNCIONA -->
-    <section class="bg-surface-alt py-16 sm:py-20 lg:py-24">
-      <div class="page-container text-center">
-        <h2 class="text-[clamp(1.875rem,1.4rem+2vw,3.75rem)] leading-tight font-extrabold tracking-tight text-text">
-          Como funciona o EcoFlux
-        </h2>
-
-        <p class="mt-4 text-base sm:text-lg leading-8 text-text-muted max-w-[760px] mx-auto">
-          Uma solução completa em três passos simples para transformar sua
-          relação com energia
-        </p>
-
-        <div class="mt-12 sm:mt-16 grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-          <div class="bg-bg border border-border rounded-[28px] p-8 sm:p-9 text-left">
-            <div class="w-16 h-16 rounded-2xl bg-primary flex items-center justify-center text-primary-contrast mb-8">
-              <i data-lucide="smartphone" class="w-7 h-7" aria-hidden="true"></i>
-            </div>
-            <h3 class="text-lg sm:text-xl font-semibold text-text">
-              1. Conecte seus dispositivos
-            </h3>
-            <p class="mt-4 text-base sm:text-[17px] leading-8 text-text-muted">
-              Instale nossos sensores inteligentes em seus aparelhos e comece
-              a monitorar instantaneamente.
-            </p>
-          </div>
-
-          <div class="bg-bg border border-border rounded-[28px] p-8 sm:p-9 text-left">
-            <div class="w-16 h-16 rounded-2xl bg-primary flex items-center justify-center text-primary-contrast mb-8">
-              <i data-lucide="bar-chart-3" class="w-7 h-7" aria-hidden="true"></i>
-            </div>
-            <h3 class="text-lg sm:text-xl font-semibold text-text">
-              2. Analise o consumo
-            </h3>
-            <p class="mt-4 text-base sm:text-[17px] leading-8 text-text-muted">
-              Visualize gráficos detalhados e entenda onde sua energia está
-              sendo consumida.
-            </p>
-          </div>
-
-          <div class="bg-bg border border-border rounded-[28px] p-8 sm:p-9 text-left">
-            <div class="w-16 h-16 rounded-2xl bg-primary flex items-center justify-center text-primary-contrast mb-8">
-              <i data-lucide="trending-down" class="w-7 h-7" aria-hidden="true"></i>
-            </div>
-            <h3 class="text-lg sm:text-xl font-semibold text-text">
-              3. Economize energia
-            </h3>
-            <p class="mt-4 text-base sm:text-[17px] leading-8 text-text-muted">
-              Receba recomendações personalizadas e reduza seus gastos com
-              energia elétrica.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- BENEFÍCIOS -->
-    <section id="funcionalidades" class="bg-bg py-16 sm:py-20 lg:py-24">
-      <div class="page-container flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-14">
-
-        <div class="flex-shrink-0 w-full lg:w-auto order-2 lg:order-1">
-          <img
-            src="/imagens/lampada.jpg"
-            alt="Lâmpada de LED econômica acesa"
-            loading="lazy"
-            class="w-full lg:w-[620px] h-[260px] sm:h-[360px] lg:h-[430px] object-cover rounded-[28px] shadow-soft dark:shadow-soft-dark"
-          />
-        </div>
-
-        <div class="max-w-[520px] order-1 lg:order-2">
-          <h2 class="text-[clamp(1.875rem,1.4rem+2vw,3.75rem)] leading-[1.08] font-extrabold tracking-tight text-text">
-            Benefícios da economia de energia
-          </h2>
-
-          <div class="mt-10 space-y-8">
-            <div class="flex items-start gap-5">
-              <div class="w-14 h-14 shrink-0 rounded-2xl bg-primary/15 text-primary-hover dark:text-primary flex items-center justify-center">
-                <i data-lucide="trending-down" class="w-6 h-6" aria-hidden="true"></i>
-              </div>
-              <div>
-                <h3 class="text-lg font-semibold text-text">Reduza seus custos</h3>
-                <p class="mt-1 text-base sm:text-[17px] leading-8 text-text-muted">
-                  Economize até 30% na sua conta de luz com otimização inteligente.
-                </p>
-              </div>
-            </div>
-
-            <div class="flex items-start gap-5">
-              <div class="w-14 h-14 shrink-0 rounded-2xl bg-primary/15 text-primary-hover dark:text-primary flex items-center justify-center">
-                <i data-lucide="shield" class="w-6 h-6" aria-hidden="true"></i>
-              </div>
-              <div>
-                <h3 class="text-lg font-semibold text-text">Sustentabilidade</h3>
-                <p class="mt-1 text-base sm:text-[17px] leading-8 text-text-muted">
-                  Contribua para um planeta mais verde reduzindo sua pegada de carbono.
-                </p>
-              </div>
-            </div>
-
-            <div class="flex items-start gap-5">
-              <div class="w-14 h-14 shrink-0 rounded-2xl bg-primary/15 text-primary-hover dark:text-primary flex items-center justify-center">
-                <i data-lucide="lightbulb" class="w-6 h-6" aria-hidden="true"></i>
-              </div>
-              <div>
-                <h3 class="text-lg font-semibold text-text">Controle total</h3>
-                <p class="mt-1 text-base sm:text-[17px] leading-8 text-text-muted">
-                  Tenha visibilidade completa do consumo de cada aparelho da sua casa.
-                </p>
-              </div>
-            </div>
-
-            <div class="flex items-start gap-5">
-              <div class="w-14 h-14 shrink-0 rounded-2xl bg-primary/15 text-primary-hover dark:text-primary flex items-center justify-center">
-                <i data-lucide="alert-triangle" class="w-6 h-6" aria-hidden="true"></i>
-              </div>
-              <div>
-                <h3 class="text-lg font-semibold text-text">Alertas inteligentes</h3>
-                <p class="mt-1 text-base sm:text-[17px] leading-8 text-text-muted">
-                  Receba notificações sobre picos de consumo e possíveis problemas.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- FUNCIONALIDADES COMPLETAS -->
-    <section class="bg-surface-alt py-16 sm:py-20 lg:py-24">
-      <div class="page-container text-center">
-        <h2 class="text-[clamp(1.875rem,1.4rem+2vw,3.75rem)] leading-tight font-extrabold tracking-tight text-text">
-          Funcionalidades completas
-        </h2>
-
-        <p class="mt-4 text-base sm:text-lg leading-8 text-text-muted">
-          Tudo que você precisa para uma gestão inteligente de energia
-        </p>
-
-        <div class="mt-12 sm:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 text-left">
-          <div class="bg-bg border border-border rounded-[28px] p-8">
-            <div class="w-14 h-14 rounded-2xl bg-primary flex items-center justify-center text-primary-contrast mb-6">
-              <i data-lucide="bar-chart-3" class="w-6 h-6" aria-hidden="true"></i>
-            </div>
-            <h3 class="text-lg font-semibold text-text">Monitoramento em tempo real</h3>
-            <p class="mt-3 text-[15px] sm:text-base leading-7 text-text-muted">
-              Acompanhe o consumo de energia ao vivo de todos os seus aparelhos
-            </p>
-          </div>
-
-          <div class="bg-bg border border-border rounded-[28px] p-8">
-            <div class="w-14 h-14 rounded-2xl bg-primary flex items-center justify-center text-primary-contrast mb-6">
-              <i data-lucide="alert-triangle" class="w-6 h-6" aria-hidden="true"></i>
-            </div>
-            <h3 class="text-lg font-semibold text-text">Alertas de alto gasto</h3>
-            <p class="mt-3 text-[15px] sm:text-base leading-7 text-text-muted">
-              Seja notificado quando o consumo ultrapassar limites definidos
-            </p>
-          </div>
-
-          <div class="bg-bg border border-border rounded-[28px] p-8">
-            <div class="w-14 h-14 rounded-2xl bg-primary flex items-center justify-center text-primary-contrast mb-6">
-              <i data-lucide="lightbulb" class="w-6 h-6" aria-hidden="true"></i>
-            </div>
-            <h3 class="text-lg font-semibold text-text">Recomendações inteligentes</h3>
-            <p class="mt-3 text-[15px] sm:text-base leading-7 text-text-muted">
-              Sugestões personalizadas de aparelhos mais eficientes
-            </p>
-          </div>
-
-          <div class="bg-bg border border-border rounded-[28px] p-8">
-            <div class="w-14 h-14 rounded-2xl bg-primary flex items-center justify-center text-primary-contrast mb-6">
-              <i data-lucide="wrench" class="w-6 h-6" aria-hidden="true"></i>
-            </div>
-            <h3 class="text-lg font-semibold text-text">Detecção de problemas</h3>
-            <p class="mt-3 text-[15px] sm:text-base leading-7 text-text-muted">
-              Identifique possíveis falhas técnicas antes que se tornem graves
-            </p>
-          </div>
-
-          <div class="bg-bg border border-border rounded-[28px] p-8">
-            <div class="w-14 h-14 rounded-2xl bg-primary flex items-center justify-center text-primary-contrast mb-6">
-              <i data-lucide="headphones" class="w-6 h-6" aria-hidden="true"></i>
-            </div>
-            <h3 class="text-lg font-semibold text-text">Suporte técnico</h3>
-            <p class="mt-3 text-[15px] sm:text-base leading-7 text-text-muted">
-              Contato direto com especialistas para qualquer dúvida
-            </p>
-          </div>
-
-          <div class="bg-bg border border-border rounded-[28px] p-8">
-            <div class="w-14 h-14 rounded-2xl bg-primary flex items-center justify-center text-primary-contrast mb-6">
-              <i data-lucide="home" class="w-6 h-6" aria-hidden="true"></i>
-            </div>
-            <h3 class="text-lg font-semibold text-text">Visitas técnicas</h3>
-            <p class="mt-3 text-[15px] sm:text-base leading-7 text-text-muted">
-              Agende visitas presenciais para manutenção e instalação
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SOBRE -->
-    <section id="sobre" class="bg-[linear-gradient(90deg,rgb(var(--color-bg))_0%,rgb(var(--color-bg))_45%,rgb(var(--color-surface-alt))_100%)] py-16 sm:py-20 lg:py-24">
-      <div class="page-container flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-14">
-
-        <div class="max-w-[560px] text-center lg:text-left">
-          <h2 class="text-[clamp(1.875rem,1.4rem+2vw,3.75rem)] leading-tight font-extrabold tracking-tight text-text">
-            Sobre o EcoFlux
-          </h2>
-
-          <p class="mt-6 sm:mt-8 text-base sm:text-lg leading-8 sm:leading-9 text-text-muted">
-            O EcoFlux nasceu da missão de tornar a energia doméstica mais
-            inteligente, econômica e sustentável. Nossa plataforma combina
-            tecnologia de ponta com simplicidade de uso.
-          </p>
-
-          <p class="mt-6 sm:mt-8 text-base sm:text-lg leading-8 sm:leading-9 text-text-muted">
-            Ajudamos milhares de famílias a reduzirem seus gastos com energia
-            e contribuírem para um futuro mais sustentável. Com análises em
-            tempo real e recomendações personalizadas, transformamos a forma
-            como você se relaciona com a energia da sua casa.
-          </p>
-
-          <div class="mt-10 sm:mt-12 flex flex-wrap items-center justify-center lg:justify-start gap-8 sm:gap-16">
-            <div>
-              <p class="text-4xl sm:text-5xl font-extrabold text-primary leading-none">30%</p>
-              <p class="mt-2 text-sm text-text-muted">Economia média</p>
-            </div>
-
-            <div>
-              <p class="text-4xl sm:text-5xl font-extrabold text-primary leading-none">10k+</p>
-              <p class="mt-2 text-sm text-text-muted">Usuários ativos</p>
-            </div>
-
-            <div>
-              <p class="text-4xl sm:text-5xl font-extrabold text-primary leading-none">24/7</p>
-              <p class="mt-2 text-sm text-text-muted">Monitoramento</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="flex-shrink-0 w-full lg:w-auto">
-          <img
-            src="/imagens/painel.jpg"
-            alt="Painel solar instalado no telhado de uma residência"
-            loading="lazy"
-            class="w-full lg:w-[620px] h-[260px] sm:h-[360px] lg:h-[430px] object-cover rounded-[28px] shadow-soft dark:shadow-soft-dark"
-          />
-        </div>
-
-      </div>
-    </section>
-
-  </main>
-
-  <!-- CONTATO / RODAPÉ -->
-  <footer id="contato" class="bg-surface-alt border-t border-border py-8">
-    <div class="page-container flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-      <p class="text-sm text-text-muted">© 2026 EcoFlux. Todos os direitos reservados.</p>
-      <a href="login.html" class="text-sm font-medium text-primary-hover dark:text-primary hover:underline">
-        Entrar na conta
-      </a>
+      <div class="nav__item"><a class="nav__link" href="#painel">Painel</a></div>
+      <div class="nav__item"><a class="nav__link" href="#medicao">Medição</a></div>
+      <div class="nav__item"><a class="nav__link" href="#perguntas">Perguntas</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="login.html">Entrar</a>
+      <a class="btn btn--primary" href="login.html#cadastro">Criar conta grátis</a>
     </div>
-  </footer>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
 
-  <script src="/js/ecoflux-core.js"></script>
-  <script>
-    EcoFlux.initTheme();
-    EcoFlux.icons();
-  </script>
+<main id="top">
+  <!-- HERO split: the words on span-5, the app's month chart on the dealt effect (silk-folds) on span-6 start-7 -->
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <h1 id="hero-h">Monitor de energia para a sua casa</h1>
+        <p class="hero__lead">O EcoFlux lê as tomadas inteligentes Tuya a cada 15 minutos e mostra quanto cada aparelho gastou, em kWh e em reais. Passou do limite, você recebe um alerta.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="login.html#cadastro">Criar conta grátis<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#painel">Ver o painel</a></div>
+      </div>
+      <div class="hero__media span-6 start-7" data-fx="silk-folds" data-fx-seed="11" data-fx-palette='{"bg":"#c6d3df","surface":"#d6e0e9","ink":"#25303a","accent":"#7f9fbd"}' data-fx-params='{"tone":1}' role="img" aria-label="O consumo da casa em novembro no EcoFlux: 186 kWh, R$ 139,50, com uma barra por dia">
+        <div class="stage stage--fade-br" aria-hidden="true"><div class="at-corner to-edge" style="--ax:56px;--ay:56px;--w:520px">
+          <div class="ui ui-panel ui-stat" data-ui="stat" data-ui-still data-ui-opts='{"fill":true}' data-from="174" data-to="186" data-suffix=" kWh" data-values="5.1,6.3,5.8,7.0,6.2,5.5,6.8,6.1,5.9,7.2,6.4,5.7,6.6,6.0" data-prev="5.8,6.6,6.2,7.4,6.5,6.1,7.1,6.3,6.4,7.5,6.6,6.2,6.9,6.3">
+            <div class="ui-stat__head">
+              <div class="ui-stat__top">
+                <span class="ui-stat__label">Consumo da casa</span>
+                <span class="ui-stat__range">Novembro<svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"/></svg></span>
+              </div>
+              <div class="ui-stat__line">
+                <span class="ui-stat__num" data-stat-num>186 kWh</span>
+                <span class="ui-chip ui-chip--plain ui-stat__delta"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2.5v7M3 6.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>12 kWh</span>
+                <span class="ui-stat__sub">R$ 139,50 no mês</span>
+              </div>
+            </div>
+            <div class="ui-stat__chart">
+              <svg class="ui-stat__svg" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
+                <path class="ui-stat__grid" d="M0 30.5H400M0 60.5H400M0 90.5H400"/>
+                <path class="ui-stat__cover" fill-rule="evenodd" d=""/>
+                <g class="ui-stat__bars"><rect rx="3" x="0.00" y="49.04" width="21.14" height="70.96"/><rect rx="3" x="29.14" y="32.36" width="21.14" height="87.64"/><rect rx="3" x="58.29" y="39.32" width="21.14" height="80.68"/><rect rx="3" x="87.43" y="22.62" width="21.14" height="97.38"/><rect rx="3" x="116.57" y="33.75" width="21.14" height="86.25"/><rect rx="3" x="145.71" y="43.49" width="21.14" height="76.51"/><rect rx="3" x="174.86" y="25.40" width="21.14" height="94.60"/><rect rx="3" x="204.00" y="35.14" width="21.14" height="84.86"/><rect rx="3" x="233.14" y="37.92" width="21.14" height="82.08"/><rect rx="3" x="262.29" y="19.84" width="21.14" height="100.16"/><rect rx="3" x="291.43" y="30.97" width="21.14" height="89.03"/><rect rx="3" x="320.57" y="40.71" width="21.14" height="79.29"/><rect rx="3" x="349.71" y="28.19" width="21.14" height="91.81"/><rect rx="3" x="378.86" y="36.53" width="21.14" height="83.47"/></g>
+              </svg>
+              <div class="ui-stat__axis" aria-hidden="true"><span>17 nov</span><span>23 nov</span><span>Hoje</span></div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- APP-FRAME: the device list beside the open device's chart, one window across the .wrap -->
+  <section class="section" id="painel" aria-labelledby="painel-h">
+    <div class="wrap">
+      <div class="grid">
+        <h2 class="span-5" id="painel-h">Todos os aparelhos da casa em um painel</h2>
+        <div class="span-6 start-7 stack-4"><p class="t-lead">Escolha um aparelho na lista e veja o consumo dos últimos 14 dias, o custo em reais e a diferença para as duas semanas anteriores.</p><p><a class="link" href="#medicao">Ver como a medição funciona</a></p></div>
+      </div>
+      <div class="ui app fill" role="img" aria-label="Painel do EcoFlux com dez aparelhos da casa e o gráfico do chuveiro: 26,4 kWh em 14 dias, R$ 19,80" data-ui-pause-host>
+        <div class="app__pane app__pane--list" aria-hidden="true">
+          <div class="ui ui-panel ui-win" data-ui="window" data-ui-still data-open="Acima do limite" data-work="Analisando" data-done="Dica enviada">
+            <div class="ui-win__bar">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="ui-win__crumb"><svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M9 1.8 3.5 9h4L7 14.2 12.5 7h-4z"/></svg>EcoFlux <i>/</i> <b>Aparelhos</b></span>
+              <span class="ui-spacer"></span>
+              <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Buscar</span><span class="ui-kbd">/</span></span>
+            </div>
+            <div class="ui-win__body">
+              <nav class="ui-win__side" aria-hidden="true">
+                <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M9 1.8 3.5 9h4L7 14.2 12.5 7h-4z"/></svg>Aparelhos<em>10</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M8 2.5a3.5 3.5 0 0 0-3.5 3.5c0 3.5-1.5 4.5-1.5 4.5h10s-1.5-1-1.5-4.5A3.5 3.5 0 0 0 8 2.5z"/><path d="M6.8 13a1.3 1.3 0 0 0 2.4 0"/></svg>Alertas<em>2</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M3 13.5V8M6.5 13.5V4M10 13.5V9.5M13.5 13.5V6"/></svg>Relatórios</span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg>Histórico</span>
+                <span class="ui-win__label">Cômodos</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Cozinha</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Banheiro</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Quarto</span>
+              </nav>
+              <div class="ui-win__main">
+                <div class="ui-win__cols" aria-hidden="true"><span>Aparelho</span><span>Cômodo e potência</span><span>Status</span><span>Hoje</span></div>
+                <ul class="ui-win__rows">
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">CH</span><span class="ui-win__who">Chuveiro</span><span class="ui-win__sub">Banheiro · 7.500 W</span><span class="ui-win__st" data-st>Acima do limite</span><span class="ui-win__age">1,9&nbsp;kWh</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">AR</span><span class="ui-win__who">Ar-condicionado</span><span class="ui-win__sub">Quarto · 1.100 W</span><span class="ui-win__st" data-st>Acima do limite</span><span class="ui-win__age">3,2&nbsp;kWh</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">GE</span><span class="ui-win__who">Geladeira</span><span class="ui-win__sub">Cozinha · 90 W</span><span class="ui-win__st is-done" data-st>Normal</span><span class="ui-win__age">1,3&nbsp;kWh</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">FR</span><span class="ui-win__who">Freezer</span><span class="ui-win__sub">Cozinha · 100 W</span><span class="ui-win__st is-done" data-st>Normal</span><span class="ui-win__age">1,6&nbsp;kWh</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">ML</span><span class="ui-win__who">Máquina de lavar</span><span class="ui-win__sub">Lavanderia · 2.000 W</span><span class="ui-win__st is-done" data-st>Normal</span><span class="ui-win__age">0,8&nbsp;kWh</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">TV</span><span class="ui-win__who">Televisão</span><span class="ui-win__sub">Sala · 100 W</span><span class="ui-win__st is-done" data-st>Normal</span><span class="ui-win__age">0,6&nbsp;kWh</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">FO</span><span class="ui-win__who">Forno elétrico</span><span class="ui-win__sub">Cozinha · 2.100 W</span><span class="ui-win__st is-done" data-st>Normal</span><span class="ui-win__age">0,5&nbsp;kWh</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">NB</span><span class="ui-win__who">Notebook</span><span class="ui-win__sub">Escritório · 65 W</span><span class="ui-win__st is-done" data-st>Normal</span><span class="ui-win__age">0,4&nbsp;kWh</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">MI</span><span class="ui-win__who">Micro-ondas</span><span class="ui-win__sub">Cozinha · 900 W</span><span class="ui-win__st is-done" data-st>Normal</span><span class="ui-win__age">0,1&nbsp;kWh</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">CA</span><span class="ui-win__who">Cafeteira</span><span class="ui-win__sub">Cozinha · 1.310 W</span><span class="ui-win__st is-done" data-st>Normal</span><span class="ui-win__age">0,1&nbsp;kWh</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="app__pane app__pane--open" data-ui-loop aria-hidden="true">
+          <div class="ui ui-panel ui-stat" data-ui="stat" data-ui-opts='{"fill":true}' data-from="29.5" data-to="26.4" data-suffix=" kWh" data-values="1.7,2.1,1.8,2.0,1.6,1.9,2.2,1.8,1.7,2.0,1.9,1.8,2.1,1.8" data-prev="2.0,2.3,2.1,2.2,1.9,2.2,2.4,2.0,2.0,2.2,2.1,2.0,2.3,1.8">
+            <div class="ui-stat__head">
+              <div class="ui-stat__top">
+                <span class="ui-stat__label">Chuveiro · Banheiro</span>
+                <span class="ui-stat__range">Últimos 14 dias<svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"/></svg></span>
+              </div>
+              <div class="ui-stat__line">
+                <span class="ui-stat__num" data-stat-num>26,4 kWh</span>
+                <span class="ui-chip ui-chip--plain ui-stat__delta"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2.5v7M3 6.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>3,1 kWh</span>
+                <span class="ui-stat__sub">R$ 19,80 no período</span>
+              </div>
+            </div>
+            <div class="ui-stat__chart">
+              <svg class="ui-stat__svg" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
+                <path class="ui-stat__grid" d="M0 30.5H400M0 60.5H400M0 90.5H400"/>
+                <path class="ui-stat__cover" fill-rule="evenodd" d=""/>
+                <g class="ui-stat__bars"><rect rx="3" x="0.00" y="40.91" width="21.14" height="79.09"/><rect rx="3" x="29.14" y="22.31" width="21.14" height="97.69"/><rect rx="3" x="58.29" y="36.26" width="21.14" height="83.74"/><rect rx="3" x="87.43" y="26.96" width="21.14" height="93.04"/><rect rx="3" x="116.57" y="45.56" width="21.14" height="74.44"/><rect rx="3" x="145.71" y="31.61" width="21.14" height="88.39"/><rect rx="3" x="174.86" y="17.66" width="21.14" height="102.34"/><rect rx="3" x="204.00" y="36.26" width="21.14" height="83.74"/><rect rx="3" x="233.14" y="40.91" width="21.14" height="79.09"/><rect rx="3" x="262.29" y="26.96" width="21.14" height="93.04"/><rect rx="3" x="291.43" y="31.61" width="21.14" height="88.39"/><rect rx="3" x="320.57" y="36.26" width="21.14" height="83.74"/><rect rx="3" x="349.71" y="22.31" width="21.14" height="97.69"/><rect rx="3" x="378.86" y="36.26" width="21.14" height="83.74"/></g>
+              </svg>
+              <div class="ui-stat__axis" aria-hidden="true"><span>17 nov</span><span>23 nov</span><span>Hoje</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES 2x2 (two screens): alerts (the group's loop), limits, the assistant, the tips -->
+  <section class="section g2" id="recursos" aria-labelledby="recursos-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="recursos-h">Alertas, limites e dicas no mesmo app. <span class="muted">O aviso chega antes da conta.</span></h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row card--open span-6 m-nolift" id="alertas">
+            <h3>Avisa quando um aparelho passa do limite</h3>
+            <p>Chuveiro acima de 6.000 W ou ar ligado entre 18h e 21h: o alerta chega com o aparelho e a hora.</p>
+            <div class="panel" data-fx="fluted-glass" data-fx-seed="21" data-fx-palette='{"bg":"#c6d3df","surface":"#d6e0e9","ink":"#25303a","accent":"#3f6a92"}' data-fx-params='{"drift":0}' role="img" aria-label="Três alertas do EcoFlux: chuveiro acima de 6.000 W, ar-condicionado no horário de pico e meta do mês">
+              <div class="stage stage--fade-b" aria-hidden="true"><div class="at-rise fit" style="--fit-max:380px;--ax:max(24px, 50% - 190px);--ay:calc(100% - 180px);--ay-sm:calc(100% - 180px)" data-ui-loop>
+                <div class="ui ui-notify" data-ui="notify">
+                  <ul class="ui-notify__list" data-notify-list>
+                    <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M9 1.8 3.5 9h4L7 14.2 12.5 7h-4z"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Chuveiro acima de 6.000 W<time>agora</time></span><span class="ui-note__body">Banheiro, 7.500 W há 12 minutos</span></span><span class="ui-btn ui-btn--sm ui-note__btn">Ver</span></li>
+                    <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Ar ligado no pico<time>18:40</time></span><span class="ui-note__body">Quarto, ligado desde 18:05</span></span></li>
+                    <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Meta: 186 de 220 kWh<time>ontem</time></span><span class="ui-note__body">Novembro fecha dentro da meta</span></span></li>
+                  </ul>
+                </div>
+              </div></div>
+            </div>
+          </article>
+          <article class="card card--row card--open span-6 m-nolift" id="limites">
+            <h3>Deixa você ajustar cada limite</h3>
+            <p>Os limites partem da categoria do aparelho, como 400 W na geladeira e 6.000 W no chuveiro. Mude o que quiser.</p>
+            <div class="panel" data-fx="fluted-glass" data-fx-seed="34" data-fx-palette='{"bg":"#c6d3df","surface":"#d6e0e9","ink":"#25303a","accent":"#3f6a92"}' data-fx-params='{"drift":0}' role="img" aria-label="Regras de alerta do EcoFlux, quatro de cinco ligadas">
+              <div class="stage stage--fade-b" aria-hidden="true"><div class="at-right to-edge" style="--ax:32px;--ay:56px">
+                <div class="ui ui-panel ui-toggles" data-ui="toggles">
+                  <div class="ui-head">
+                    <svg class="ui-icon ui-toggles__ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M9 1.8 3.5 9h4L7 14.2 12.5 7h-4z"/></svg>
+                    <div class="ui-title">Alertas da casa</div>
+                    <span class="ui-spacer"></span>
+                    <div class="ui-meta" data-tg-count>4 de 5 ligados</div>
+                  </div>
+                  <ul class="ui-toggles__list">
+                    <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Horário de pico, 18h às 21h</span><span class="ui-tg__sub">Aparelhos acima de 1.000 W</span></span><span class="ui-switch is-on" aria-hidden="true"><i></i></span></li>
+                    <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Chuveiro acima de 6.000 W</span><span class="ui-tg__sub">Banheiro</span></span><span class="ui-switch is-on" aria-hidden="true"><i></i></span></li>
+                    <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Geladeira acima de 400 W</span><span class="ui-tg__sub">Cozinha</span></span><span class="ui-switch is-on" aria-hidden="true"><i></i></span></li>
+                    <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Meta mensal de 220 kWh</span><span class="ui-tg__sub">Aviso aos 80%</span></span><span class="ui-switch" aria-hidden="true"><i></i></span></li>
+                    <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Tomada sem sinal</span><span class="ui-tg__sub">Wi-Fi ou energia caiu</span></span><span class="ui-switch is-on" aria-hidden="true"><i></i></span></li>
+                  </ul>
+                </div>
+              </div></div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-6 m-nolift" id="assistente">
+          <h3>Responde dúvidas sobre a conta de luz</h3>
+          <p>O EcoBot consulta as suas leituras e a tarifa configurada antes de responder, em português.</p>
+          <div class="panel" data-fx="fluted-glass" data-fx-seed="47" data-fx-palette='{"bg":"#c6d3df","surface":"#d6e0e9","ink":"#25303a","accent":"#3f6a92"}' data-fx-params='{"drift":0}' role="img" aria-label="Conversa com o EcoBot: a geladeira gastou 38 kWh em novembro, cerca de R$ 28,50">
+            <div class="stage stage--fade-b" aria-hidden="true"><div class="at-rise fit to-edge" style="--fit-max:400px;--ax:max(24px, 50% - 200px);--ay:56px;--ay-sm:24px">
+              <div class="ui ui-panel ui-chat" data-ui="chat">
+                <div class="ui-head"><span class="ui-agent" aria-hidden="true"></span><div class="ui-title">EcoBot</div><span class="ui-chat__online">Online</span><span class="ui-spacer"></span></div>
+                <div class="ui-chat__body">
+                  <div class="ui-chat__day">Hoje, 9:41</div>
+                  <div class="ui-msg ui-msg--me" data-chat-q><span class="ui-msg__text">Quanto a geladeira gastou em novembro?</span></div>
+                  <div class="ui-msg ui-msg--bot" data-chat-a>
+                    <span class="ui-agent ui-msg__av" aria-hidden="true"></span>
+                    <span class="ui-msg__col">
+                      <span class="ui-chat__typing" aria-hidden="true"><i></i><i></i><i></i></span>
+                      <span class="ui-chat__answer">Foram <b>38 kWh</b>, cerca de R$ 28,50 na tarifa de R$ 0,75/kWh. Está dentro do esperado para uma geladeira frost free.</span>
+                      <span class="ui-chat__srcs"><span class="ui-chat__src"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M9 1.8 3.5 9h4L7 14.2 12.5 7h-4z"/></svg>Tomada da cozinha</span><span class="ui-chat__src"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg>Tarifa configurada</span></span>
+                    </span>
+                  </div>
+                </div>
+                <div class="ui-chat__input"><span class="ui-chat__ph">Escreva uma mensagem</span><span class="ui-chat__send" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 13V3.5M3.8 7.5 8 3.3l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+              </div>
+            </div></div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-6 m-nolift" id="dicas">
+          <h3>Sugere trocas que baixam a conta</h3>
+          <p>Cada dica vem com o aparelho, o que mudar e quantos kWh ela tira do mês.</p>
+          <div class="panel" data-fx="fluted-glass" data-fx-seed="58" data-fx-palette='{"bg":"#c6d3df","surface":"#d6e0e9","ink":"#25303a","accent":"#3f6a92"}' data-fx-params='{"drift":0}' role="img" aria-label="Cinco dicas de economia para novembro, duas já feitas">
+            <div class="stage stage--fade-b" aria-hidden="true"><div class="at-rise fit" style="--fit-max:340px;--ax:max(24px, 50% - 170px);--ay:40px;--ay-sm:24px">
+              <div class="ui ui-panel ui-checks" data-ui="checklist">
+                <div class="ui-checks__head">
+                  <div class="ui-title">Dicas para novembro</div>
+                  <span class="ui-spacer"></span>
+                  <div class="ui-meta" data-checks-count>2 de 5</div>
+                </div>
+                <div class="ui-checks__bar"><i data-checks-bar style="--k:0.4"></i></div>
+                <ul class="ui-checks__list">
+                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Trocar 6 lâmpadas por LED de 9 W</span></li>
+                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Desligar o ar entre 18h e 21h</span></li>
+                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Chuveiro no modo verão</span></li>
+                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Lavar roupa só com carga cheia</span></li>
+                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Afastar a geladeira do fogão</span></li>
+                </ul>
+              </div>
+            </div></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATEMENT with the dealt moment letters-assemble -->
+  <section class="section" id="frase" data-moment="letters-assemble" data-moment-opts='{"spread": 1}' aria-labelledby="frase-h">
+    <div class="wrap">
+      <h2 class="mo-la__type" id="frase-h">Cada watt com nome</h2>
+      <div class="grid grid--top">
+        <p class="mo-la__sub span-5">Consumo médio por mês na base INMETRO/PROCEL, que o EcoFlux usa quando o aparelho não tem tomada.</p>
+        <ul class="rows span-6 start-7">
+          <li><span class="rows__name">Ar-condicionado 12.000 BTU</span><p class="muted">Split inverter, 1.100 W</p><span class="rows__value">79 kWh</span></li>
+          <li><span class="rows__name">Geladeira frost free 375 L</span><p class="muted">90 W, ligada o dia todo</p><span class="rows__value">43 kWh</span></li>
+          <li><span class="rows__name">Chuveiro elétrico</span><p class="muted">7.500 W</p><span class="rows__value">27 kWh</span></li>
+          <li><span class="rows__name">TV 55 polegadas 4K</span><p class="muted">100 W</p><span class="rows__value">18 kWh</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPLIT-TEXT-LEFT: three ways to measure, beside the fan-in diagram (its pulses are this screen's one loop) -->
+  <section class="section" id="medicao" aria-labelledby="medicao-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 stack-6">
+          <h2 id="medicao-h">Mede com ou sem tomada inteligente</h2>
+          <p class="t-lead">Aparelhos Tuya mandam a potência direto pela API. Os comuns, como geladeira e chuveiro, ganham uma tomada Wi-Fi. O resto entra pela ficha do INMETRO, com consumo estimado.</p>
+          <p><a class="link" href="#perguntas">Ler as perguntas sobre tomadas</a></p>
+        </div>
+        <div class="frame frame--split span-6 start-7">
+          <div class="dg" data-diagram><script type="application/json">{"layout":"fanin","alt":"Leituras da API Tuya, das tomadas Wi-Fi e da base INMETRO chegam ao EcoFlux, que atualiza o painel e os alertas.","sources":[{"label":"API Tuya","icon":"ui:radio-tower","sub":"Aparelhos smart"},{"label":"Tomada Wi-Fi","icon":"ui:plug-zap","sub":"Geladeira, chuveiro"},{"label":"Base INMETRO","icon":"ui:database","sub":"Consumo estimado"}],"target":{"label":"EcoFlux","icon":"ui:zap"},"then":{"label":"Painel e alertas","icon":"ui:bell-ring","meta":"2 alertas"}}</script></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ: every answer open -->
+  <section class="section faq-section" id="perguntas" aria-labelledby="perguntas-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 stack-6">
+          <h2 id="perguntas-h">Perguntas sobre o EcoFlux</h2>
+          <p class="t-lead faq-lead">Problema com uma tomada? A equipe atende por chat ou agenda uma visita técnica.</p>
+          <p><a class="link" href="suporte.html">Falar com o suporte</a></p>
+          <div class="panel faq-visual" role="img" aria-label="Suporte do EcoFlux: visita técnica agendada para sexta, 4 de dezembro, e uma resposta da equipe no chat">
+            <div class="stage stage--fade-b" aria-hidden="true"><div class="at-rise fit" style="--fit-max:380px;--ax:max(24px, 50% - 190px);--ay:32px;--ay-sm:24px">
+              <div class="ui ui-notify" data-ui="notify" data-ui-still>
+                <ul class="ui-notify__list" data-notify-list>
+                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><rect x="2.5" y="3.5" width="11" height="10" rx="1.5"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Visita técnica agendada<time>sex</time></span><span class="ui-note__body">4 de dezembro, das 14h às 16h</span></span></li>
+                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/></svg></span><span class="ui-note__text"><span class="ui-note__title">A equipe respondeu<time>9:12</time></span><span class="ui-note__body">Tomada da cozinha reconectada</span></span></li>
+                </ul>
+              </div>
+            </div></div>
+          </div>
+        </div>
+        <div class="faq span-6 start-7">
+          <div class="faq__item"><h3>Preciso comprar uma tomada inteligente?</h3><p>Não para começar. Sem tomada, o consumo sai da ficha INMETRO/PROCEL do aparelho; com ela, a medição é real.</p></div>
+          <div class="faq__item"><h3>Quais tomadas funcionam?</h3><p>Tomadas e aparelhos Wi-Fi da plataforma Tuya, os mesmos do app Smart Life.</p></div>
+          <div class="faq__item"><h3>Como o custo em reais é calculado?</h3><p>Pelos kWh medidos vezes a tarifa de R$ 0,75/kWh. Bandeira e impostos da distribuidora ficam de fora.</p></div>
+          <div class="faq__item faq__item--price"><h3>Quanto custa o EcoFlux?</h3><p>Nada. A conta é gratuita.</p></div>
+          <div class="faq__item faq__item--extra"><h3>Onde ficam os meus dados?</h3><p>Num banco PostgreSQL no Supabase, ligados à sua conta com e-mail e senha.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Comece pelo aparelho que mais gasta</h2>
+        <p>A conta é gratuita e funciona sem tomada inteligente.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="login.html#cadastro">Criar conta grátis<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>EcoFlux</a>
+          <p class="footer__lede">Monitor de energia para casas no Brasil.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Produto</h3><ul><li><a href="#painel">Painel</a></li><li><a href="#medicao">Medição</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Recursos</h3><ul><li><a href="#alertas">Alertas</a></li><li><a href="#dicas">Dicas</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Ajuda</h3><ul><li><a href="#perguntas">Perguntas</a></li><li><a href="suporte.html">Suporte</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Conta</h3><ul><li><a href="login.html">Entrar</a></li><li><a href="manual.html">Manual</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 EcoFlux</span>
+        <div class="socials"></div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="../assets/system.js"></script>
+<script type="module" src="../assets/motion/motion.js"></script>
+<script type="module" src="../assets/layout/layout.js"></script>
+<script type="module" src="../assets/diagrams/mount.js"></script>
 </body>
 </html>

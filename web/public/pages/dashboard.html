@@ -9,7 +9,7 @@
   <meta name="description" content="Painel de controle EcoFlux: acompanhe consumo de energia, custos estimados, alertas e recomendações inteligentes em tempo real." />
   <title>Dashboard - EcoFlux</title>
   <script>(function(){const t=localStorage.getItem('eco_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(t==='dark')document.documentElement.classList.add('dark');})();</script>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..700&family=Figtree:wght@400..600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/app.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -23,7 +23,7 @@
   <!-- TOPO -->
   <section class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
     <div>
-      <h1 id="greeting" class="text-[clamp(1.875rem,1.5rem+1.5vw,2.875rem)] leading-tight font-extrabold tracking-tight text-text">Carregando...</h1>
+      <h1 id="greeting" class="text-[clamp(1.875rem,1.5rem+1.5vw,2.875rem)] leading-tight font-medium tracking-tight text-text">Carregando...</h1>
       <p class="mt-2 text-base sm:text-[17px] text-text-muted">Aqui está o resumo do seu consumo de energia</p>
     </div>
     <div class="flex items-center gap-3 flex-wrap">
@@ -40,7 +40,7 @@
 
   <!-- CARDS MÉTRICAS -->
   <section class="mt-8 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
-    <div class="card border-l-4 border-primary p-6">
+    <div class="card p-6">
       <div class="flex items-start justify-between">
         <p class="kpi-label">Consumo Atual</p>
         <div class="w-10 h-10 rounded-xl bg-primary/15 text-primary-hover dark:text-primary flex items-center justify-center shrink-0">
@@ -55,7 +55,7 @@
       </div>
     </div>
 
-    <div class="card border-l-4 border-success p-6">
+    <div class="card p-6">
       <div class="flex items-start justify-between">
         <p class="kpi-label">Economia</p>
         <div class="w-10 h-10 rounded-xl bg-success-bg text-success flex items-center justify-center shrink-0">
@@ -70,7 +70,7 @@
       </div>
     </div>
 
-    <div class="card border-l-4 border-primary p-6">
+    <div class="card p-6">
       <div class="flex items-start justify-between">
         <p class="kpi-label">Valor Estimado</p>
         <div class="w-10 h-10 rounded-xl bg-primary/15 text-primary-hover dark:text-primary flex items-center justify-center shrink-0">
@@ -84,7 +84,7 @@
       </div>
     </div>
 
-    <div class="card border-l-4 border-danger p-6">
+    <div class="card p-6">
       <div class="flex items-start justify-between">
         <p class="kpi-label">Alertas Ativos</p>
         <div class="w-10 h-10 rounded-xl bg-danger-bg text-danger flex items-center justify-center shrink-0">
@@ -251,10 +251,10 @@ function buildMonthlyChart() {
     },
     options: {
       responsive:true, maintainAspectRatio:false,
-      plugins:{ legend:{ position:'bottom', labels:{ color:c.text, font:{family:'Poppins',size:12}, usePointStyle:true } }, tooltip:{enabled:true} },
+      plugins:{ legend:{ position:'bottom', labels:{ color:c.text, font:{family:'Figtree',size:12}, usePointStyle:true } }, tooltip:{enabled:true} },
       scales:{
-        x:{ grid:{color:c.grid}, ticks:{color:c.text,font:{family:'Poppins',size:11}} },
-        y:{ min:0, max:450, ticks:{color:c.text,font:{family:'Poppins',size:11}}, grid:{color:c.grid} },
+        x:{ grid:{color:c.grid}, ticks:{color:c.text,font:{family:'Figtree',size:11}} },
+        y:{ min:0, max:450, ticks:{color:c.text,font:{family:'Figtree',size:11}}, grid:{color:c.grid} },
       },
     },
   });
@@ -277,8 +277,8 @@ function buildTodayChart() {
       responsive:true, maintainAspectRatio:false,
       plugins:{ legend:{display:false}, tooltip:{enabled:true} },
       scales:{
-        x:{ grid:{display:false}, ticks:{color:c.text,font:{family:'Poppins',size:10}} },
-        y:{ ticks:{color:c.text,font:{family:'Poppins',size:11}}, grid:{color:c.grid} },
+        x:{ grid:{display:false}, ticks:{color:c.text,font:{family:'Figtree',size:10}} },
+        y:{ ticks:{color:c.text,font:{family:'Figtree',size:11}}, grid:{color:c.grid} },
       },
     },
   });

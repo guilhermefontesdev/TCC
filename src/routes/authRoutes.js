@@ -104,4 +104,18 @@ router.post(
  */
 router.get('/me', authMiddleware, authController.me);
 
+/**
+ * @swagger
+ * /api/auth/test-accounts:
+ *   get:
+ *     summary: Lista as contas de teste (para entrar sem criar conta)
+ *     tags: [Auth]
+ *     responses:
+ *       200:
+ *         description: Lista de contas com nome, email, senha e descrição
+ *       404:
+ *         description: Contas de teste desativadas (TEST_ACCOUNTS=off)
+ */
+router.get('/test-accounts', authController.testAccounts);
+
 module.exports = router;

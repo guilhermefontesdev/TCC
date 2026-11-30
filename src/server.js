@@ -2,6 +2,10 @@ require('dotenv').config();
 const { exec } = require('child_process');
 const app = require('./app');
 const { startSyncCron } = require('./utils/cron');
+const { ensureTestAccounts } = require('./services/authService');
+
+// Cria as contas de teste no Supabase, se faltarem (no modo demo já existem em memória)
+ensureTestAccounts().catch((err) => console.warn('[Auth] Não foi possível criar as contas de teste:', err.message));
 
 const PORT = process.env.PORT || 3000;
 

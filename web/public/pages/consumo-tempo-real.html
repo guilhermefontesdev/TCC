@@ -9,7 +9,7 @@
   <meta name="description" content="Acompanhe o consumo de energia da sua casa em tempo real: potência instantânea, aparelhos ativos, distribuição por ambiente e curva de carga do dia." />
   <title>Consumo em Tempo Real - EcoFlux</title>
   <script>(function(){const t=localStorage.getItem('eco_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(t==='dark')document.documentElement.classList.add('dark');})();</script>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..700&family=Figtree:wght@400..600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/app.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -23,7 +23,7 @@
   <!-- TOPO -->
   <section class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
     <div>
-      <h1 class="text-[clamp(1.875rem,1.5rem+1.5vw,2.875rem)] leading-tight font-extrabold tracking-tight text-text">Consumo em Tempo Real</h1>
+      <h1 class="text-[clamp(1.875rem,1.5rem+1.5vw,2.875rem)] leading-tight font-medium tracking-tight text-text">Consumo em Tempo Real</h1>
       <p class="mt-2 text-base sm:text-[17px] text-text-muted">Monitoramento ao vivo do consumo de energia da sua casa</p>
     </div>
     <div class="flex items-center gap-3 flex-wrap">
@@ -52,7 +52,7 @@
             style="transition: stroke-dashoffset 1s ease, stroke 0.3s ease"/>
         </svg>
         <div class="absolute inset-0 flex flex-col items-center justify-center">
-          <span id="livePower" class="text-[32px] font-extrabold text-text tabular-nums">0</span>
+          <span id="livePower" class="text-[32px] font-medium text-text tabular-nums">0</span>
           <span class="text-sm text-text-muted font-medium">Watts</span>
         </div>
       </div>
@@ -60,11 +60,11 @@
       <div class="grid grid-cols-2 gap-4 w-full">
         <div class="bg-surface-alt rounded-xl px-3 py-2.5 text-center">
           <p class="text-[11px] text-text-muted">Hoje</p>
-          <p id="todayKwh" class="text-base font-bold text-text">0 kWh</p>
+          <p id="todayKwh" class="text-base font-semibold text-text">0 kWh</p>
         </div>
         <div class="bg-surface-alt rounded-xl px-3 py-2.5 text-center">
           <p class="text-[11px] text-text-muted">Hoje (R$)</p>
-          <p id="todayCost" class="text-base font-bold text-primary-hover dark:text-primary">R$ 0,00</p>
+          <p id="todayCost" class="text-base font-semibold text-primary-hover dark:text-primary">R$ 0,00</p>
         </div>
       </div>
     </div>
@@ -162,7 +162,7 @@ const realtimeChart = new Chart(document.getElementById('realtimeChart'), {
     plugins:{legend:{display:false}},
     scales:{
       x:{display:false},
-      y:{min:0, max:2500, ticks:{color:colors.text,font:{family:'Poppins',size:11}}, grid:{color:colors.grid}},
+      y:{min:0, max:2500, ticks:{color:colors.text,font:{family:'Figtree',size:11}}, grid:{color:colors.grid}},
     },
   },
 });
@@ -185,8 +185,8 @@ const loadChart = new Chart(document.getElementById('loadChart'), {
     responsive:true, maintainAspectRatio:false,
     plugins:{legend:{display:false}},
     scales:{
-      x:{grid:{display:false},ticks:{color:colors.text,font:{family:'Poppins',size:10}}},
-      y:{ticks:{color:colors.text,font:{family:'Poppins',size:10}},grid:{color:colors.grid}},
+      x:{grid:{display:false},ticks:{color:colors.text,font:{family:'Figtree',size:10}}},
+      y:{ticks:{color:colors.text,font:{family:'Figtree',size:10}},grid:{color:colors.grid}},
     },
   },
 });
@@ -196,9 +196,9 @@ const distChart = new Chart(document.getElementById('distChart'), {
   type:'doughnut',
   data:{
     labels:['Sala','Cozinha','Quarto','Banheiro','Escritório'],
-    datasets:[{data:[45,25,15,10,5], backgroundColor:['#f2b400','#f97316','#8b5cf6','#3b82f6','#10b981'], borderWidth:0, hoverOffset:6}],
+    datasets:[{data:[45,25,15,10,5], backgroundColor:['#f2b400','#f97316','#e11d48','#3b82f6','#10b981'], borderWidth:0, hoverOffset:6}],
   },
-  options:{responsive:true,maintainAspectRatio:false,cutout:'60%',plugins:{legend:{position:'right',labels:{font:{family:'Poppins',size:12},color:colors.text,padding:10}}}},
+  options:{responsive:true,maintainAspectRatio:false,cutout:'60%',plugins:{legend:{position:'right',labels:{font:{family:'Figtree',size:12},color:colors.text,padding:10}}}},
 });
 
 window.addEventListener('eco-theme-change', () => {
@@ -266,7 +266,7 @@ function updateRealtime() {
       <i data-lucide="${d.icon}" class="w-[18px] h-[18px] text-text-muted flex-shrink-0" aria-hidden="true"></i>
       <span class="flex-1 text-sm font-medium text-text">${d.nome}</span>
       <div class="flex items-center gap-2">
-        <span class="text-sm font-bold text-text tabular-nums">${d.active ? w.toLocaleString('pt-BR') : '—'} W</span>
+        <span class="text-sm font-semibold text-text tabular-nums">${d.active ? w.toLocaleString('pt-BR') : '—'} W</span>
         <span class="w-2 h-2 rounded-full ${d.active ? 'bg-success' : 'bg-text-muted/50'}" aria-hidden="true"></span>
         <span class="sr-only">${d.active ? 'Ligado' : 'Desligado'}</span>
       </div>
