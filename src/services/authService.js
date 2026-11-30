@@ -17,8 +17,12 @@ async function ensureTestAccounts() {
     const existing = await userModel.findByEmail(acc.email);
     if (existing) continue;
     const senha_hash = await bcrypt.hash(acc.senha, 12);
-    await userModel.create({ nome: acc.nome, email: acc.email, senha_hash });
-    created++;
+    try {
+      await userModel.create({ nome: acc.nome, email: acc.email, senha_hash });
+      created++;
+    } catch (err) {
+      if (err.code !== '23505') throw err; // já criada por outra requisição
+    }
   }
   if (created) console.log(`[Auth] ${created} conta(s) de teste criada(s) no Supabase`);
 }
@@ -43,7 +47,24 @@ async function register({ nome, email, senha }) {
  * Autentica usuário com email e senha
  */
 async function login({ email, senha }) {
-  const user = await userModel.findByEmail(email);
+  let user = await userModel.findByEmail(email);
+
+  // Conta de teste que ainda não está no banco (ex.: primeira requisição na Vercel,
+  // antes de ensureTestAccounts terminar): cria na hora, com a senha da lista.
+  if (!user && !isDemoMode && testAccountsEnabled()) {
+    const acc = TEST_ACCOUNTS.find(a => a.email.toLowerCase() === String(email).toLowerCase());
+    if (acc) {
+      const senha_hash = await bcrypt.hash(acc.senha, 12);
+      try {
+        await userModel.create({ nome: acc.nome, email: acc.email, senha_hash });
+      } catch (err) {
+        // 23505 = email duplicado: outra requisição criou a conta no mesmo instante
+        if (err.code !== '23505') throw err;
+      }
+      user = await userModel.findByEmail(acc.email);
+    }
+  }
+
   if (!user) {
     throw createError('Email ou senha incorretos', 401);
   }
